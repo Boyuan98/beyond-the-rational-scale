@@ -1,0 +1,853 @@
+% Journal revision based on the supplied revised PDF and the CC BY 4.0 TeX source
+% of Wang and Zhao, Hexagon 2612.00389v1, https://hexagonmath.org/2612.00389v1.
+% The declaration in the manuscript records the authors’ preprint disclosure.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Turan number with no asymptotic leading coefficient},pdfauthor={Yuanpei Wang and Xiamiao Zhao}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{esconjecture}{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\D}{\mathcal D}
+\newcommand{\FF}{\mathbb F}
+\DeclareMathOperator{\ex}{ex}
+\renewcommand{\qedsymbol}{\(\blacksquare\)}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{plain}
+
+\begin{document}
+
+% Use ordinary footnotes in the text, outside a title table.
+\begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+  \begin{center}
+    {\LARGE A Tur\'an number with no asymptotic leading coefficient\par}
+    \vspace{1.9em}
+    {\large
+      Yuanpei Wang\footnote{\raggedright Department of Mathematics, Shanghai University, Shanghai 200444, P.R. China. \href{mailto:boyuan@shu.edu.cn}{\texttt{boyuan@shu.edu.cn}}.}%
+      \qquad
+      Xiamiao Zhao\footnote{\raggedright Department of Mathematical Sciences, Tsinghua University, Beijing 100084, P.R. China. \href{mailto:zxm23@mails.tsinghua.edu.cn}{\texttt{zxm23@mails.tsinghua.edu.cn}}.}\par}
+  \end{center}
+\endgroup
+\setcounter{footnote}{0}
+\vspace{.3em}
+
+\begin{abstract}
+When a Tur\'an number has a fixed growth exponent but no asymptotic
+leading coefficient, what structure determines its normalized upper
+limit and the vertex orders along which it is approached? We construct a
+\(2\)-connected bipartite graph \(F\) such that adding \(F\) to the
+forbidden family \(\{K_{2,4}\}\) preserves the order of growth
+\(n^{3/2}\) and the normalized upper limit \(\sqrt3/2\). For the
+enlarged family, the normalized extremal number approaches this value
+along \(n_i\to\infty\) exactly when \(n_i\sim 3^{2j_i-1}\) for some
+positive integers \(j_i\). This gives a counterexample to the
+finite-family conjecture of Erd\H{o}s and Simonovits. To prove the
+restriction on vertex orders, we recover a finite abelian group from
+common neighbourhoods in graphs approaching the upper limit. Typical
+neighbourhoods are close to cosets of subgroups, and the orders of the
+group and these subgroups force the odd powers of three.
+\end{abstract}
+
+\section{Introduction}
+
+
+For a finite family \(\mathcal F\) of graphs, let \(\ex(n,\mathcal F)\)
+be the maximum number of edges in an \(n\)-vertex graph containing no
+member of \(\mathcal F\) as a subgraph. All graphs are finite and simple.
+When \(\mathcal F\) contains a bipartite graph, the Erd\H{o}s--Stone--Simonovits
+theorem gives \(\ex(n,\mathcal F)=o(n^2)\). Such Tur\'an problems are
+usually called \emph{degenerate}. Even when the order of growth is known,
+it need not be clear whether there is an asymptotic leading coefficient.
+For a single forbidden bipartite graph \(H\), Erd\H{o}s and Simonovits
+\cite{ES70} asked whether \(\ex(n,H)/n^\alpha\) converges whenever
+\(\ex(n,H)=\Theta(n^\alpha)\). They later proposed the following
+finite-family statement.
+
+\begin{esconjecture}[Erd\H{o}s--Simonovits {\cite[Conjecture~2]{ES}}]
+For each finite family \(\mathcal F\) containing at least one bipartite graph, there are real constants \(\alpha_{\mathcal F}\ge1\) and \(\beta_{\mathcal F}>0\) such that
+\[
+              \lim_{n\to\infty}\frac{\ex(n,\mathcal F)}{n^{\alpha_{\mathcal F}}}
+                    =\beta_{\mathcal F}.
+\]
+\end{esconjecture}
+
+Erd\H{o}s and Simonovits also suggested that the exponent should be
+rational. F\"uredi and Simonovits \cite{FS} included rationality in a
+later formulation.
+
+The literal finite-family statement has a bounded counterexample.
+Lefkowitz observed, as recorded by Wigderson \cite{Wig}, that
+\(\ex(n,\{K_{1,2},2K_2\})=1\) for \(n\ge2\), because any two edges
+either meet or are disjoint. A formulation in which every forbidden
+graph contains a cycle appears in Verstra\"ete's lecture notes \cite{Ver}.
+We consider this formulation at exponent \(3/2\), starting with
+\(K_{2,4}\). Forbidding \(K_{2,4}\) allows a pair of vertices at most
+three common neighbours. We choose a second forbidden graph to constrain
+how these common neighbourhoods intersect, and ask which vertex orders
+can still support graphs with \((\sqrt3/2+o(1))n^{3/2}\) edges.
+
+The graph \(F\) has ten point vertices
+\(a,b,c,e,p,q,r,u,f,t\) and twelve witness vertices \(w_i^+,w_i^-\)
+for \(1\le i\le6\), all distinct. Put
+\[
+\begin{aligned}
+T_1&=\{a,b,p\},& T_2&=\{e,p,q\},& T_3&=\{q,c,f\},\\
+T_4&=\{b,c,r\},& T_5&=\{e,r,u\},& T_6&=\{a,u,t\}.
+\end{aligned}
+\]
+The vertex set and edge set are
+\[
+\begin{aligned}
+V(F)&=\{a,b,c,e,p,q,r,u,f,t\}
+      \cup\{w_i^+,w_i^-:1\le i\le6\},\\
+E(F)&=\bigcup_{i=1}^{6}\{vw_i^+,vw_i^-:v\in T_i\}.
+\end{aligned}
+\]
+Thus \(N_F(w_i^+)=N_F(w_i^-)=T_i\) for each \(i\).
+Figure~\ref{fig:forbidden} displays both forbidden graphs.
+
+Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+For \(\D=\{K_{2,4},F\}\), we have
+\[
+  \frac{1}{\sqrt{2}}
+  \leq
+  \liminf_{n\to\infty}\frac{\ex(n,\D)}{n^{3/2}}
+  <
+  \limsup_{n\to\infty}\frac{\ex(n,\D)}{n^{3/2}}
+  =
+  \frac{\sqrt{3}}{2}.
+\]
+Moreover, for every sequence of positive integers \(n_i\to\infty\),
+\[
+  \frac{\ex(n_i,\D)}{n_i^{3/2}}
+  \longrightarrow \frac{\sqrt{3}}{2}
+  \quad\Longleftrightarrow\quad
+  n_i=(1+o(1))\,3^{2j_i-1}
+\]
+for some sequence of positive integers \(j_i\).
+\end{theorem}
+
+In particular, Theorem~\ref{thm:main} disproves the conjecture of
+Erd\H{o}s and Simonovits even for families consisting of two
+\(2\)-connected bipartite graphs.
+
+F\"uredi \cite{Fur} proved that
+\(\ex(n,K_{2,4})=(\sqrt3/2+o(1))n^{3/2}\).
+Adding \(F\) preserves this normalized upper limit. The finite-field
+construction approaches it along the odd powers of three. The converse
+in Theorem~\ref{thm:main} shows that every sequence of orders along
+which the upper limit is approached must be asymptotic to a sequence
+of odd powers of three.
+
+The rational exponents conjecture asks which exponents can be realized
+as the order of growth of a Tur\'an number. Bukh and Conlon \cite{BC}
+proved the finite-family version, and Conlon et al.\ \cite{CJJ} proved
+the corresponding single-graph result. The question here concerns a
+fixed family and a different part of its asymptotics: the exponent is
+known, but the normalized count need not converge.
+
+\paragraph{Proof overview.}
+The construction is a colour class from Lazebnik and Mubayi
+\cite{LM}. The six triples defining \(F\) form the squashed square used
+by Kr\'al', M\'a\v{c}ajov\'a, P\'or and Sereni \cite{KMPS} to characterize
+affine Steiner triple systems. In the upper-bound argument, counting
+two-edge paths first shows that almost every pair has three common
+neighbours. Comparing two sequences of completions along the six
+triples then yields a partial Steiner triple system on almost all
+pairs. An associativity test recovers an abelian group \(K\) from the
+completion rule. Typical neighbourhoods are close to cosets of subgroups
+\(J\le K\). The codegree restriction and the relation
+\(|J|^2/|K|\to3\) force \(|K|\) to be an odd power of three.
+
+\section{The forbidden graphs and the lower bound}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  point/.style={circle,fill=black,draw=black,inner sep=1.8pt},
+  witness/.style={circle,fill=white,draw=black,line width=.65pt,inner sep=2.1pt},
+  edge/.style={draw=black,line width=.55pt,preaction={draw=white,line width=2.1pt}},
+  every label/.style={font=\small},
+  every node/.style={font=\small}
+]
+% The complete bipartite graph K_{2,4}.
+\begin{scope}[shift={(-6.8,0)}]
+\coordinate (x1) at (-.9,.9);
+\coordinate (x2) at (-.9,-.9);
+\coordinate (y1) at (.9,1.8);
+\coordinate (y2) at (.9,.6);
+\coordinate (y3) at (.9,-.6);
+\coordinate (y4) at (.9,-1.8);
+\foreach \i in {1,2}
+  \foreach \j in {1,2,3,4}
+    \draw[edge] (x\i)--(y\j);
+\foreach \i in {1,2}
+  \node[point,label=left:{$x_{\i}$}] at (x\i) {};
+\foreach \j in {1,2,3,4}
+  \node[point,label=right:{$y_{\j}$}] at (y\j) {};
+\node at (0,3.95) {\(K_{2,4}\)};
+\node at (0,-4.05) {6 vertices, 8 edges};
+\end{scope}
+% The point vertices of F.
+\coordinate (a) at (-3,0);
+\coordinate (p) at (-1.5,2.4);
+\coordinate (q) at (1.5,2.4);
+\coordinate (c) at (3,0);
+\coordinate (r) at (1.5,-2.4);
+\coordinate (u) at (-1.5,-2.4);
+\coordinate (b) at (-.65,.25);
+\coordinate (e) at (.65,-.25);
+\coordinate (f) at (4.3,1.5);
+\coordinate (t) at (-4.3,-1.5);
+% Two separate witnesses for each triple.
+\coordinate (w1p) at (-1.755,.936);
+\coordinate (w1m) at (-2.745,1.464);
+\coordinate (w2p) at (0,1.872);
+\coordinate (w2m) at (0,2.928);
+\coordinate (w3p) at (1.755,.936);
+\coordinate (w3m) at (2.745,1.464);
+\coordinate (w4p) at (1.755,-.936);
+\coordinate (w4m) at (2.745,-1.464);
+\coordinate (w5p) at (0,-1.872);
+\coordinate (w5m) at (0,-2.928);
+\coordinate (w6p) at (-1.755,-.936);
+\coordinate (w6m) at (-2.745,-1.464);
+% Each of the following six lines specifies all six edges of one triple.
+\foreach \v in {a,b,p} {
+  \draw[edge] (\v)--(w1p); \draw[edge] (\v)--(w1m);
+}
+\foreach \v in {e,p,q} {
+  \draw[edge] (\v)--(w2p); \draw[edge] (\v)--(w2m);
+}
+\foreach \v in {q,c,f} {
+  \draw[edge] (\v)--(w3p); \draw[edge] (\v)--(w3m);
+}
+\foreach \v in {b,c,r} {
+  \draw[edge] (\v)--(w4p); \draw[edge] (\v)--(w4m);
+}
+\foreach \v in {e,r,u} {
+  \draw[edge] (\v)--(w5p); \draw[edge] (\v)--(w5m);
+}
+\foreach \v in {a,u,t} {
+  \draw[edge] (\v)--(w6p); \draw[edge] (\v)--(w6m);
+}
+% Vertex markers are drawn after all edges.
+\node[point,label=left:{$a$}] at (a) {};
+\node[point,label=above left:{$p$}] at (p) {};
+\node[point,label=above right:{$q$}] at (q) {};
+\node[point,label=right:{$c$}] at (c) {};
+\node[point,label=below right:{$r$}] at (r) {};
+\node[point,label=below left:{$u$}] at (u) {};
+\node[point,label=left:{$b$}] at (b) {};
+\node[point,label=right:{$e$}] at (e) {};
+\node[point,label=above right:{$f$}] at (f) {};
+\node[point,label=below left:{$t$}] at (t) {};
+\node[witness,label=above right:{$w_1^+$}] at (w1p) {};
+\node[witness,label=left:{$w_1^-$}] at (w1m) {};
+\node[witness,label=below right:{$w_2^+$}] at (w2p) {};
+\node[witness,label=above:{$w_2^-$}] at (w2m) {};
+\node[witness,label=above left:{$w_3^+$}] at (w3p) {};
+\node[witness,label=above right:{$w_3^-$}] at (w3m) {};
+\node[witness,label=below left:{$w_4^+$}] at (w4p) {};
+\node[witness,label=right:{$w_4^-$}] at (w4m) {};
+\node[witness,label=above left:{$w_5^+$}] at (w5p) {};
+\node[witness,label=below:{$w_5^-$}] at (w5m) {};
+\node[witness,label=below right:{$w_6^+$}] at (w6p) {};
+\node[witness,label=below left:{$w_6^-$}] at (w6m) {};
+\node at (0,3.95) {\(F\)};
+\node at (0,-4.05) {22 vertices, 36 edges};
+\end{tikzpicture}
+\caption{The forbidden graphs. In \(F\), solid vertices are the ten
+original points, and hollow vertices are the twelve witnesses.
+For each \(i\), the vertices \(w_i^+\) and \(w_i^-\) have common
+neighbourhood \(T_i\). Crossings without a vertex marker are not vertices.}
+\label{fig:forbidden}
+\end{figure}
+
+The graph \(F\) has \(36\) edges. Its six defining triples form the configuration \(C_S^1\) of \cite{KMPS}. The correspondence with the labels in their Figure~4 is
+\[
+(\xi,x_0,\gamma_1,\gamma_2,\alpha_1,\beta_1,\beta_2,\delta_1,
+          x_{\alpha\beta},x_{\gamma\delta})
+  \longmapsto (b,e,c,r,u,a,p,q,t,f).
+\]
+
+Join two of the ten original vertices whenever they lie in a common
+triple. In the resulting auxiliary graph, \(a,p,q,c,r,u\) form a cycle.
+Each of \(b,e\) has four neighbours on that cycle, and each of \(f,t\)
+has two. Deleting any one original vertex leaves the auxiliary graph
+connected. Every surviving adjacency can be realized in \(F\) by a
+two-edge path through either of the two added vertices of its triple.
+After deletion of an original vertex, each added vertex still has an
+original neighbour. If an added vertex is deleted instead, its twin
+still realizes all the relevant adjacencies. Thus \(F\) is
+\(2\)-connected.
+
+\begin{figure}[htbp]
+\centering
+\[
+\begin{array}{ccccc}
+\{a,b\}&\longrightarrow p&\xrightarrow{\ e\ }q&\xrightarrow{\ c\ }f\\[2pt]
+\{b,c\}&\longrightarrow r&\xrightarrow{\ e\ }u&\xrightarrow{\ a\ }t .
+\end{array}
+\]
+\caption{The six triples defining \(F\). The first arrow in each row adds
+the third vertex to the indicated pair. Each later arrow gives the triple
+formed by its two endpoints and its label. In \(F\), each triple has
+two distinct added neighbours.}
+\label{fig:chains}
+\end{figure}
+
+\begin{proposition}\label{prop:construction}
+For every power \(q=3^j\), \(j\ge1\), put \(m_q=q^2/3\).
+There is a \(\D\)-free graph on \(m_q\) vertices with \(q(m_q-1)/2\)
+edges and maximum degree at most \(q\).
+\end{proposition}
+\begin{proof}
+
+Let \(V=\FF_q\times(\FF_q/\FF_3)\), where the quotient is taken in the
+additive group and \(\overline{x}\) denotes the coset of \(x\). Define
+an auxiliary bipartite graph \(B_q\) on two copies of \(V\) by joining
+\((x,Y)\) in the first copy to \((a,B)\) in the second when
+\[
+                             Y+B=\overline{ax}.
+\]
+The relation is symmetric. Its restriction to distinct labels on one
+copy of \(V\) defines the simple graph \(P_q\), the zero-coset colour
+class in the construction of Lazebnik and Mubayi \cite{LM}. Each label
+has \(q\) related labels, one per first coordinate. There are \(q\)
+diagonal solutions, since for each \(x\) exactly one \(Y\) satisfies
+\(2Y=\overline{x^2}\). Deleting the diagonal solutions and counting
+each remaining unordered pair once gives \(q(m_q-1)/2\) edges in
+\(P_q\). Its maximum degree is at most \(q\).
+
+Distinct labels on the same side of \(B_q\) with the same first
+coordinate have no common neighbour. For labels
+\(P_1=(x_1,Y_1)\) and \(P_2=(x_2,Y_2)\) with \(x_1\ne x_2\), the
+common-neighbour equations reduce to
+\[
+                        \overline{a(x_1-x_2)}=Y_1-Y_2 .
+\]
+This equation has three solutions for \(a\), forming a coset of
+\((x_1-x_2)^{-1}\FF_3\); each determines one second coordinate.
+Thus \(B_q\) is \(K_{2,4}\)-free. Adding the two adjacency equations
+and using \(-2=1\) in characteristic three shows that all three common
+neighbours are also adjacent to \(P_3=-P_1-P_2\), whose first
+coordinate differs from both \(x_1\) and \(x_2\). Any two of the common
+neighbours therefore have exactly \(P_1,P_2,P_3\) in common. In
+particular, three distinct points on one side with two common
+neighbours sum to zero.
+
+In a copy of \(F\), connectedness forces the ten original vertices
+onto one side of \(B_q\). Each triple in Figure~\ref{fig:chains} must
+sum to zero. Along the first row this gives \(f=e-a-b-c\); along the
+second it gives \(t=e-a-b-c\). This contradicts the distinctness of
+\(f,t\). Hence \(B_q\) is \(\D\)-free. A copy of either forbidden
+bipartite graph in \(P_q\) would lift to \(B_q\) by placing its two
+vertex classes in the two copies of \(V\). Hence \(P_q\) is
+\(\D\)-free as well.
+\end{proof}
+
+\section{Pairs and their completions}
+Counting paths of length two, as in the proof of the K\H{o}v\'ari--S\'os--Tur\'an bound \cite{KST}, also yields information about degrees and codegrees near equality. Write \(N(v)\) for the neighbourhood of \(v\) and \(d(v)=|N(v)|\). The codegree of two distinct vertices is the number of their common neighbours.
+\begin{lemma}\label{lem:count}
+Every \(K_{2,4}\)-free graph on \(n\) vertices has at most
+\((\sqrt3/2)n^{3/2}+O(n)\) edges. If \(G\) runs through a sequence
+of such graphs with \(n\to\infty\) and \(e(G)/n^{3/2}\to\sqrt3/2\), then
+\[
+ \sum_{v\in V(G)}\bigl(d(v)-\sqrt{3n}\bigr)^2=o(n^2).
+\]
+In particular, \(\Delta(G)=o(n)\), and all but \(o(n^2)\) unordered
+pairs of distinct vertices have codegree three.
+\end{lemma}
+\begin{proof}
+Every pair of distinct vertices has codegree at most three. Write \(M=e(G)\). Counting paths of length two by their middle vertex and by their unordered endpoints gives
+\[
+ \frac{2M^2}{n}-M\le\sum_v\binom{d(v)}2\le3\binom n2,
+\]
+where the first inequality is Cauchy--Schwarz. Solving for \(M\)
+gives the edge bound. Now suppose \(M/n^{3/2}\to\sqrt3/2\). Since
+\(\sum_v d(v)=2M\), the same inequalities give
+\[
+ \frac{(2M)^2}{n}\ \le\ \sum_v d(v)^2\
+ \le\ 3n(n-1)+2M.
+\]
+Both bounds are \((3+o(1))n^2\). Expanding the sum of
+\((d(v)-\sqrt{3n})^2\) gives \(o(n^2)\), so the maximum deviation
+from \(\sqrt{3n}\) is \(o(n)\). Finally, the sum of the codegrees of
+all unordered pairs is \(\sum_v\binom{d(v)}2=(3/2+o(1))n^2\).
+Its difference from \(3\binom n2\) is \(o(n^2)\), and each pair of
+codegree less than three contributes at least one to that difference.
+\end{proof}
+In the common-neighbour counts below, write \(S=V(G)\) for the set
+of points and \(W=V(G)\) for the set of possible witnesses. These
+are the same vertex set in two roles, and \(m=|V(G)|\).
+
+A partial Steiner triple system on \(S\) is a collection of three-element subsets such that every pair lies in at most one triple. We write \(s(x,y)=z\) when \(\{x,y,z\}\) is a triple. Diagonal entries and pairs belonging to no triple are left undefined. Thus \(s\) is symmetric and, for fixed \(x\), the map \(y\mapsto s(x,y)\) is an involution on its domain. In particular every row is injective.
+\begin{lemma}\label{lem:completion}
+In the setting of Lemma~\ref{lem:count}, suppose also that \(G\) contains no \(F\). There is a partial Steiner triple system on \(S\) whose completion \(s(x,y)\) is defined on all but \(o(m^2)\) ordered pairs. For each of its triples, all three pairs have the same three common neighbours, adjacent to the entire triple. For all but \(o(m)\) choices of \(e\in S\), the row \(s(e,\cdot)\) has \(o(m)\) missing entries and
+\[
+                         u\circ v=s(e,s(u,v))
+\]
+is a symmetric partial operation with injective rows. It is defined on all but \(o(m^2)\) pairs, and on all but \(o(m^3)\) triples \((a,b,c)\) both products \((a\circ b)\circ c\) and \(a\circ(b\circ c)\) are defined and equal.
+\end{lemma}
+\begin{proof}
+
+\noindent\textbf{Possible completions.}
+For distinct \(x,y\in S\), let \(T(x,y)\) be the set of vertices \(z\in S\)
+distinct from \(x,y\) for which \(x,y,z\) have at least two common
+neighbours in \(W\). Set \(T(x,x)=\varnothing\). Any pair of common
+neighbours of \(x,y\) can witness at most one such \(z\), since it has
+at most three common neighbours. Thus \(|T(x,y)|\le3\). Call a pair
+\emph{regular} if it has three common neighbours and each pair among
+these has exactly three common neighbours in \(S\). Lemma~\ref{lem:count}
+shows that only \(o(m^2)\) ordered pairs fail the first condition.
+Each exceptional pair in \(W\) has at most three common neighbours, so
+it can spoil at most three unordered pairs in \(S\). The total number
+of irregular ordered pairs is therefore \(o(m^2)\).
+
+To sample a completion of \(x,y\), choose uniformly among three slots,
+one for each pair of their common neighbours, leaving unused slots
+empty. If the selected pair has a third common point in \(S\), return
+that point; otherwise leave the output undefined. The probability of
+returning \(z\) is
+\[
+                       k(x,y,z)=\tfrac13\binom{d(x,y,z)}2,
+\]
+where \(d(x,y,z)\) is the number of common neighbours of the three
+distinct points in \(W\), and \(k=0\) on repeated points. The weights
+are symmetric in \(x,y,z\), and \(\sum_z k(x,y,z)\le1\), with equality
+for regular pairs. With the slot and one input fixed, any given defined
+output has at most three preimages in the other input, by symmetry
+of the relation \(z\in T(x,y)\).
+
+\noindent\textbf{The two computations.}
+Choose \(a,b,c,e\) independently and uniformly in \(S\), and use
+independent slots at the six steps in Figure~\ref{fig:chains}. An
+undefined input gives an undefined output. The support of a point
+expression is the set of initial variables on which it is computed.
+Each variable in a support has only one path to the output, through
+at most three steps. With the slots and all other initial variables
+fixed, varying that variable yields at most \(27\) preimages per
+defined output. The two inputs at any step have disjoint nonempty
+supports. Fix the slots and leave one variable free in each support.
+Each ordered pair of defined inputs has at most \(27^2\) preimages.
+As there are \(o(m^2)\) irregular ordered pairs, the chance of reaching
+one at any step with both inputs defined is \(o(1)\). Regular pairs
+fill all slots, so all six outputs exist with probability \(1-o(1)\).
+
+We next show that a discrepancy \(f\ne t\) gives a copy of \(F\)
+outside an event of probability \(o(1)\). Put
+\(\Delta=\Delta(G)=o(m)\). For any of the six evaluated triples, call
+its two or three common neighbours in \(W\) its witnesses.
+\begin{itemize}
+\item Two point expressions of different supports coincide with
+probability at most \(27/m\), by varying a variable in their symmetric
+difference. The only point expressions of equal support are \(f,t\).
+\item A point expression that is a witness for a triple must be
+adjacent to both its inputs. At least one input has support different
+from that of the point expression. Varying a variable in the symmetric
+difference, with the expression on the other side fixed, bounds the
+probability of this adjacency by \(27\Delta/m\).
+\item If two triples have outputs of different supports, vary a
+variable in one support and outside the other. The second witness
+set stays fixed and has size at most three. One input of the first
+triple takes each defined value at most \(27\) times. To share a
+witness, this input must lie in the union of the neighbourhoods of
+the at most three fixed witnesses. The probability is at most
+\(81\Delta/m\).
+\item For the final two triples, a shared witness must be adjacent to
+\(a,c,q\). Exclude \(a=c\), which has probability \(1/m\). Fix
+\(a,c,e\) and the slots, then vary \(b\). There are at most three common
+neighbours of \(a,c\), and \(q\) takes any defined value at most
+\(27\) times. The same bound \(81\Delta/m\) applies.
+\end{itemize}
+A union bound gives ten distinct point vertices whenever \(f\ne t\),
+with disjoint witness sets that avoid all point vertices. Selecting
+two witnesses per triple would give \(F\). Therefore all evaluations
+exist and \(f=t\) with probability \(1-o(1)\).
+
+\noindent\textbf{Uniqueness and associativity.}
+Condition on the initial variables and all slots except the one for
+\(f\). If the other evaluations exist and \(|T(q,c)|\ge2\), some slot
+for \(f\) returns a defined point different from \(t\). Thus the
+probability of \(q\) being defined and \(|T(q,c)|\ge2\) is \(o(1)\).
+By symmetry and the row-sum bound, \(\Pr(p=z)\le1/m\) for each \(z\).
+Independence of \(e,p\) then gives
+\[
+ \Pr(q=z)=\frac1m\sum_{e,v}\Pr(p=v)k(e,z,v)\le\frac1m .
+\]
+The probabilities sum to \(1-o(1)\), so replacing the distribution of
+\(q\) by the uniform distribution changes any event probability by
+\(o(1)\). Since \(c\) is independent of \(q\), only \(o(m^2)\) pairs have
+more than one completion.
+
+Take as triples the sets of three distinct points having three common
+neighbours. Each such triple is a vertex class of a copy of
+\(K_{3,3}\). Every pair of vertices in such a triple has exactly those
+three common neighbours. Any two of the neighbours already see all
+three points, so they cannot witness a fourth point. Thus the triple
+gives the unique completion of each of its pairs. Conversely, for a
+regular pair with a unique completion, every pair of its common
+neighbours witnesses that same point. It follows that the completion
+is adjacent to all three neighbours. This constructs the partial
+Steiner triple system and shows that its domain covers all but
+\(o(m^2)\) ordered pairs.
+
+Use the same six computations with \(s\). The disjoint-support
+preimage bound, now with deterministic injective rows, shows that the
+probability of querying an input in the \(o(m^2)\) missing pairs is
+\(o(1)\) when the two inputs are defined. Where \(s\) exists it agrees
+with the slot rule, so the six evaluations again give \(f=t\) with
+probability \(1-o(1)\). For fixed \(a,c,e\) the defined outputs \(f\)
+are injective as a function of \(b\), by row injectivity at each step.
+The probability of losing a defined \(f\) on applying \(s(e,\cdot)\)
+is therefore at most the average missing fraction of that row, which
+is \(o(1)\). On the successful evaluations,
+\[
+ s(e,f)=(a\circ b)\circ c,\qquad s(e,t)=a\circ(b\circ c).
+\]
+Averaging over \(e\), with thresholds tending to zero sufficiently
+slowly, gives the row and associativity estimates for all but \(o(m)\)
+choices of \(e\). For any such \(e\), a missing entry of \(s(e,\cdot)\)
+costs at most \(m\) input pairs by row injectivity of \(s\). The
+composition preserves symmetry and injective rows. This proves the
+lemma.
+\end{proof}
+
+\section{Recovering an abelian group}
+
+Gowers and Long \cite{GL} describe a result of Levi on recovering a group from an everywhere-defined cancellative operation that is associative on almost all triples. The following lemma gives a group for a symmetric partial operation defined on almost all pairs.
+\begin{lemma}\label{lem:group}
+Let $S$ be a set of size $m$, where $m\to\infty$, and let $\circ$ be a
+symmetric partial operation on $S$, defined on all but $o(m^2)$ ordered
+pairs. Suppose each partial map $x\mapsto a\circ x$ is injective. Suppose
+also that, for all but $o(m^3)$ triples $(a,b,x)\in S^3$, both sides of
+\[
+ (a\circ b)\circ x=a\circ(b\circ x)
+\]
+are defined and equal. Then there are a finite abelian group $K$ of
+order $(1+o(1))m$, a set $U\subseteq S$ of size $(1-o(1))m$, and an
+injection $\phi:U\to K$ such that, for all but $o(m^2)$ pairs $(a,b)\in
+S^2$, the labels $a,b,a\circ b$ belong to $U$ and
+$\phi(a\circ b)=\phi(a)+\phi(b)$.
+\end{lemma}
+\begin{proof}
+
+Choose \(\delta=o(1)\) slowly enough that all but \(o(m^2)\) pairs
+\((a,b)\) are defined and satisfy the associativity test for both
+\((a,b)\) and \((b,a)\) on all but \(\delta m\) inputs in each test.
+Call these pairs good. By averaging choose \(U\) of size
+\((1-o(1))m\) such that each \(a\in U\) has only \(o(m)\) non-good
+partners, uniformly in \(a\). Retain good pairs with both inputs and
+the output in \(U\). Restriction to \(U\) costs at most
+\(2|S\setminus U|\) entries in each row (by injectivity for the
+output), so each retained row is defined on all but \(o(|U|)\) inputs.
+
+Extend row \(a\) to a permutation \(A_a\) of \(U\). Write \(d\) for
+normalized Hamming distance, which is invariant under multiplication
+on either side by a permutation. If \(a\ne b\), then
+\(d(A_a,A_b)=1-o(1)\) uniformly, because symmetry and row injectivity
+give column injectivity on the common retained domain. For a retained
+pair \((a,b)\) with output \(c\), we have
+\(d(A_aA_b,A_c)=o(1)\). Indeed, the inputs at which \(A_b\),
+\(A_a\) evaluated at \(A_b(x)\), or \(A_c\) use a filled entry form
+a set of size \(o(|U|)\); elsewhere the two permutations agree
+whenever the associativity test succeeds.
+
+For every word \(w\) of bounded length in \(A_a^{\pm1}\) we claim that
+\begin{equation}\label{eq:word}
+ d(wA_x,A_{w(x)})=o(1)\quad
+                   \text{for all but }o(|U|)\text{ inputs }x .
+\end{equation}
+For \(w=A_a\) this is the retained-pair estimate. For \(w=A_a^{-1}\)
+substitute \(A_a^{-1}(x)\) into the estimate for \(A_a\) and multiply
+on the left by \(A_a^{-1}\). For a product \(uv\), apply the estimate
+for \(v\) at \(x\) and for \(u\) at \(v(x)\); since \(v\) permutes
+\(U\), pulling back the second exceptional set preserves its size.
+The triangle inequality then proves \eqref{eq:word}, uniformly for
+any fixed bound on word length. Call the inputs for which this
+estimate holds good for \(w\).
+
+Let \(P\) be the set of permutation words of length at most two,
+including the identity. If \(u,v\in P\), at an input good for both we
+have \(d(u,v)=d(A_{u(x)},A_{v(x)})+o(1)\). Thus distances in \(P\)
+are uniformly either \(o(1)\) or \(1-o(1)\), so \(d(u,v)<1/2\)
+is an equivalence relation for large \(m\), by the triangle
+inequality. Every bounded-length word \(w\) lies within \(o(1)\)
+of an element of \(P\): at an input good for \(w\) take
+\(A_{w(x)}A_x^{-1}\).
+
+Define \(K\) as the set of equivalence classes. Multiply two classes
+by taking the class of a word in \(P\) within \(o(1)\) of the product
+of their representatives. Changing the representatives or the
+approximating word changes the result by distance \(o(1)\), so the
+class is well defined. Both parenthesizations of three factors stay
+within \(o(1)\) of their ordinary permutation product. The identity
+and inverse words supply an identity and inverses in \(K\). Hence
+\(K\) is a group.
+
+The map \(\phi(a)=[A_a]\) is injective by row separation. For one
+representative \(w\in P\) of each class, count pairs \((x,w(x))\)
+on inputs good for \(w\). Two distinct classes cannot produce the
+same pair on good inputs, by \eqref{eq:word}. Each representative
+contributes \((1-o(1))|U|\) pairs, uniformly, and there are only
+\(|U|^2\) available pairs. Consequently
+\(|U|\le |K|\le(1+o(1))|U|\). On retained pairs,
+\([A_a][A_b]=[A_{a\circ b}]=[A_b][A_a]\). For each \(a\) its
+centralizer thus contains \((1-o(1))|U|\) distinct elements, more
+than half of \(K\), and so equals \(K\). The centre in turn contains
+all \(|U|\) images, more than half of \(K\), and so \(K\) is abelian.
+In additive notation the product identity is the asserted formula,
+and only \(o(m^2)\) ordered pairs were discarded.
+\end{proof}
+
+\begin{lemma}\label{lem:affine}
+Let $s$ be a symmetric partial operation on $S$, defined on all but
+$o(m^2)$ ordered pairs, whose rows are injective and for which
+$s(b,w)=a$ implies $s(a,b)=w$ and $s(a,w)=b$. Suppose that for some
+$e\in S$ the operation $u\circ v=s(e,s(u,v))$ satisfies the hypotheses
+of Lemma~\ref{lem:group}. For the group $K$ and injection $\phi$ in that
+lemma, there is an element $h\in K$ such that
+\[
+ \phi(s(u,v))=h-\phi(u)-\phi(v)
+\]
+for all but $o(m^2)$ ordered pairs $(u,v)\in S^2$, with all terms
+defined.
+\end{lemma}
+\begin{proof}
+Write $\tau(w)=s(e,w)$ wherever this is defined. Given a pair $(b,w)$
+for which $a=s(b,w)$ exists, the pairs $(a,b)$ and $(a,w)$ determine
+$(b,w)$ uniquely in each case by the hypotheses on $s$. Thus, for all
+but $o(m^2)$ choices of $(b,w)$, the conclusion of Lemma~\ref{lem:group}
+holds on both $(a,b)$ and $(a,w)$. It gives
+\[
+ \phi(a)+\phi(b)=\phi(\tau(w)),\qquad
+ \phi(a)+\phi(w)=\phi(\tau(b)).
+\]
+Consequently $\phi(w)+\phi(\tau(w))=\phi(b)+\phi(\tau(b))$ for
+all but $o(m^2)$ pairs, with all four labels in the domain of $\phi$.
+Fix a $b$ for which this holds for all but $o(m)$ choices of $w$,
+and denote the common value by $h$. Now let $a=s(u,v)$. Each of the
+$o(m)$ exceptional values of $a$ occurs for at most $m$ ordered
+pairs $(u,v)$, by row injectivity. Hence for all but $o(m^2)$ pairs
+we have both $\phi(a)+\phi(\tau(a))=h$ and
+$\phi(\tau(a))=\phi(u\circ v)=\phi(u)+\phi(v)$, as required.
+\end{proof}
+\section{Neighbourhoods and the orders approaching the upper limit}
+
+If \(h-x-y\) lies in a set \(A\) for almost every pair \(x,y\in A\), then \(A\) differs from a coset by \(o(|A|)\) elements.
+\begin{lemma}\label{lem:subgroupsize}
+Let \(K\) be a finite abelian group, let \(A\subseteq K\) be nonempty, and let \(h\in K\). Suppose that for a proportion \(1-\varepsilon\) of the ordered pairs \((x,y)\in A^2\) we have \(h-x-y\in A\). If \(0\le\varepsilon<1/36\), there is a subgroup \(J\le K\) with
+\[
+       (1-\sqrt\varepsilon)|A|\ \le\ |J|\
+                   \le\ \frac{|A|}{1-2\sqrt\varepsilon}.
+\]
+Moreover, some coset \(C\) of \(J\) satisfies \(|A\mathbin{\triangle}C|\le 5\sqrt\varepsilon\,|A|\).
+\end{lemma}
+\begin{proof}
+For \(a\in A\) consider the reflection \(R_a(x)=h-a-x\). Let \(A'\) be the set of \(a\in A\) for which at most \(\sqrt\varepsilon |A|\) elements \(x\in A\) satisfy \(R_a(x)\notin A\). Counting the exceptional pairs gives \(|A'|\ge(1-\sqrt\varepsilon)|A|\). The sets \(A\) and \(R_a(A)\) have equal size, so for \(a\in A'\) their symmetric difference has size at most \(2\sqrt\varepsilon |A|\).
+Put \(J=A'-A'\). Since \(R_aR_b(x)=x+b-a\), for \(j\in J\) we have \(|A\mathbin{\triangle}(A+j)|\le4\sqrt\varepsilon |A|\). For \(j,k\in J\), two applications of this bound give \(|A\mathbin{\triangle}(A+j+k)|\le8\sqrt\varepsilon |A|\). Consequently
+\[
+ |A'\cap(A'+j+k)|\ge |A\cap(A+j+k)|-2|A\setminus A'|
+           \ge (1-6\sqrt\varepsilon)|A|>0.
+\]
+It follows that \(j+k\in A'-A'=J\). Since \(J\) contains zero and is closed under negation, it is a subgroup. A translate of \(A'\) lies in \(J\), proving the lower bound on \(|J|\). For each \(j\in J\), the intersection \(|A\cap(A+j)|\) is at least \((1-2\sqrt\varepsilon)|A|\). The sum of these intersection sizes over \(J\) counts a subset of the ordered pairs of elements of \(A\), according to their difference. Thus \((1-2\sqrt\varepsilon)|A||J|\le |A|^2\), proving the upper bound.
+For any \(a_0\in A'\), the coset \(C=a_0+J\) contains \(A'\). Hence \(|A\mathbin{\triangle}C|\le |J|-|A|+2|A\setminus A'|\le5\sqrt\varepsilon\,|A|\), since \(\sqrt\varepsilon<1/6\).
+\end{proof}
+\begin{proposition}\label{prop:size}
+Let \(G\) run through a sequence of \(\D\)-free graphs with
+\(m=|V(G)|\to\infty\) and \(e(G)/m^{3/2}\to\sqrt3/2\). Then
+\(m=(1+o(1))3^{2j-1}\) for some sequence of positive integers \(j\).
+\end{proposition}
+\begin{proof}
+Fix an origin as in Lemma~\ref{lem:completion} and apply Lemmas~\ref{lem:group} and~\ref{lem:affine}. They give an injection \(\phi:U\to K\), where \(U\subseteq S\), \(|U|\sim|K|\sim m\), and \(K\) is abelian. We identify \(U\) with its image. For all but \(o(m^2)\) ordered pairs of points \(x,y\), the three labels \(x,y,s(x,y)\) are represented and \(s(x,y)=h-x-y\). By Lemma~\ref{lem:completion}, each such pair has three common neighbours, all of which see \(s(x,y)\).
+Call every pair failing any of these conclusions bad, including diagonal pairs. Put \(d=\sqrt{3m}\) and \(A_w=N(w)\cap U\). Each distinct bad pair occurs in at most three neighbourhoods, and diagonal pairs contribute only \(\sum_{w\in W}d(w)=O(m^{3/2})\) incidences. Thus
+\[
+ \sum_{w\in W}\#\{(x,y)\in N(w)^2:(x,y)\text{ is bad}\}=o(m^2).
+\]
+By this estimate and Lemma~\ref{lem:count}, all but \(o(m)\) centres \(w\) have \(d(w)=(1+o(1))d\) and \(o(m)\) bad pairs, uniformly after choosing the error thresholds to tend to zero sufficiently slowly. Call these centres good. Each unrepresented neighbour of a good centre gives \(d(w)\) bad ordered pairs with that first entry. Hence \(|A_w|=(1+o(1))d\). For every remaining ordered pair in \(A_w^2\), the point \(h-x-y=s(x,y)\) also belongs to \(A_w\).
+By Lemma~\ref{lem:subgroupsize}, there is a coset \(C_w\) of a subgroup \(J_w\le K\) with \(|A_w\mathbin\triangle C_w|=o(d)\) and \(|J_w|\sim d\), uniformly over the good centres.
+Fix a good centre \(w\). If \(x,y\) are independently uniform in \(C_w\), the point \(2y-x\) is uniform in \(C_w\), since for fixed \(y\) the map \(x\mapsto 2y-x\) permutes the coset. Hence \(2y-x\in A_w\) for all but \(o(d^2)\) pairs in \(A_w^2\). Indeed, pairs with an input in \(A_w\setminus C_w\) contribute \(o(d^2)\), and at most \(|C_w|\,|C_w\setminus A_w|\) pairs in \(C_w^2\) have their image outside \(A_w\).
+The exceptional centres together account for \(o(m^2)\) ordered pairs of neighbours, since for any \(E\subseteq W\) of size \(o(m)\),
+\[
+ \sum_{w\in E}d(w)^2\le 2d^2|E|+2\sum_{w\in W}(d(w)-d)^2=o(m^2).
+\]
+For good centres the number of pairs with \(2y-x\notin A_w\) is
+\(o(d^2)\) per centre. Counting these failures together with the
+incidences at exceptional centres shows that only \(o(m^2)\) pairs
+can have even one common neighbour failing this condition. Exclude
+these pairs and the earlier bad pairs. Each of the three common
+neighbours of every remaining pair \(x,y\) is then adjacent to all of
+\[
+                         x,\quad y,\quad h-x-y,\quad 2y-x.
+\]
+The first three points are distinct. If the four were distinct, any
+two of their common neighbours would form the other side of a
+\(K_{2,4}\); they cannot themselves be among the four, because the
+graph is simple. Since \(x\ne y\), also \(2y-x\ne y\). The equality
+\(2y-x=x\) gives \(2(y-x)=0\), and the equality
+\(2y-x=h-x-y\) gives \(3y=h\). Thus
+\[
+                         2(y-x)=0\qquad\text{or}\qquad 3y=h.
+\]
+The represented labels have density \(1-o(1)\) in \(K\), so this alternative holds with probability \(1-o(1)\) for independent uniform \(x,y\in K\). Then \(y-x\) and \(y\) are independent and uniform. The solutions of \(2u=0\) form a subgroup, and the solutions of \(3y=h\) form either the empty set or a coset of a subgroup. If neither set were all of \(K\), each would have density at most \(1/2\) and both equations would fail with probability at least \(1/4\).
+Hence for large \(m\) either \(2K=0\), or \(3K=0\) and \(h=0\).
+For any good centre, \(|J_w|\sim\sqrt{3m}\) and \(|K|\sim m\), so
+\[
+                             |J_w|^2/|K|\longrightarrow3.
+\]
+In a \(2\)-group this ratio is an integer power of two, precluding the first alternative along any infinite subsequence. Writing \(|K|=3^k\) and \(|J_w|=3^j\), we obtain \(3^{2j-k}\to3\), so \(2j-k=1\) eventually. This gives \(m\sim|K|=3^{2j-1}\).
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Each defining triple of \(F\) and its two witnesses span a \(K_{2,3}\).
+Since \(K_{2,4}\) also contains \(K_{2,3}\), every \(K_{2,3}\)-free
+graph is \(\D\)-free. Thus F\"uredi's theorem~\cite{Fur} gives
+\[
+  \ex(n,\D)\geq\ex(n,K_{2,3})
+  =\left(\frac{1}{\sqrt{2}}+o(1)\right)n^{3/2},
+\]
+which proves the lower bound on the lower limit.
+
+Lemma~\ref{lem:count} bounds the upper limit by \(\sqrt3/2\).
+For \(q=3^j\) and \(N=q^2/3=3^{2j-1}\),
+Proposition~\ref{prop:construction} gives a \(\D\)-free graph \(P_q\) with
+\[
+ \frac{e(P_q)}{N^{3/2}}=\frac{\sqrt3}{2}\left(1-\frac1N\right).
+\]
+Hence the upper limit is \(\sqrt3/2\).
+
+Suppose \(\ex(n_i,\D)/n_i^{3/2}\to\sqrt3/2\) along \(n_i\to\infty\).
+For each \(i\), take an extremal graph on \(n_i\) vertices.
+Proposition~\ref{prop:size} gives \(n_i=(1+o(1))3^{2j_i-1}\) for
+some positive integers \(j_i\). Conversely, suppose
+\(n_i=(1+o(1))N_i\), where \(N_i=3^{2j_i-1}\), and take
+\(P_{q_i}\) with \(q_i=3^{j_i}\). If \(n_i\ge N_i\), add isolated
+vertices. If \(n_i<N_i\), delete \(N_i-n_i\) vertices. The latter
+operation costs at most \(q_i(N_i-n_i)=o(N_i^{3/2})\) edges by the
+maximum-degree bound. The resulting graphs are \(\D\)-free and their
+normalized edge counts tend to \(\sqrt3/2\). The upper bound in
+Lemma~\ref{lem:count} now gives the converse.
+
+Finally, for all positive integers \(i,j\), the ratio
+\(3^{2i}/3^{2j-1}=3^{2(i-j)+1}\) is at most \(1/3\) or at least \(3\).
+By the characterization just proved, no subsequence of the normalized
+extremal numbers at the even powers of three can tend to \(\sqrt3/2\).
+It follows that
+\[
+  \liminf_{n\to\infty}\frac{\ex(n,\D)}{n^{3/2}}
+  \leq
+  \limsup_{i\to\infty}\frac{\ex(3^{2i},\D)}{3^{3i}}
+  <\frac{\sqrt3}{2}.
+  \qedhere
+\]
+\end{proof}
+
+\section{Further questions}
+It remains open whether the normalized extremal numbers at the even
+powers of three tend to the lower limit. Put \(N_j=3^{2j-1}\), so that
+\(N_{j+1}=9N_j\) and \(3^{2j}=3N_j\). For every fixed \(1<x<9\),
+Theorem~\ref{thm:main} implies that the normalized extremal number
+at \(\lfloor xN_j\rfloor\) stays a positive distance below the upper
+limit as \(j\to\infty\).
+
+\begin{problem}\label{prob:phase}
+For \(N_j=3^{2j-1}\), does
+\[
+            x\longmapsto
+            \frac{\ex(\lfloor xN_j\rfloor,\D)}{\lfloor xN_j\rfloor^{3/2}}
+\]
+converge uniformly on \(1\le x\le9\) to a continuous function? In
+particular, what is the exact value of \(\liminf_{n\to\infty}
+\ex(n,\D)/n^{3/2}\), and along which orders is it approached?
+\end{problem}
+
+If the asserted uniform limit exists, its endpoint values agree.
+It therefore defines a continuous function of \(\log_9(3n)\)
+with period one. Theorem~\ref{thm:main} implies that this function
+is nonconstant, since only the endpoints of the phase interval can
+take the upper-limit value.
+
+\begin{problem}\label{prob:single}
+Is there a single bipartite graph \(H\) such that
+\(\ex(n,H)=\Theta(n^{3/2})\) but \(\ex(n,H)/n^{3/2}\) does not converge?
+\end{problem}
+
+The distinction between one forbidden graph and two is essential
+here: \(K_{2,4}\) bounds the codegrees, while \(F\) constrains the
+way in which common neighbourhoods intersect.
+
+\begin{problem}\label{prob:exponents}
+For which exponents \(\alpha\in(1,2)\) does there exist a finite family
+\(\mathcal F\) of \(2\)-connected bipartite graphs with
+\(\ex(n,\mathcal F)=\Theta(n^\alpha)\) and no asymptotic leading
+coefficient?
+\end{problem}
+
+This last question is distinct from realizing a given exponent.
+The present construction gives \(\alpha=3/2\) and shows that even
+at a familiar exponent, the leading-order behaviour can depend on
+the vertex order.
+
+\begin{samepage}
+\section*{Declaration of generative AI use}
+The proof is due to OpenAI's GPT 6.2 Astra. We posed the research question and used the model to develop and check the argument, trace earlier constructions, and prepare and revise the manuscript. We take full responsibility for the contents of this paper.\par
+\end{samepage}
+\begin{thebibliography}{10}
+\bibitem{BC}
+B. Bukh and D. Conlon,
+\href{https://doi.org/10.4171/JEMS/798}{Rational exponents in extremal graph theory},
+\emph{J. Eur. Math. Soc.} \textbf{20} (2018), 1747--1757.
+\bibitem{CJJ}
+D. Conlon, O. Janzer, T. Jiang, J. Kim, J. Lee, H. Liu, S. Longbrake and L. Yepremyan,
+\href{https://arxiv.org/abs/2610.18713}{A proof of the rational exponents conjecture},
+arXiv:2610.18713 (2026).
+\bibitem{ES70}
+P. Erd\H{o}s and M. Simonovits,
+\href{https://www.renyi.hu/~p_erdos/1970-22.pdf}{Some extremal problems in graph theory},
+in \emph{Combinatorial Theory and Its Applications, I}, Colloq. Math. Soc. J\'anos Bolyai \textbf{4}, North-Holland, Amsterdam, 1970, 377--390.
+\bibitem{ES}
+P. Erd\H{o}s and M. Simonovits,
+\href{https://doi.org/10.1007/BF02579234}{Compactness results in extremal graph theory},
+\emph{Combinatorica} \textbf{2} (1982), 275--288.
+\bibitem{Fur}
+Z. F\"uredi,
+\href{https://doi.org/10.1006/jcta.1996.0067}{New asymptotics for bipartite Tur\'an numbers},
+\emph{J. Combin. Theory Ser. A} \textbf{75} (1996), 141--144.
+\bibitem{FS}
+Z. F\"uredi and M. Simonovits,
+\href{https://doi.org/10.1007/978-3-642-39286-3_7}{The history of degenerate (bipartite) extremal graph problems},
+in \emph{Erd\H{o}s Centennial}, Bolyai Soc. Math. Stud. \textbf{25}, 2013, 169--264.
+\bibitem{GL}
+W. T. Gowers and J. Long,
+\href{https://doi.org/10.1007/s00039-020-00553-1}{Partial associativity and rough approximate groups},
+\emph{Geom. Funct. Anal.} \textbf{30} (2020), 1583--1647.
+\bibitem{KST}
+T. K\H{o}v\'ari, V. T. S\'os and P. Tur\'an,
+\href{https://doi.org/10.4064/cm-3-1-50-57}{On a problem of K. Zarankiewicz},
+\emph{Colloq. Math.} \textbf{3} (1954), 50--57.
+\bibitem{KMPS}
+D. Kr\'al', E. M\'a\v{c}ajov\'a, A. P\'or and J.-S. Sereni,
+\href{https://doi.org/10.4153/CJM-2010-021-9}{Characterisation results for Steiner triple systems and their application to edge-colourings of cubic graphs},
+\emph{Canad. J. Math.} \textbf{62} (2010), 355--381.
+\bibitem{LM}
+F. Lazebnik and D. Mubayi,
+\href{https://doi.org/10.1006/aama.2001.0794}{New lower bounds for Ramsey numbers of graphs and hypergraphs},
+\emph{Adv. Appl. Math.} \textbf{28} (2002), 544--559.
+\bibitem{Ver}
+J. Verstra\"ete,
+\href{https://mathweb.ucsd.edu/~jverstra/261B-Lecture7-2017.pdf}{Constructions},
+Math 261B, Lecture 7, University of California San Diego, 2017.
+\bibitem{Wig}
+Y. Wigderson,
+\href{https://ywigderson.math.ethz.ch/math/static/Compactness.pdf}{The Erd\H{o}s--Simonovits compactness conjecture needs more assumptions},
+unpublished note.
+\end{thebibliography}
+\end{document}

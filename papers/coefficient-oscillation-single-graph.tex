@@ -1,0 +1,1341 @@
+% Compile with pdfLaTeX twice. All references and the figure are included.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=21.5mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,enumitem,tikz}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,margin=8mm,labelsep=period}
+\definecolor{linkink}{RGB}{18,65,96}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+pdfauthor={Liying Kang, Yuanpei Wang, and Xiamiao Zhao},
+pdftitle={Bipartite Turan numbers without asymptotic leading coefficients}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{conj}[thm]{Conjecture}
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\HH}{H_{\ell}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\E}{\mathbb E}
+
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+
+\begin{document}
+
+	\begingroup
+	\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+	\begin{center}
+		{\Large\bfseries Bipartite Tur\'an numbers without asymptotic leading coefficients\par}
+		\vspace{1.6em}
+		{\large
+			Liying Kang\footnote{\raggedright Department of Mathematics, Shanghai University, Shanghai 200444, P.R. China, and Newtouch Center for Mathematics of Shanghai University, Shanghai 200444, P.R. China. Supported by the National Natural Science Foundation of China (Grant Nos.~12571375 and 12331012). Email: \href{mailto:lykang@shu.edu.cn}{\texttt{lykang@shu.edu.cn}}.}%
+			\qquad
+			Yuanpei Wang\footnote{\raggedright Department of Mathematics, Shanghai University, Shanghai 200444, P.R. China. Email: \href{mailto:boyuan@shu.edu.cn}{\texttt{boyuan@shu.edu.cn}}.}%
+			\qquad
+			Xiamiao Zhao\footnote{\raggedright Department of Mathematical Sciences, Tsinghua University, Beijing 100084, P.R. China. Email: \href{mailto:zxm23@mails.tsinghua.edu.cn}{\texttt{zxm23@mails.tsinghua.edu.cn}}.}\par}
+	\end{center}
+	\endgroup
+	\setcounter{footnote}{0}
+	\vspace{.3em}
+
+\begin{abstract}
+	We construct infinitely many $2$-connected bipartite graphs $H$ whose
+	Tur\'an numbers $\ex(n,H)$ have order $n^{3/2}$ but no asymptotic
+	leading coefficient. This disproves the leading coefficient conjecture
+	of Erd\H os and Simonovits for a single forbidden graph, strengthening
+	the finite-family counterexample of Wang and Zhao. For each such $H$,
+	the ratio $\ex(n,H)/n^{3/2}$ has upper limit $\sqrt3/2$, attained along
+	$n_i\to\infty$ if and only if $n_i\sim 3^{2j_i-1}$ for some positive
+	integers $j_i$.
+\end{abstract}
+
+	\section{Introduction}
+
+	For a graph $H$, the Tur\'an number $\ex(n,H)$ is the maximum number
+	of edges in an $n$-vertex graph containing no copy of $H$ as a subgraph.
+	All graphs are finite and simple unless otherwise stated. Suppose that
+	$\ex(n,H)=\Theta(n^\alpha)$. Must there be a constant $c>0$ such that
+	$\ex(n,H)=(c+o(1))n^\alpha$?
+
+	Erd\H os and Simonovits~\cite[p.~378]{ES70} discussed this question for
+	a single bipartite graph. Erd\H os~\cite[Section III.2, (1)]{E81} listed
+	it among their joint problems. In 1982 they proposed a conjecture for
+	finite families containing a bipartite graph~\cite[Conjecture 2]{ES82}.
+	We state its single-graph case for graphs containing a cycle.
+
+	\begin{conj}\label{conj}
+		For every bipartite graph $H$ containing a cycle, there are real numbers
+		$\alpha\ge 1$ and $c>0$ such that $\ex(n,H)=(c+o(1))n^\alpha$.
+	\end{conj}
+
+	Erd\H os and Simonovits suggested that $\alpha$ should be rational.
+	Erd\H os~\cite[Section 8, (1)]{E88} explicitly asked for a positive finite
+	limit with a rational exponent. F\"uredi and Simonovits~\cite[Conjecture 1.6]{FS}
+	also included rationality in their formulation. For complete bipartite
+	graphs with one part of size two, F\"uredi~\cite{F} proved that for every
+	fixed $t\ge2$,
+	\[
+	\ex(n,K_{2,t})=\left(\frac{\sqrt{t-1}}2+o(1)\right)n^{3/2}.
+	\]
+	Here $t$ affects the leading coefficient while the exponent stays fixed.
+
+	The rational exponents conjecture asks a different question. Given
+	a rational $r\in[1,2]$, is there a graph $F$ with $\ex(n,F)=\Theta(n^r)$?
+	Bukh and Conlon~\cite{BC} realized each such $r$ by a finite family.
+	Conlon et al.~\cite[Theorem 1.2]{C} present a proof for a single graph.
+	Conjecture~\ref{conj} asks for a leading coefficient for a given graph.
+
+	In earlier work~\cite[Theorems 1.1 and 1.2]{WZ}, we disproved the
+	finite-family conjecture by forbidding $K_{2,4}$ and a $22$-vertex
+	bipartite graph $F$. Excluding $K_{2,4}$ bounds the \emph{codegree}
+	of each pair, the number of its common neighbours, by three. Counting
+	paths of length two then gives at most $(\sqrt3/2+o(1))n^{3/2}$ edges.
+	Near equality, almost every pair has codegree three. Excluding $F$
+	restricts how the resulting triples intersect and forces the order
+	of the graph to be close to an odd power of three.
+
+	We construct infinitely many single-graph counterexamples $\HH$.
+	In an $\HH$-free graph a pair may have codegree $n-2$. We show that
+	after deleting $o(n^{3/2})$ edges, pairs of codegree at least four
+	account for only $o(n^2)$ paths of length two.
+
+	\subsection{The construction and the main result}
+
+	For even $\ell\ge4$, take the $3\ell+1$ distinct points
+	\[
+	x_0,\ldots,x_{\ell-1},\quad y_0,\ldots,y_{\ell-1},\quad
+	b_1,\ldots,b_{\ell-1},\quad f,t.
+	\]
+	Define $2\ell$ triples by
+	\begin{align*}
+		&\{x_{i-1},x_i,b_i\},\quad \{y_{i-1},y_i,b_i\}
+		&&(1\le i<\ell),\\
+		&\{x_{\ell-1},x_0,f\},\quad \{y_{\ell-1},y_0,t\}. &&
+	\end{align*}
+	For each triple add two new vertices, called witnesses, each joined to its
+	three points. All $4\ell$ witnesses are distinct. These are the only edges
+	of the graph $\HH$. See Figure~\ref{fig:H}.
+
+	The rows share $b_1,\ldots,b_{\ell-1}$ and close with distinct points
+	$f,t$. In the finite-field construction of Section~\ref{lower}, the
+	same alternating sum of the shared points determines both closing
+	points. This rules out a copy of $\HH$.
+
+	\begin{figure}[!htb]
+		\centering
+		\begin{tikzpicture}[x=1.29cm,y=.82cm,
+			pt/.style={circle,draw,fill=white,minimum size=6.6mm,inner sep=0pt,font=\small},
+			tw/.style={rectangle,fill=black,inner sep=0pt,minimum size=4.6pt},
+			line width=.65pt]
+			\foreach \i in {0,1,2,3}{
+				\node[pt] (x\i) at (2*\i,1.45) {$x_{\i}$};
+				\node[pt] (y\i) at (2*\i,-1.45) {$y_{\i}$};
+			}
+			\foreach \i [evaluate=\i as \j using int(\i-1)] in {1,2,3}{
+				\node[pt] (b\i) at (2*\i-1,0) {$b_{\i}$};
+				\node[tw] (p\i) at (2*\i-1,1.45) {};
+				\node[tw] (q\i) at (2*\i-1,-1.45) {};
+				\draw (x\j)--(p\i)--(x\i) (y\j)--(q\i)--(y\i) (p\i)--(b\i)--(q\i);
+			}
+			\node[tw] (p4) at (3,2.43) {};
+			\node[tw] (q4) at (3,-2.43) {};
+			\node[pt] (f) at (3,3.32) {$f$};
+			\node[pt] (t) at (3,-3.32) {$t$};
+			\draw (f)--(p4) (t)--(q4);
+			\draw[rounded corners=5pt] (x0) |- (p4) -| (x3) (y0) |- (q4) -| (y3);
+		\end{tikzpicture}
+		\caption{The construction for $\ell=4$. Each square stands for two distinct
+			witnesses with the three indicated neighbours. The two rows share
+			$b_1,b_2,b_3$ and close with different points $f$ and $t$.}
+		\label{fig:H}
+	\end{figure}
+
+	\begin{thm}\label{main}
+		There is an absolute constant $\varepsilon>0$ such that for every
+		fixed even integer $\ell\ge58$ the following holds. The graph $\HH$
+		is $2$-connected and $2$-degenerate, with $7\ell+1$ vertices and $12\ell$
+		edges. Moreover,
+		\[
+		\frac1{\sqrt2}\le\liminf_{n\to\infty}\frac{\ex(n,\HH)}{n^{3/2}}
+		\le \frac{\sqrt3}{2}-\varepsilon
+		\quad\text{and}\quad
+		\limsup_{n\to\infty}\frac{\ex(n,\HH)}{n^{3/2}}=\frac{\sqrt3}{2}.
+		\]
+		In fact, $\ex(3^{2j},\HH)/3^{3j}\le \sqrt3/2-\varepsilon$ for every $j\ge j_0(\ell)$.
+		For any sequence of integers $n_i\to\infty$,
+		\[
+		\frac{\ex(n_i,\HH)}{n_i^{3/2}}\longrightarrow \frac{\sqrt3}{2}
+		\quad\Longleftrightarrow\quad
+		n_i\sim 3^{2j_i-1}\ \text{for some positive integers }j_i .
+		\]
+	\end{thm}
+
+	In particular, $H_{58}$ has $407$ vertices and $696$ edges.
+	For each fixed even $\ell\ge58$, we have $\log\ex(n,\HH)/\log n\to3/2$.
+	Thus the exponent in Conjecture~\ref{conj} would have to be $3/2$,
+	and the gap between the two limits rules out a leading coefficient.
+
+	We verify the graph properties in Theorem~\ref{main}. There are
+	$3\ell+1$ points and $4\ell$ witnesses. Each edge meets just one witness,
+	and each witness has degree three, giving $12\ell$ edges.
+	In each row the copies of $K_{2,3}$ form a cyclic sequence, with
+	consecutive copies meeting in a single point. These $\ell$ intersections
+	are distinct. Deleting one vertex leaves every copy connected and
+	removes at most one intersection, so each row stays connected.
+	The rows still share at least $\ell-2$ points $b_i$, proving
+	$2$-connectivity.
+
+	For $2$-degeneracy, delete $f,t$, then the four witnesses of the two
+	closing triples, and then $x_0,y_0$. For $i=1,\ldots,\ell-1$ in order,
+	delete the four witnesses of the two triples containing $b_i$, followed
+	by $b_i,x_i,y_i$. Each witness has already lost a neighbour when it is
+	deleted. Each point has at most two remaining neighbours at its deletion.
+	Thus every nonempty subgraph has a vertex of degree at most two.
+
+	\subsection{Why the normalized Tur\'an number oscillates}
+
+	Put $N_j=3^{2j-1}$ for $j\ge1$. Section~\ref{lower} gives two lower bounds. At every order,
+	$K_{2,3}$-free graphs give the lower bound needed for
+	$\ex(n,\HH)=\Theta(n^{3/2})$. At orders $n\sim N_j$, the finite-field
+	construction attains $\sqrt3/2$ asymptotically. The first proposition below
+	gives the matching upper bound. The second gives a uniform gap away
+	from the orders $N_j$.
+
+	\begin{prop}\label{upperprop}
+		For every fixed even $\ell\ge58$, every $n$-vertex $\HH$-free graph
+		has at most $(\sqrt3/2+o(1))n^{3/2}$ edges.
+	\end{prop}
+
+	\begin{prop}\label{rigid}
+		For every $\eta>0$ there exists $\delta=\delta(\eta)>0$ such that
+		for each even $\ell\ge58$ and all $n\ge n_0(\ell,\eta)$, every
+		$n$-vertex $\HH$-free graph $G$ satisfies
+		\[
+		e(G)\ge\left(\frac{\sqrt3}{2}-\delta\right)n^{3/2}
+		\quad\Longrightarrow\quad
+		|n/N_j-1|<\eta\quad\text{for some }j\ge1.
+		\]
+	\end{prop}
+
+	\begin{proof}[Proof of Theorem~\ref{main} from the propositions]
+		By Section~\ref{lower}, $\liminf_{n\to\infty}\ex(n,\HH)/n^{3/2}\ge1/\sqrt2$ and
+		$\ex(n_i,\HH)/n_i^{3/2}\ge \sqrt3/2-o(1)$ whenever $n_i\sim N_{j_i}$.
+		Proposition~\ref{upperprop} gives the matching upper bound at every
+		order. This proves the upper limit and one implication.
+
+		Conversely, if $\ex(n_i,\HH)/n_i^{3/2}\to \sqrt3/2$, Proposition~\ref{rigid} applied
+		to extremal graphs gives $\min_j|n_i/N_j-1|<\eta$ eventually for every
+		$\eta>0$. Choosing a minimizing $j_i$ gives $n_i\sim N_{j_i}$.
+
+		Finally, $3N_i=3^{2i}$ lies between $N_i$ and $N_{i+1}=9N_i$. For every $j$,
+		\[
+		\frac{3N_i}{N_j}\ge3\quad(j\le i),\qquad
+		\frac{3N_i}{N_j}\le\frac13\quad(j\ge i+1).
+		\]
+		Proposition~\ref{rigid} with $\eta=1/2$ therefore gives
+		$\ex(3^{2i},\HH)/3^{3i}<\sqrt3/2-\delta(1/2)$ for all sufficiently large $i$.
+		Taking $\varepsilon=\delta(1/2)$ proves the theorem. Only the threshold
+		for $i$ depends on $\ell$.
+	\end{proof}
+
+	\paragraph{Proof strategy.}
+	In Section~\ref{upper} we count weighted closed walks on ordered pairs.
+	The two coordinates trace the rows of Figure~\ref{fig:H}. A fourth
+	common neighbour of a witness pair lets one row close with a different
+	point. If too many paths of length two have endpoints of codegree at
+	least four after the edge deletion, we can choose a walk with all the
+	required vertices distinct, giving a copy of $\HH$.
+
+	In Section~\ref{orders} we use the walk count again. Although $H_4$
+	may occur, few admissible first steps extend to a copy of $H_4$.
+	This lets us sample just four steps for every $\ell$. Near equality,
+	almost every pair then has a unique completion to a triple.
+	Using~\cite[Lemmas 4.1, 4.2 and 5.1]{WZ}, we recover an abelian group
+	$K$ of order $(1+o(1))n$ and a subgroup $J$ of order $(1+o(1))\sqrt{3n}$.
+	We show that $K$ is a vector space over $\FF_2$ or $\FF_3$.
+	The ratio $|J|^2/|K|\to3$ then forces $|K|=3^{2j-1}$ for some $j$.
+
+	\section{Lower bounds}\label{lower}
+
+	Fix an even integer $\ell\ge58$ and put $H=\HH$. We prove
+	\[
+	\frac{\ex(n,H)}{n^{3/2}}\ge \frac1{\sqrt2}-o(1)\quad(n\to\infty),
+	\qquad
+	\frac{\ex(n,H)}{n^{3/2}}\ge \frac{\sqrt3}{2}-o(1)\quad\text{if }n\sim N_j,\ j\to\infty.
+	\]
+	Both arguments use the two witnesses attached to each triple of $H$.
+
+	\paragraph{A bound for all orders.}
+	Every triple in the construction of $H$ together with its two witnesses
+	spans a $K_{2,3}$. Thus every $K_{2,3}$-free graph is $H$-free.
+	By F\"uredi's theorem~\cite{F},
+	\[
+	\ex(n,H)\ge\ex(n,K_{2,3})=(1/\sqrt2+o(1))n^{3/2}.
+	\]
+
+	\paragraph{A construction on the odd powers of three.}
+	We next construct an $H$-free graph on $N_j$ vertices with
+	$(\sqrt3/2-o(1))N_j^{3/2}$ edges. We use the construction of Lazebnik and
+	Mubayi~\cite{LM} in the form given in~\cite[Proposition 2.1]{WZ}.
+	Let $q=3^j$ and write $\bar u=u+\FF_3$ for the coset of $u\in\FF_q$
+	modulo its additive subgroup $\FF_3$. Put $V_q=\FF_q\times(\FF_q/\FF_3)$, an additive group
+	of order $q^2/3=N_j$. For $x,a\in\FF_q$ and $Y,B\in\FF_q/\FF_3$
+	define a symmetric relation on $V_q$ by
+	\[
+	(x,Y)\ \mathcal R\ (a,B) \quad\Longleftrightarrow\quad
+	Y+B=\overline{ax}.
+	\]
+	Each element is related to $q$ elements, one for each $a$. There are $q$
+	diagonal pairs, since $2Y=\overline{x^2}$ has a unique solution for each $x$.
+	Deleting these diagonal pairs gives a simple graph with degree $q-1$
+	at the $q$ affected vertices and degree $q$ elsewhere. It has
+	$q(N_j-1)/2$ edges. We check $H$-freeness using the full relation.
+
+	For distinct $P_i=(x_i,Y_i)$, $i=1,2$, a common neighbour in the
+	relation is a pair $(a,B)$ satisfying both equations
+	$Y_i+B=\overline{ax_i}$. If $x_1=x_2$ there is no solution.
+	Otherwise $\overline{a(x_1-x_2)}=Y_1-Y_2$. There are exactly three
+	choices of $a$, since each coset has size three and multiplication
+	by $x_1-x_2$ is bijective. Each choice determines $B$. All three common neighbours are related to
+	$-P_1-P_2$, since adding the two equations
+	$Y_i+B=\overline{ax_i}$ and negating gives
+	$-Y_1-Y_2+B=\overline{a(-x_1-x_2)}$ in characteristic three. The first coordinate of $-P_1-P_2$ differs
+	from both $x_1$ and $x_2$. Thus if two distinct witnesses are related to
+	$P_1,P_2$ and to a third point $P_3$, their three common neighbours
+	must be $P_1,P_2,-P_1-P_2$. In particular $P_1+P_2+P_3=0$.
+
+	Suppose the graph contains $H$. Identify its points with the
+	corresponding elements of $V_q$. Each defining triple has two common
+	witnesses, so its three points sum to zero. Consequently
+	$x_i=-x_{i-1}-b_i$ and $y_i=-y_{i-1}-b_i$ for $1\le i<\ell$. As $\ell$ is even,
+	\[
+	f=-x_{\ell-1}-x_0
+	=\sum_{i=1}^{\ell-1}(-1)^{i-1}b_i
+	=-y_{\ell-1}-y_0=t,
+	\]
+	contrary to the distinctness of $f,t$. Since $q=\sqrt{3N_j}$, this gives
+	\[
+	\frac{\ex(N_j,H)}{N_j^{3/2}}\ge\frac{q(N_j-1)}{2N_j^{3/2}}
+	=\frac{\sqrt3}{2}\left(1-\frac1{N_j}\right).
+	\]
+	If $n\sim N_j$, add isolated vertices or delete $o(N_j)$ vertices.
+	Deletion costs at most $q$ edges per vertex, hence $o(N_j^{3/2})$
+	edges in total. This proves the second bound.
+
+	\section{The upper bound}\label{upper}
+
+	We prove Proposition~\ref{upperprop} for fixed even $\ell\ge58$.
+	Write $H=\HH$. All implicit constants and thresholds for $n$ in this
+	section may depend on $\ell$.
+
+	\subsection{Counting paths of length two}
+
+	Write $\binom Z2$ for the set of unordered pairs of distinct elements of
+	a set $Z$. For a graph $G$ write $N(v)$ for the neighbourhood of $v$, $d(v)=|N(v)|$
+	and $\Delta=\max_v d(v)$. For an unordered pair $P=\{u,v\}$ of distinct
+	vertices put
+	\[
+	S_P=N(u)\cap N(v),\qquad r_P=|S_P|.
+	\]
+	Thus $r_P$ is the codegree of $u,v$. We also write $r_{uv}=r_P$. Write $P\sim Q$ if $P\subseteq S_Q$, or equivalently
+	$Q\subseteq S_P$. The pairs $P$ and $Q$ are then disjoint. For fixed $P$ there
+	are $\binom{r_P}{2}$ choices of $Q$. We count incidences $(P,Q)$ in the
+	indicated order. For positive sequences we use $\sim$ in its usual asymptotic
+	sense. Throughout, almost all elements of a finite set means all but a
+	proportion $o(1)$ as the order of the graph tends to infinity.
+
+	The $H$-free graph $K_{2,n-2}$ has a pair of codegree $n-2$.
+	For the edge bound it suffices to show that, after deleting $o(n^{3/2})$
+	edges, pairs of codegree at least four account for only $o(n^2)$ paths
+	of length two. For the analysis of near equality in Section~\ref{orders}
+	we also need to bound the number of incidences $P\sim Q$ with $r_P=3$
+	and $r_Q\ge4$ by $o(n^2)$. This requires a separate estimate, since
+	$Q$ contributes $r_Q$ paths but $\binom{r_Q}2$ incidences.
+
+	Put $L=\log n$, $D=\sqrt n\,L$ and $A=n^{1/7}$. We separate the
+	codegrees larger than $A$ from those between $4$ and $A$.
+
+	\begin{prop}\label{cap}
+		Let $G$ be an $H$-free graph on $n$ vertices with $\Delta\le D$. Then
+		\begin{align}
+			\sum_{Q:\,r_Q>A}r_Q
+			&=O(n^2L^3/\sqrt A),\label{tail}\\
+			\big|\{(P,Q): P\sim Q,\ r_P\le A<r_Q\}\big|
+			&=O(n^2/L),\label{mixed}\\
+			\sum_{Q:\,4\le r_Q\le A} r_Q^2
+			&=O(n^2/L).\label{small}
+		\end{align}
+		In particular $\sum_{Q:\,r_Q\ge4} r_Q=o(n^2)$.
+	\end{prop}
+
+	We first deduce Proposition~\ref{upperprop} from Proposition~\ref{cap}.
+	We prove the latter in Section~\ref{pairs} after developing the required
+	walk count. For an $H$-free graph with $\Delta\le D$, each path of length two
+	is counted once at its middle vertex and once by its pair of endpoints.
+	Cauchy--Schwarz and Proposition~\ref{cap} therefore give
+	\begin{equation}\label{jensen}
+		\frac{2e(G)^2}{n}-e(G)
+		\le\sum_v\binom{d(v)}2=\sum_P r_P
+		\le 3\binom n2+o(n^2).
+	\end{equation}
+	In particular $e(G)\le(\sqrt3/2+o(1))n^{3/2}$. We must remove the degree
+	condition without losing a positive proportion of the edges.
+
+	\begin{lem}\label{trim}
+		From every $H$-free graph on $n$ vertices one can delete $o(n^{3/2})$ edges
+		so that the remaining graph has maximum degree at most $\sqrt n\log n$.
+	\end{lem}
+	\begin{proof}
+		Put $b_n=\max_{1\le m\le n}\ex(m,H)/m^{3/2}$. Let $S$ consist of the
+		$a=\lfloor n/\sqrt{\log n}\rfloor$ vertices of largest degree in $G$.
+		For large $n$ we have $2a\le n$. Take a uniformly random $a$-subset of
+		$V(G)\setminus S$ and add it to $S$. Each edge from $S$ to its complement
+		appears with probability $a/(n-a)$, so
+		\[
+		e(S,V(G)\setminus S)\le\frac{n-a}{a}b_n(2a)^{3/2},
+		\qquad e(G[S])\le b_na^{3/2}.
+		\]
+		Isolating $S$ thus costs $O(b_n n\sqrt a)=o(b_n n^{3/2})$ edges.
+		Each remaining degree is at most $2b_n n^{3/2}/a$, since the $a$ vertices
+		of $S$ had at least that vertex's original degree.
+
+		Suppose $b_n$ is unbounded. Choose orders $n\to\infty$ for which
+		$b_n=\ex(n,H)/n^{3/2}\to\infty$, and start with an extremal graph.
+		After isolating $S$, greedily colour the edges properly with
+		$k=\lceil 4b_n n^{3/2}/a\rceil$ colours. Each edge meets fewer than $k$
+		other edges. The $\lceil k/b_n\rceil$ largest colour classes contain at least
+		a $1/b_n$ fraction of the remaining edges. Their union has at least
+		$(1-o(1))n^{3/2}$ edges and maximum degree at most
+		$\lceil k/b_n\rceil=O(\sqrt{n\log n})$. For large $n$ this contradicts
+		\eqref{jensen}, since $\sqrt3/2<1$. Thus $b_n=O(1)$.
+		The original deletion now costs $o(n^{3/2})$ edges and leaves maximum
+		degree $O(\sqrt{n\log n})\le\sqrt n\log n$ for large $n$.
+	\end{proof}
+
+	\begin{proof}[Proof of Proposition~\ref{upperprop} assuming Proposition~\ref{cap}]
+		Apply Lemma~\ref{trim} and use~\eqref{jensen} on the remaining graph.
+		Adding back $o(n^{3/2})$ edges preserves the asserted bound.
+	\end{proof}
+
+	\subsection{Weighted closed walks on ordered pairs}
+
+	A step from $(x,y)$ to $(x',y')$ encodes two triples $\{x,x',b\}$
+	and $\{y,y',b\}$ with separate witness pairs. A closed walk of length
+	$\ell$ traces both rows of Figure~\ref{fig:H} at once. To obtain $H$
+	we must avoid unintended identifications and change the shared point
+	$b$ on the last step of one row. We address the first condition by
+	using the vertices of the host graph as labels.
+
+	We use the method of counting cycles with repeated colours or vertices
+	from Janzer~\cite[Lemmas 2.1 and 2.2]{J} and the degree normalization of
+	Janzer and Sudakov~\cite[Section 3]{JS}. We give the form needed here,
+	where both vertices and edges carry sets of labels and edges may have
+	different weights.
+
+	\begin{lem}\label{trace}
+		Fix an even integer $k\ge4$. Let $R$ be a nonempty loopless undirected multigraph on at most $n^2$ vertices
+		with positive edge weights and no isolated vertices. Let $d_v$ denote the
+		sum of the weights of the edges incident with $v$. Each vertex and each edge
+		carries at most $s$ labels, where $s$ is fixed. Vertex labels and edge labels
+		come from disjoint sets. Adjacent vertices have no common label.
+		Suppose that for every vertex $v$ and label $a$,
+		\begin{enumerate}[label=(\roman*)]
+			\item the total weight of edges from $v$ to vertices carrying $a$ is at most
+			$\delta d_v$,
+			\item the total weight of edges at $v$ carrying $a$ is at most $\delta d_v$.
+		\end{enumerate}
+		If $\delta n^{4/k}=o(1)$, then for all sufficiently large $n$ there is a
+		closed walk of length $k$ whose $k$ vertex positions and $k$ edge
+		positions have pairwise disjoint label sets.
+	\end{lem}
+
+	\begin{proof}
+		Let $M$ be the symmetric matrix with entry $M_{uv}$ equal to the sum of
+		$w(e)/\sqrt{d_ud_v}$ over edges $e$ joining $u$ and $v$, where $w(e)$ is
+		the weight of $e$. Put $h_v=\sqrt{d_v}$, so that $Mh=h$. For an edge label
+		$a$, let $B_a$ be the matrix obtained by restricting the sum to the edges
+		carrying $a$, with the same denominators. For a vertex label $a$, let $P_a$
+		be the diagonal projection onto the vertices carrying $a$. Entrywise,
+		\[
+		B_a h\le\delta h,\qquad \sum_a B_a\le sM,\qquad
+		MP_a h\le\delta h,\qquad \sum_a P_a\le sI.
+		\]
+		It follows that
+		\[
+		\sum_a B_a^2 h\le s\delta h,\qquad
+		\sum_a P_a M^2P_a h\le s\delta h .
+		\]
+		For the second inequality use $M^2P_a h\le \delta Mh=\delta h$.
+		Both matrices on the left are symmetric with nonnegative entries.
+		Conjugating each by the diagonal matrix with diagonal $h$ gives a matrix
+		with row sums at most $s\delta$. Hence each of the original matrices has
+		operator norm at most $s\delta$.
+
+		Put $m=k-2$. For a real symmetric matrix $B$ and an integer $0\le j\le m$ we have
+		\begin{equation}\label{interpolate}
+			\tr(B M^j B M^{m-j})\le \tr(B^2 M^m).
+		\end{equation}
+		Indeed, in an orthonormal eigenbasis of $M$ the left side is
+		$\sum_{u,v} B_{uv}^2\lambda_v^j\lambda_u^{m-j}$, where $\lambda_u$ are the
+		eigenvalues of $M$. The absolute value of the product of powers is at most
+		$(j/m)|\lambda_v|^m+(1-j/m)|\lambda_u|^m$.
+		Now use the symmetry of $B$ and the fact that $m$ is even.
+		For a real symmetric matrix $P$ and an integer $2\le j\le k-2$, the same argument gives
+		\begin{equation}\label{interpolateV}
+			\tr(P M^j P M^{k-j})\le\tr(P M^2P M^{k-2}).
+		\end{equation}
+		Here we take the weighted arithmetic mean of the products of absolute
+		eigenvalue powers with exponent pairs $(2,k-2)$ and $(k-2,2)$.
+		Their exponents interpolate to $(j,k-j)$, and the two sums agree.
+
+		The trace $\tr(M^k)$ counts closed walks with a specified initial
+		position and direction. A walk chooses a particular edge at each step
+		and has weight equal to the product of the normalized edge weights.
+		For any two edge positions with $j$ steps between them, the total weight
+		of walks sharing a label there is at most
+		\[
+		\sum_a\tr(B_a M^j B_a M^{m-j})
+		\le\tr\bigg(\Big(\sum_a B_a^2\Big) M^m\bigg)
+		\le s\delta\tr(M^m).
+		\]
+		The first inequality uses \eqref{interpolate}. The second holds since
+		$M^m$ is positive semidefinite. Summing over labels can count a walk
+		more than once, which gives an upper bound. For two nonadjacent vertex
+		positions at distance $j$ along the walk, use \eqref{interpolateV} and
+		$\sum_a P_a M^2 P_a$ to obtain the same bound. Adjacent positions have
+		disjoint vertex labels by assumption.
+
+		Since $Mh=h$ and $k$ is even, $\tr(M^k)\ge1$. H\"older's inequality
+		applied to the absolute eigenvalues gives
+		\[
+		\tr(M^{k-2})
+		\le n^{4/k}\big(\tr(M^k)\big)^{1-2/k}
+		\le n^{4/k}\tr(M^k).
+		\]
+		There are fewer than $k^2$ pairs of positions of the same type.
+		Thus walks with a repeated label have total weight $o(\tr(M^k))$.
+	\end{proof}
+
+	We use Lemma~\ref{trace} with $k=\ell$ below and with $k=\ell-2$
+	in Section~\ref{orders}. Put
+	\[
+	T=\frac{\sqrt A}{L^4},\qquad
+	B=n^{3/2}\sqrt{DT}=\frac{n^2}{(AL)^{3/2}}.
+	\]
+	The condition on $\ell$ is used in the estimate
+	\[
+	\frac{n^{4/\ell}}{T}\le n^{\,4/58-1/14}L^4=n^{-1/406}L^4=o(1).
+	\]
+	A witness pair $Q$ with $r_Q\ge4$ gives the extra choice needed to
+	close the two rows differently. In an $n$-vertex graph $G$, a
+	\emph{transition} $(x,x',b,Q,z)$ consists of an unordered pair $Q$
+	and four distinct elements $x,x',b,z$ of $S_Q$. Both $\{x,x',b\}$ and
+	$\{x,x',z\}$ have witnesses $Q$. We reserve $z$ for the last step.
+
+	We weight transitions to control how often a single label occurs.
+	Take nonnegative weights invariant under interchanging $x$ and $x'$.
+	Let $m_b(x)$ be the sum of the weights with $x$ and $b$ fixed. Put
+	\[
+	M_b=\sum_x m_b(x),\qquad M=\sum_b M_b.
+	\]
+	For any prescribed entries we sum the weights over all choices of the
+	remaining entries.
+
+	\begin{lem}\label{embed}
+		Suppose that $G$ is $H$-free and $1\le R\le A^2$. Let $U=D/R$ and let $C$
+		be a fixed constant. Suppose the following hold.
+		\begin{enumerate}[label=(\roman*)]
+			\item For all $x,b$ we have $m_b(x)\le C$.
+			\item With $b$ fixed, the weight of transitions with a prescribed vertex
+			in $Q$ is at most $CU$. The same bound holds with $x$ fixed in place of $b$.
+			\item One of the following two bounds holds throughout. With $x,b$ fixed,
+			prescribing $x'$ or $z$ gives weight at most $C m_b(x)/T$. Alternatively,
+			with $x$ fixed, prescribing $x'$ or $z$ gives weight at most $CU$.
+		\end{enumerate}
+		Then $M<B/\sqrt R$ for all sufficiently large $n$.
+	\end{lem}
+
+	\begin{proof}
+		Suppose $M\ge B/\sqrt R$. Pair two transitions having the same $b$ and
+		multiply their weights. Sum over the last coordinate of the second
+		transition, which we will not use. We obtain an ordered step
+		\[
+		(x,y)\longrightarrow(x',y')\qquad
+		\text{with edge labels }\{b,z\}\cup Q\cup Q',
+		\]
+		where $Q'$ is the witness pair of the second transition. Keep the individual
+		choices of $b,z,Q,Q'$ even when the endpoints agree with those of another
+		step. The weight is unchanged under reversal. The total ordered weight
+		$W$, the weight $d_0(v)$ leaving $v=(x,y)$, and the average over $n^2$
+		ordered pairs are
+		\[
+		W=\sum_b M_b^2,\qquad d_0(v)=\sum_b m_b(x)m_b(y),\qquad
+		\bar d=W/n^2 .
+		\]
+		By Cauchy--Schwarz and the choice of $B$,
+		\begin{equation}\label{avg}
+			W\ge M^2/n,\qquad
+			\bar d\ge M^2/n^3\ge UT,\qquad
+			\frac{nU}{M}\le \sqrt{\frac{D}{nTR}}=o(1).
+		\end{equation}
+
+		First discard steps for which the four endpoint entries and six edge
+		labels are not all distinct. For a fixed first transition, the second
+		can meet any one of its five vertices other than $b$ at $y$ or $y'$
+		with weight at most $2C$, by (i) and symmetry. The cost of meeting it
+		at a witness is at most $CU$ by (ii). All other required inequalities
+		hold within the two transitions. As $U\ge1$, the total discarded weight
+		is $O(UM)=o(W)$ by \eqref{avg}.
+
+		Independently assign each vertex of $G$ to one of two classes with equal
+		probabilities. Keep a step if its four endpoint entries belong to the
+		first class and its six edge labels to the second. Each remaining step
+		has probability $2^{-10}$ of being kept. Fix a partition retaining at
+		least $cW$ ordered weight, where $c=2^{-11}$. Discard steps of weight zero.
+		Identify each remaining step and its
+		reverse to form one undirected edge of the same weight. The vertex
+		$(x,y)$ carries the labels $\{x,y\}$. The partition separates vertex
+		labels from edge labels, and adjacent vertices have disjoint labels.
+
+		Successively delete a vertex $v$ if its current weighted degree is less
+		than $(c/8)(d_0(v)+\bar d)$. Each deleted edge accounts for two ordered
+		steps. The loss in ordered weight is at most
+		\[
+		\frac{2c}{8}\sum_v(d_0(v)+\bar d)\le
+		\frac{c}{4}(W+n^2\bar d)=\frac{cW}{2}.
+		\]
+		The remaining multigraph is nonempty, and the degree at each remaining
+		$v$ is at least both $cd_0(v)/8$ and $c\bar d/8$.
+
+		At $v=(x,y)$, prescribing $b$ costs at most $C^2$ in the original
+		outgoing weight. Prescribing a witness in either pair costs at most
+		$2C^2U$, by (ii) and the bound on the other factor. Under the first
+		bound in (iii), prescribing $x'$, $y'$ or $z$ costs at most
+		$C d_0(v)/T$ per position, by summing the products over $b$.
+		Under the second bound it costs at most $C^2U$ per position.
+		The same upper bounds apply after the deletions. By \eqref{avg}, both
+		conditions of Lemma~\ref{trace} hold with $\delta=O(1/T)$ and $s=6$.
+
+		Take a walk given by Lemma~\ref{trace}. Read its two coordinates as the
+		$x_i$ and $y_i$ in the definition of $H$. For the first $\ell-1$ steps
+		use $b$ in both triples. On the last step put $f=z$ on the first
+		coordinate and $t=b$ on the second. The two witnesses in $Q$ are
+		adjacent to $z$ as required. Disjointness of the labels makes all
+		points and witnesses distinct, so this is a copy of $H$.
+	\end{proof}
+
+	\subsection{Pairs of large codegree}\label{pairs}
+
+	We prove Proposition~\ref{cap}. For the largest codegrees we count
+	triples with few common neighbours. We then apply Lemma~\ref{embed}
+	with two choices of weights, first to count incidences $P\sim Q$ and
+	then to count ordered quadruples in $S_Q$. Put $p=3\ell+1$.
+
+	\begin{lem}\label{huge}
+		Under the assumptions of Proposition~\ref{cap}, for each vertex $x$,
+		\[
+		\sum_{y\ne x:\,r_{xy}\ge p} r_{xy}^3=O(d(x)^3).
+		\]
+	\end{lem}
+	\begin{proof}
+		Put $h=7\ell+1$. Call a triple of vertices deficient if it has fewer than $h$ common
+		neighbours in $G$. Every $p$-set contains a deficient triple. Otherwise
+		map the $p$ points of $H$ bijectively onto that set and choose the $4\ell$
+		witnesses one at a time. Each choice has at least $h$ candidates, and
+		fewer than $h$ vertices have been used, including all the points.
+
+		For $r=r_{xy}\ge p$, count the incidences between $p$-subsets of
+		$S_{\{x,y\}}$ and deficient triples they contain. Each triple lies in $\binom{r-3}{p-3}$ such subsets,
+		so there are at least $\binom r3/\binom p3$ deficient triples there.
+		A deficient triple in $N(x)$ can occur for fewer than $h$ choices of $y$,
+		since $y$ must be a common neighbour of the triple. Summing over $y$ gives
+		the result, as $\binom r3$ is bounded below by a positive constant times
+		$r^3$ for $r\ge p$.
+	\end{proof}
+
+	We next count incidences by placing a bound on $r_P$ and allowing
+	$r_Q$ to vary.
+
+	\begin{lem}\label{incidence}
+		Let $G$ be as in Proposition~\ref{cap}. Let $1\le R\le A^2$, let $\cP$ be
+		any collection of pairs with $r_P\le 2R$, and let $\cQ$ be any collection
+		of pairs. Then
+		\[
+		2\big|\{(P,Q)\in\cP\times\cQ:P\sim Q\}\big|
+		\le T\sum_{Q\in\cQ}r_Q+B R^{3/2}
+		\]
+		for all sufficiently large $n$.
+	\end{lem}
+
+	\begin{proof}
+		For $Q\in\cQ$ and $b\in S_Q$ put
+		\[
+		E_Q(b)=\{x\in S_Q\setminus\{b\}:\{b,x\}\in\cP\},\qquad
+		u_Q(b)=|E_Q(b)|.
+		\]
+		The left side counts the choices of $(Q,b,x)$ with $x\in E_Q(b)$, since
+		each $P$ has two orderings. Those with $u_Q(b)<T$ contribute at most
+		$T\sum_{Q\in\cQ}r_Q$.
+
+		For $u_Q(b)\ge T$ take distinct $x,x'\in E_Q(b)$ and any
+		$z\in S_Q\setminus\{x,x',b\}$. Assign the transition $(x,x',b,Q,z)$ weight
+		\[
+		\frac{1}{R^2(u_Q(b)-1)(r_Q-3)}.
+		\]
+		All other weights are zero. Here $r_Q\ge u_Q(b)+1$, so for sufficiently
+		large $n$ both factors after $R^2$ are positive. The weight for a fixed
+		retained $(Q,b,x)$ sums to $1/R^2$. Thus $m_b(x)\le 2$ since $Q$ is one
+		of at most $\binom{\lfloor 2R\rfloor}{2}$ pairs in $S_{\{b,x\}}$.
+		Prescribing $x'$ or $z$ costs at most a fraction $2/T$ of the weight for
+		fixed $Q,b,x$, by the two denominators and $T\to\infty$.
+		For fixed $b$ and a prescribed witness $v$, there are at most $D$ choices of
+		$x\in N(v)$ and at most $2R$ choices of the other witness. This gives weight
+		at most $2D/R$. With $x$ fixed instead, count $b\in N(v)$ in the same way.
+		Lemma~\ref{embed} now gives $M<B/\sqrt R$. The retained choices of $(Q,b,x)$
+		number $R^2M<B R^{3/2}$.
+	\end{proof}
+
+	\begin{proof}[Proof of Proposition~\ref{cap}]
+		We have
+		\[
+		\sum_Q r_Q=\sum_v\binom{d(v)}2\le nD^2/2 .
+		\]
+		Since $A^2\ge p$ for large $n$, Lemma~\ref{huge} gives
+		\[
+		\sum_{Q:\,r_Q>A^2}r_Q
+		\le A^{-4}\sum_{Q:\,r_Q>A^2}r_Q^3
+		=O(nD^3/A^4)=O(n^2 L^3/\sqrt A).
+		\]
+		For the range $A<r_P\le A^2$, divide the pairs into classes
+		$R<r_P\le\min\{2R,A^2\}$ with $R=2^i A<A^2$, $i\ge0$.
+		Apply Lemma~\ref{incidence} to such a class $\cP$ and all pairs $Q$.
+		The left side equals $\sum_{P\in\cP}r_P(r_P-1)$ and is at least
+		$(R/2)\sum_{P\in\cP}r_P$. Consequently
+		\[
+		\sum_{P\in\cP} r_P=O\big(TnD^2/R+B\sqrt R\big).
+		\]
+		The sums of $1/R$ and $\sqrt R$ over the intervals are $O(1/A)$ and
+		$O(A)$, respectively. Thus the contribution from this range is
+		$O(TnD^2/A+BA)=O(n^2/\sqrt A)$, proving \eqref{tail}.
+
+		For \eqref{mixed}, apply Lemma~\ref{incidence} with $R=A$,
+		$\cP=\{P:r_P\le A\}$ and $\cQ=\{Q:r_Q>A\}$. By \eqref{tail} the resulting
+		bound is
+		\[
+		O\big(Tn^2 L^3/\sqrt A+BA^{3/2}\big)=O(n^2/L).
+		\]
+
+		It remains to prove \eqref{small}. For $4\le r_Q\le A$ let $p_Q$ be the
+		proportion of ordered quadruples $(x,x',b,z)$ of distinct elements of
+		$S_Q$ for which all six pairs have codegree at most $A$. For each two
+		positions the unordered pair is uniform in $\binom{S_Q}{2}$. Hence
+		\[
+		(1-p_Q)\binom{r_Q}{2}
+		\le 6\big|\{P:P\sim Q,\ r_P>A\}\big|.
+		\]
+		Summing and interchanging the two pairs in \eqref{mixed} gives
+		$\sum_{4\le r_Q\le A}(1-p_Q)r_Q^2=O(n^2/L)$.
+
+		For each of the quadruples counted by $p_Q$ give $(x,x',b,Q,z)$ weight
+		\[
+		\frac{1}{A^2(r_Q-2)(r_Q-3)} .
+		\]
+		Give every other transition weight zero. Fixing any two point positions
+		leaves at most $A^2$ choices for $Q$ by the codegree bound on that pair.
+		For each $Q$ there are at most $(r_Q-2)(r_Q-3)$ ways to fill the two
+		remaining positions. Thus the weight with two point positions prescribed
+		is at most one. With $x$ and a witness $v$ prescribed, there are at most
+		$D$ choices for $b\in N(v)$ and at most $A$ choices for the other witness
+		since $r_{xb}\le A$. For given $x,b,Q$ the weight is at most $A^{-2}$.
+		The resulting bound $D/A$ also holds with $b$ and $v$ prescribed.
+		We can therefore use the second bound in Lemma~\ref{embed}(iii) with
+		$R=A$. Counting the ordered quadruples gives
+		\[
+		\sum_{Q:\,4\le r_Q\le A}p_Q r_Q(r_Q-1)
+		=A^2 M<BA^{3/2}=n^2/L^{3/2}.
+		\]
+		This proves \eqref{small}. The last assertion follows from \eqref{tail}
+		and \eqref{small} since $L^3/\sqrt A=o(1)$.
+	\end{proof}
+
+	\section{The orders of nearly extremal graphs}\label{orders}
+
+	We prove Proposition~\ref{rigid}. The key is to find a finite abelian
+	group $K$ and a subgroup $J$ such that
+	\[
+	|K|\sim n,\qquad |J|\sim\sqrt{3n}.
+	\]
+	Almost all vertices will be represented in $K$, and a typical
+	neighbourhood will differ little from a coset of $J$. We shall show
+	that $K$ is a vector space over $\FF_2$ or $\FF_3$. The ratio
+	$|J|^2/|K|\to3$ will then force $|K|=3^{2j-1}$ for some $j$.
+
+	\subsection{A reduction to four steps}
+
+	The constant $\delta$ in Proposition~\ref{rigid} must be independent
+	of $\ell$. Errors in sampling the two rows of $\HH$ could accumulate
+	over $\ell$ steps. We sample the two rows of $H_4$ instead. An $\HH$-free
+	graph may contain $H_4$, but only $o(n^3)$ of the first steps defined
+	below can extend to a copy under the degree bound of Lemma~\ref{trim}.
+
+	Let $G$ be any graph on $n$ vertices. Form an undirected multigraph $R$
+	whose vertices are ordered pairs $(x,y)$ of distinct vertices of $G$.
+	Join $(x,y)$ to $(x',y')$ for every choice of $b$ and two unordered
+	witness pairs $Q,Q'$ satisfying the following conditions.
+	\begin{enumerate}[label=(\roman*)]
+		\item The nine vertices $x,y,x',y',b$ and the members of $Q,Q'$ are distinct.
+		\item $S_Q=\{x,x',b\}$ and $S_{Q'}=\{y,y',b\}$.
+		\item Every pair within either of these two triples has codegree three.
+	\end{enumerate}
+	Keep different choices as different edges, identifying each choice
+	with its reversal. The vertex $(x,y)$ has labels $x,y$ and the edge
+	has the five labels in $\{b\}\cup Q\cup Q'$. Call an edge \emph{marked}
+	if in one of its two directions it occurs as the first step of a copy
+	of $H_4$ in $G$. Thus $(x,y)$ and $(x',y')$ play the roles of
+	$(x_0,y_0)$ and $(x_1,y_1)$, $b$ plays the role of $b_1$, and $Q,Q'$
+	are the two witness pairs for these triples. There are no additional
+	codegree requirements on the remaining steps of the copy.
+	Write $M(G)$ for the number of marked edges.
+
+	\begin{lem}\label{mark}
+		For each fixed even $\ell\ge58$, if $G$ is $\HH$-free and
+		$\Delta\le\sqrt n\log n$, then $M(G)=o(n^3)$.
+	\end{lem}
+	\begin{proof}
+		Suppose that $M(G)\ge\gamma n^3$ for some fixed $\gamma>0$ and
+		arbitrarily large $n$. For each marked edge fix a direction and one
+		copy of $H_4$ witnessing the mark. Independently assign each vertex
+		of $G$ to one of three classes with equal probabilities. Keep a
+		marked edge if its four endpoint labels lie in the first class,
+		its five edge labels lie in the second, and the other $20$ vertices
+		of the chosen copy lie in the third. Each edge survives with probability
+		$3^{-29}$. Fix a partition keeping at least $\gamma 3^{-29}n^3$ edges.
+		Successively delete vertices of degree less than $\gamma 3^{-29}n/2$.
+		Since $R$ has at most $n^2$ vertices, a nonempty multigraph remains.
+
+		At a fixed $(x,y)$, prescribing $b$ allows at most three choices for
+		$Q$ from the three common neighbours of $x,b$, and likewise at most
+		three choices for $Q'$. These pairs determine $x',y'$. Prescribing
+		$x'$ allows at most three choices for $Q$ from the common neighbours
+		of $x,x'$. Each determines $b$, leaving at most three choices for
+		$Q'$. The same holds for $y'$. A prescribed witness $v$ in $Q$ requires
+		$b\in N(v)$, giving at most $9\Delta$ choices. This bound also holds
+		for a witness in $Q'$. Thus each label occurs on $O(1+\Delta)$
+		incident edges or opposite endpoints at a given vertex.
+
+		Use Lemma~\ref{trace} with unit weights, $s=5$ and $k=\ell-2$.
+		The partition separates vertex labels from edge labels. The local bounds
+		give $\delta=O_\gamma((1+\Delta)/n)$, so $\delta n^{4/(\ell-2)}=o(1)$.
+		Take an edge of the resulting closed walk and consider its chosen copy
+		of $H_4$. The other $\ell-3$ edges form a path between the same ordered
+		pairs, which we traverse in the direction of the chosen first step.
+		The internal vertex labels, new shared points and witnesses of the path
+		are pairwise distinct and avoid all nine vertices of the first step
+		by the disjointness of the labels.
+		The third class keeps them away from the remaining $20$ vertices of
+		the copy.
+
+		Replace the first step of the copy by this path. Follow it by the
+		second and third steps of the copy, then close with its two distinct
+		points $f,t$. This gives $(\ell-3)+2=\ell-1$ steps with common labels
+		and one closing step. We have obtained a copy of $\HH$, a contradiction.
+	\end{proof}
+
+	We now pass from estimates for fixed $\ell$ to a uniform gap.
+	Suppose Proposition~\ref{rigid} fails for some $\eta>0$.
+	For each integer $i\ge1$ there is an even $\ell_i\ge58$ for which
+	arbitrarily large orders $n$ admit an $H_{\ell_i}$-free graph with
+	at least $(\sqrt3/2-1/i)n^{3/2}$ edges and $|n/N_j-1|\ge\eta$ for every
+	$j\ge1$. We fix $\ell_i$ before choosing the order. We may then take such an order $n=n_i$
+	as large as needed, with $n_i>n_{i-1}$ for $i>1$.
+	By Lemma~\ref{trim} delete at most $n^{3/2}/i$ edges to obtain
+	a graph $G$ with $\Delta\le\sqrt n\log n$. Define
+	\[
+	W(G)=\sum_{P:\,r_P\ge4}r_P,\qquad
+	I(G)=|\{(P,Q):P\sim Q,\ r_P=3,\ r_Q\ge4\}|.
+	\]
+	For fixed $\ell_i$, Proposition~\ref{cap} gives $W(G)=o(n^2)$
+	and $I(G)=o(n^2)$. Indeed, for $4\le r_Q\le A$ use~\eqref{small},
+	and for $r_Q>A$ use~\eqref{mixed}. By taking $n_i$ large enough for
+	this $\ell_i$ we can impose $W(G)+I(G)\le n^2/i$ and, by
+	Lemma~\ref{mark}, $M(G)\le n^3/i$. Consequently, along the chosen
+	sequence,
+	\begin{equation}\label{sequence}
+		e(G)\sim \frac{\sqrt3}{2}n^{3/2},\qquad W(G)+I(G)=o(n^2),\qquad M(G)=o(n^3).
+	\end{equation}
+	The edge upper bound follows by counting paths as in~\eqref{jensen}
+	using $W(G)=o(n^2)$. From here on all estimates use only
+	\eqref{sequence} and the degree bound. In particular they do not depend
+	on the lengths $\ell_i$.
+
+	\subsection{From common neighbours to triples}
+
+	Put $X=V(G)$ and $d=\sqrt{3n}$. We say that a pair is \emph{regular}
+	if it has codegree three and every pair in its common neighbourhood
+	also has codegree three.
+
+	\begin{lem}\label{near}
+		We have
+		\[
+		\sum_{w\in X}(d(w)-d)^2=o(n^2).
+		\]
+		For all but $o(n^2)$ pairs $P\in\binom X2$, both $P$ and every
+		$Q\in\binom{S_P}2$ are regular.
+	\end{lem}
+	\begin{proof}
+		By Cauchy--Schwarz and~\eqref{sequence},
+		$\sum_w d(w)^2\ge 4e(G)^2/n=(3-o(1))n^2$. On the other hand
+		\[
+		\sum_w d(w)^2=2e(G)+2\sum_P r_P
+		\le 2e(G)+6\binom n2+2W(G)=(3+o(1))n^2.
+		\]
+		Expanding the squares proves the first assertion.
+		Now $\sum_P r_P=3\binom n2+o(n^2)$ and the total excess above three
+		is at most $W(G)$. Thus the total deficit below three is $o(n^2)$.
+		All but $o(n^2)$ pairs have codegree three.
+
+		For a pair $P$ of codegree three to be irregular, some $Q\sim P$
+		must have codegree different from three. Each $Q$ of codegree at most
+		two is incident with at most one pair, and the remaining exceptions
+		contribute at most $I(G)$ incidences. Hence only $o(n^2)$ pairs are
+		irregular. If a regular $P$ is incident with an irregular $Q$, then
+		$r_Q=3$, so this $Q$ is incident with just three pairs.
+		This excludes only $o(n^2)$ further choices of $P$.
+	\end{proof}
+
+	A partial Steiner triple system on $X$ is a collection of triples of $X$
+	in which each pair lies in at most one triple. We say that a pair is
+	covered if it lies in a triple of the system. We shall obtain such a
+	system from common neighbourhoods, with almost all pairs covered.
+
+	Let $P=\{u,v\}$ satisfy Lemma~\ref{near}. Each of the three
+	pairs $Q$ in $S_P$ has a common neighbourhood of the form $\{u,v,w\}$.
+	The third point $w$ could a priori depend on $Q$. We use the two rows
+	of $H_4$ to show that almost always the three choices agree.
+
+	For $u,v,w\in X$ and $Q\in\binom X2$ put
+	\[
+	k(u,v,w,Q)=
+	\begin{cases}
+		1/3,&\text{if }u,v,w\text{ are distinct, } S_Q=\{u,v,w\}
+		\text{ and } r_{uv}=r_{uw}=r_{vw}=3,\\
+		0,&\text{otherwise}.
+	\end{cases}
+	\]
+	Given $u,v$, choose the output $(w,Q)$ with probability $k(u,v,w,Q)$ and
+	declare failure with the remaining probability. There are at most three
+	choices since a positive value requires $Q\in\binom{S_{\{u,v\}}}2$ and
+	$r_{uv}=3$, and $Q$ determines $w$. By Lemma~\ref{near}, the total success
+	probability is one for almost every ordered input. The function $k$ is
+	symmetric in its three point arguments. In particular, for fixed $u$ the
+	matrix with $(v,w)$ entry $\sum_Q k(u,v,w,Q)$ has all row and column sums
+	at most one.
+
+	Choose $x_0,y_0,b_1,b_2,b_3$ independently and uniformly in $X$.
+	For $i=1,2,3$ apply this rule to $(x_{i-1},b_i)$ and $(y_{i-1},b_i)$
+	to obtain $x_i$ and $y_i$, keeping their witness pairs. Finally apply
+	the rule to $(x_3,x_0)$ and $(y_3,y_0)$ to obtain $f$ and $t$.
+	Use independent randomness at every call. If a call fails, stop only that
+	sequence. The two sequences are independent given $b_1,b_2,b_3$.
+
+	\begin{lem}\label{sample}
+		With probability $1-o(1)$ every call succeeds and $f=t$.
+	\end{lem}
+	\begin{proof}
+		Consider the $x$ sequence alone. Given its current point and a fresh uniform
+		input, each specified next point has probability at most $1/n$ by the
+		column sum bound. Thus the probability of reaching any specified sequence
+		$x_0,\ldots,x_i$ is at most $n^{-i-1}$. In particular, each prescribed
+		input pair at an intermediate call has probability at most $n^{-2}$,
+		since the new input is independent. The same bound holds at the closing
+		call by summing over the $n^2$ choices of the two internal points. These
+		bounds include the requirement that all earlier calls on the sequence
+		succeed. They also hold for the $y$ sequence. Since only $o(n^2)$ inputs
+		can fail and there are only eight calls, the probability of any failure is $o(1)$.
+
+		We check distinctness on the event of success. Within the first sequence
+		write $x_4=x_0$ and $b_4=f$, and let $Q_i$ be the witness pair at
+		step $i$. The probability of a specified successful outcome of this sequence
+		is exactly
+		\[
+		n^{-4}\prod_{i=1}^{4}k(x_{i-1},x_i,b_i,Q_i).
+		\]
+		Indeed, the initial choices contribute $n^{-4}$, and symmetry permits
+		interchanging $x_i$ and $b_i$ at each intermediate step. The same
+		probabilities result if we choose the four cycle points independently
+		and uniformly and then choose a label and a witness pair independently on
+		each edge from its two endpoints. Here an edge means a consecutive pair of cycle points.
+		To bound a collision together
+		with success, we may drop the success requirements on all uninvolved edges.
+
+		Repeated cycle points have probability $O(1/n)$. A label and its
+		witnesses avoid their own endpoints and one another by definition.
+		They hit any other cycle point with probability at most $3/n$.
+		For two different edges, expose the first edge and its output.
+		The second edge has an endpoint outside the first, even when they are
+		consecutive. Expose its other endpoint if needed. Averaging over the
+		remaining uniform endpoint bounds the probability of any prescribed
+		second label by $1/n$, by the column sum bound. This covers two equal
+		labels and a label equal to a witness on another edge, by taking the
+		edges in the appropriate order. If the two witness pairs meet, the
+		unexposed endpoint must belong to the neighbourhood of one of the two
+		first witnesses. The probability is at most $2\Delta/n=o(1)$.
+		The same bounds hold within the second sequence.
+
+		For comparisons between the two sequences, return to the original
+		experiment. Fix a successful realization of the first sequence, including
+		the shared inputs. The second starts uniformly. Each transition with its
+		input $b_i$ fixed has column sums at most one, so every $y_i$ has
+		probability at most $1/n$ at any specified vertex, including the requirement
+		of success up to that point. For a specified vertex to occur in a witness
+		pair of the second sequence, the preceding cycle point must be in its
+		neighbourhood. This has probability at most $\Delta/n$, also for the
+		closing pair. These bounds compare the second cycle points and witnesses
+		with all vertices of the first sequence, including $f$. Interchanging the
+		two sequences covers $t$ against the first cycle points and witnesses.
+		The shared inputs need no further comparison, since they appear within
+		each sequence.
+
+		There are only a bounded number of comparisons. With probability
+		$1-o(1)$ all calls succeed and, apart from the prescribed common
+		inputs, the only possible equality is $f=t$. If $f\ne t$ on this event,
+		the experiment gives a copy of $H_4$. Its first step is a marked edge
+		by the definition of $k$. A given marked edge can be the first step
+		in either direction. In each direction it specifies the initial
+		$x_0,y_0,b_1$ and the two outputs, with probability at most
+		$n^{-3}(1/3)^2$. Thus the probability of this event with $f\ne t$ is at
+		most $2M(G)/(9n^3)=o(1)$ by~\eqref{sequence}. This proves the lemma.
+	\end{proof}
+
+	\begin{prop}\label{system}
+		There is a partial Steiner triple system $\cS$ on $X$ covering almost every
+		pair. For every $F\in\cS$ there is a triple $J\subseteq X$ such that
+		\begin{equation}\label{dual}
+			S_P=J\quad\text{for every }P\in\binom F2,\qquad
+			S_Q=F\quad\text{for every }Q\in\binom J2.
+		\end{equation}
+		Let $s(u,v)$ be the third point of the triple covering $\{u,v\}$, and
+		leave it undefined on all other inputs. If we replace the random rule
+		by $s$ in the preceding experiment, all evaluations are defined and
+		$f=t$ with probability $1-o(1)$.
+	\end{prop}
+
+	\begin{proof}
+		Let $\mathcal E$ be the set of ordered inputs with at least two possible
+		output points. Make the call producing $f$ last. If all earlier calls
+		succeed and its input lies in $\mathcal E$, the conditional probability of
+		success with $f\ne t$ is at least $1/3$. This event of reaching
+		$\mathcal E$ after all other successes therefore has probability $o(1)$
+		by Lemma~\ref{sample}. On the other hand the distribution of the last
+		input restricted to these earlier successes has total mass $1-o(1)$ and
+		mass at most $n^{-2}$ at each ordered pair. Its mass on $\mathcal E$ is
+		at least $|\mathcal E|/n^2-o(1)$, by bounding the mass on the complement.
+		Thus $|\mathcal E|=o(n^2)$.
+
+		Take as $\cS$ all triples $F$ for which \eqref{dual} holds. A pair in $F$
+		determines $J$, and any pair in $J$ determines $F$, so no two members of
+		$\cS$ share a pair. For almost every input $(u,v)$ all three witness pairs
+		in $J=S_{\{u,v\}}$ give successful outputs and the output point $w$ is
+		unique. Then every pair in $J$ has common neighbourhood $F=\{u,v,w\}$.
+		Each pair in $F$ has codegree three by the definition of $k$ and sees
+		every element of $J$. This gives \eqref{dual} and proves the coverage.
+
+		On a covered pair the random rule always returns the point given by $s$.
+		The probability of reaching any uncovered or diagonal input is $o(1)$
+		by the input bounds in Lemma~\ref{sample}. Running the two experiments
+		with the same initial choices proves the last assertion.
+	\end{proof}
+
+	\subsection{An abelian group from the two rows}
+
+	We seek an abelian group in which $s(x,y)=h-x-y$, as in
+	Section~\ref{lower} with $h=0$. In this model, fixing $e$ gives
+	$s(e,s(a,x))=a+x-e$, which is addition with origin $e$.
+	We therefore look for an $e$ for which this operation is associative
+	on almost all triples. We use the fact that $f=t$ with probability
+	$1-o(1)$ in the four-step experiment.
+
+	For $a\in X$ define a permutation $T_a$ of $X$ by $T_ax=s(a,x)$ where
+	defined and $T_ax=x$ otherwise. The defined entries of a row consist of
+	disjoint transpositions, so each $T_a$ is an involution. Products of
+	permutations act from right to left. For permutations $P,Q$ put
+	\[
+	\dist(P,Q)=n^{-1}|\{x\in X:Px\ne Qx\}|.
+	\]
+	This distance is invariant under left and right multiplication and under
+	simultaneous inversion. Since only $o(n^2)$ entries of $s$ are
+	missing, there is a set $X_0\subseteq X$ of size $(1-o(1))n$ on which
+	each row has $o(n)$ missing entries, uniformly.
+
+	\begin{lem}\label{reverse}
+		For all but $o(n^3)$ triples $(a,b,c)\in X^3$,
+		\[
+		\dist(T_aT_bT_c,T_cT_bT_a)=o(1)
+		\]
+		with a uniform error bound.
+	\end{lem}
+	\begin{proof}
+		For $\mathbf b=(a,b,c)$ put $P_{\mathbf b}=T_cT_bT_a$. Let
+		$p_{\mathbf b}(v)$ be the proportion of starting points for which all
+		the partial operations in the first row are defined and the closing
+		point $f$ is $v$.
+		Given $\mathbf b$, the two starting points in Proposition~\ref{system}
+		are independent. Hence
+		\[
+		\E_{\mathbf b}\sum_{v\in X}p_{\mathbf b}(v)^2=1-o(1).
+		\]
+		Since $\sum_v p_{\mathbf b}(v)\le1$, the sum of squares is at most
+		$\max_v p_{\mathbf b}(v)$. Thus for almost every $\mathbf b$ there is
+		$v$ with $p_{\mathbf b}(v)=1-o(1)$, with a uniform error by Markov's
+		inequality. For a successful start $x$ with final point $v$ we have
+		$s(x,P_{\mathbf b}x)=v$. The triple property gives $T_v x=P_{\mathbf b}x$.
+		Thus $\dist(P_{\mathbf b},T_v)=o(1)$. Since $T_v$ is its own inverse,
+		$\dist(P_{\mathbf b}^{-1},T_v)=o(1)$ as well. Now
+		$P_{\mathbf b}^{-1}=T_aT_bT_c$, so the triangle inequality proves
+		the assertion.
+	\end{proof}
+
+	\begin{lem}\label{assoc}
+		There is an $e\in X$ for which the partial operation
+		$a\circ x=s(e,s(a,x))$ is defined on almost every ordered pair, is
+		symmetric, and has injective partial rows. For almost every triple
+		$(a,x,c)$, both $(a\circ x)\circ c$ and $a\circ(x\circ c)$ are defined
+		and equal.
+	\end{lem}
+	\begin{proof}
+		Choose $e\in X_0$ so that Lemma~\ref{reverse} holds with $b=e$ for
+		almost all $(a,c)$. This is possible by averaging. Symmetry and row
+		injectivity follow from those of $s$. Only $o(n^2)$ pairs fail at the
+		first evaluation of $s$. The row of $e$ misses $o(n)$ points, each
+		occurring at most $n$ times as an output of $s$, so the second evaluation
+		also fails on only $o(n^2)$ pairs.
+
+		Put $A_a=T_eT_a$. The permutation $A_a$ agrees with $a\circ x$ wherever
+		the latter is defined. By the choice of $e$,
+		\[
+		\dist(A_aA_c,A_cA_a)=\dist(T_aT_eT_c,T_cT_eT_a)=o(1)
+		\]
+		for almost all $(a,c)$. Take independent uniform $a,c,x$. The inner
+		operations in $a\circ(c\circ x)$ and $c\circ(a\circ x)$ are both defined
+		with probability $1-o(1)$. For the first outer operation, $A_c x$ is
+		uniform and independent of $a$, so the probability that $(a,A_cx)$ is a
+		missing input is $o(1)$. The same holds for $(c,A_ax)$. The distance
+		estimate now gives $a\circ(c\circ x)=c\circ(a\circ x)$ for almost every
+		triple. Symmetry gives the stated identity.
+	\end{proof}
+
+	\pagebreak[3]
+	We use the following consequence of Wang and Zhao~\cite[Lemmas 4.1 and 4.2]{WZ}.
+
+	\begin{lem}\label{affinelemma}
+		Let $s$ be a symmetric partial operation on a set $X$ of size $n\to\infty$,
+		defined on all but $o(n^2)$ ordered pairs, with injective partial rows.
+		Suppose that $s(u,v)=w$ implies $s(u,w)=v$ and $s(v,w)=u$. If for some $e$
+		the operation $s(e,s(a,x))$ has all the properties in Lemma~\ref{assoc},
+		then there are a finite abelian group $K$ of order $(1+o(1))n$, a subset
+		$U\subseteq X$ of size $(1-o(1))n$, an injection $\phi:U\to K$, and $h\in K$
+		such that
+		\[
+		\phi(s(x,y))=h-\phi(x)-\phi(y)
+		\]
+		for almost every $(x,y)\in X^2$, with all terms defined.
+	\end{lem}
+
+	The operation in Proposition~\ref{system} has the required symmetry,
+	injectivity and triple property. Lemma~\ref{assoc} verifies the remaining
+	hypothesis of Lemma~\ref{affinelemma}. Identify $U$ with its image in $K$.
+	Thus
+	\begin{equation}\label{affine}
+		s(x,y)=h-x-y
+	\end{equation}
+	for all but $o(n^2)$ pairs, with $x,y,s(x,y)$ in $U$.
+
+	\subsection{Neighbourhoods and the order of the group}
+
+	To find subgroups of order $(1+o(1))\sqrt{3n}$, we adapt Wang and
+	Zhao's argument~\cite[Proposition 5.2]{WZ} to allow for pairs of large
+	codegree. We use their coset estimate~\cite[Lemma 5.1]{WZ} in the following form.
+
+	\begin{lem}\label{coset}
+		Let $A$ be a nonempty subset of a finite abelian group $K$ and $h\in K$.
+		If $h-x-y\in A$ for a proportion $1-o(1)$ of $(x,y)\in A^2$, then
+		there is a coset $C$ of a subgroup $J\le K$ with
+		$|A\triangle C|=o(|A|)$ and $|J|=(1+o(1))|A|$.
+	\end{lem}
+
+	\begin{proof}[Completion of the proof of Proposition~\ref{rigid}]
+		Call $(x,y)\in X^2$ bad if $x=y$, if $s(x,y)$ is undefined, if any of
+		$x,y,s(x,y)$ lies outside $U$, or if \eqref{affine} fails. There are
+		$o(n^2)$ bad pairs. For $w\in X$ let $b(w)$ count the bad ordered pairs
+		in $N(w)^2$. Then
+		\begin{equation}\label{bad}
+			\sum_{w\in X} b(w)
+			\le \sum_{w\in X}d(w)+3\,|\{(x,y):(x,y)\text{ is bad}\}|
+			+2\sum_{P:\,r_P\ge4}r_P=o(n^2).
+		\end{equation}
+		The first term counts the diagonal. Each off-diagonal pair of codegree
+		at most three occurs in at most three neighbourhoods. The last term
+		counts both orders of every remaining pair and equals $2W(G)=o(n^2)$
+		by~\eqref{sequence}.
+
+		By \eqref{bad} and Lemma~\ref{near} there is a set $X_1\subseteq X$ with
+		$|X\setminus X_1|=o(n)$ such that $d(w)\sim d$ and $b(w)=o(n)$ uniformly
+		for $w\in X_1$. Put $A_w=N(w)\cap U$, viewed as a subset of $K$. Each
+		unrepresented neighbour is the first entry of $d(w)$ bad pairs in
+		$N(w)^2$. Thus $|N(w)\setminus U|\le b(w)/d(w)=o(d)$ and $|A_w|\sim d$.
+		For a pair $(x,y)\in A_w^2$ which is not bad, $w$ is adjacent to
+		$s(x,y)$ by~\eqref{dual}, since it is adjacent to $x,y$. Hence $h-x-y\in A_w$ for almost all
+		$(x,y)\in A_w^2$. By Lemma~\ref{coset} there are subgroups $J_w\le K$ and
+		cosets $C_w$ of $J_w$ such that, uniformly on $X_1$,
+		\[
+		|J_w|\sim d,\qquad |A_w\triangle C_w|=o(d).
+		\]
+		Uniformity follows from the uniform error in the hypothesis, or by
+		applying the lemma to a sequence of centres with largest relative error.
+
+		For fixed $y\in C_w$ the map $x\mapsto 2y-x$ permutes $C_w$.
+		Of the ordered pairs in $N(w)^2$, at most
+		$2d(w)|N(w)\setminus (A_w\cap C_w)|=o(n)$ have an entry outside
+		$A_w\cap C_w$. Among the others at most $|C_w||C_w\setminus A_w|=o(n)$
+		satisfy $2y-x\notin A_w$. The exceptional centres contribute at most
+		\[
+		\sum_{w\in X\setminus X_1}d(w)^2
+		\le 2\sum_{w\in X}(d(w)-d)^2+2d^2|X\setminus X_1|=o(n^2).
+		\]
+		Consequently, except for $o(n^2)$ ordered pairs in $X^2$, each common
+		neighbour of $x,y$ sees the point represented by $2y-x$ whenever the
+		pair is covered and satisfies \eqref{affine} with all terms defined.
+		Indeed, each exception contributes at least one failed incidence in the
+		preceding counts, and a covered pair has three common neighbours.
+
+		For such a pair, any two of its three common neighbours have precisely
+		$x,y,h-x-y$ as common neighbours by the second part of \eqref{dual}.
+		It follows that $2y-x\in\{x,y,h-x-y\}$. If $2y-x=x$, then
+		$2(y-x)=0$. The equality $2y-x=y$ would give $x=y$. The remaining
+		possibility gives $3y=h$. As $|U|\sim |K|$, we obtain
+		\[
+		2(y-x)=0 \quad\text{or}\quad 3y=h
+		\qquad\text{for almost every }(x,y)\in K^2 .
+		\]
+
+		For independent uniform $x,y\in K$, the elements $y-x$ and $y$ are
+		independent and uniform. The solutions of $2u=0$ form a subgroup, and
+		the solutions of $3y=h$ are either empty or a coset of a subgroup.
+		Each event has probability one or at most $1/2$. If neither had
+		probability one, both would fail with probability at least $1/4$.
+		Thus, for every sufficiently large graph, either $2u=0$ for every
+		$u\in K$ or $3y=h$ for every $y\in K$. In the latter case $h=0$ by
+		taking $y=0$.
+
+		Choose $w\in X_1$. Since $|J_w|\sim\sqrt{3n}$ and $|K|\sim n$,
+		\[
+		\frac{|J_w|^2}{|K|}\longrightarrow 3.
+		\]
+		If $2K=\{0\}$, then $K$ and $J_w$ are vector spaces over $\FF_2$,
+		so this ratio is an integral power of two. No such power lies strictly
+		between two and four. Hence eventually $3K=\{0\}$, and $K,J_w$ are
+		vector spaces over $\FF_3$. The ratio is then an integral power of
+		three and must equal three for all sufficiently large graphs. Writing
+		$|J_w|=3^j$ gives $|K|=3^{2j-1}=N_j$. As $|K|\sim n$, we obtain
+		$|n/N_j-1|=o(1)$, contradicting the choice of $n=n_i$.
+	\end{proof}
+
+	\section*{Declaration of generative AI use}
+	We asked whether a single forbidden graph could force oscillation at
+	exponent $3/2$ and directed the investigation. OpenAI's ChatGPT assisted
+	us in developing and checking the construction and proof, locating
+	related work and preparing the manuscript. We used OpenAI's Codex for
+	editorial revisions. We take full responsibility for verifying the
+	arguments and for the final manuscript.
+
+	\begingroup
+	\small
+	\begin{thebibliography}{99}
+		\setlength{\itemsep}{4pt}
+
+		\bibitem{BC}
+		B. Bukh and D. Conlon,
+		\href{https://doi.org/10.4171/JEMS/798}{Rational exponents in extremal
+			graph theory}, \emph{J. Eur. Math. Soc.} \textbf{20} (2018), 1747--1757.
+
+		\bibitem{C}
+		D. Conlon, O. Janzer, T. Jiang, J. Kim, J. Lee, H. Liu, S. Longbrake
+		and L. Yepremyan,
+		A proof of the rational exponents conjecture,
+		\href{https://arxiv.org/abs/2610.18713}{arXiv:2610.18713} (2026).
+
+		\bibitem{E81}
+		P. Erd\H os,
+		\href{https://www.renyi.hu/~p_erdos/1981-16.pdf}{On the combinatorial
+			problems which I would most like to see solved},
+		\emph{Combinatorica} \textbf{1} (1981), 25--42.
+
+		\bibitem{E88}
+		P. Erd\H os,
+		\href{https://www.renyi.hu/~p_erdos/1988-27.pdf}{Problems and results in
+			combinatorial analysis and graph theory},
+		\emph{Discrete Math.} \textbf{72} (1988), 81--92.
+
+		\bibitem{ES70}
+		P. Erd\H os and M. Simonovits,
+		\href{https://www.renyi.hu/~p_erdos/1970-22.pdf}{Some extremal problems in
+			graph theory}, in \emph{Combinatorial Theory and Its Applications, I},
+		Colloq. Math. Soc. J\'anos Bolyai \textbf{4}, North-Holland, Amsterdam,
+		1970, 377--390.
+
+		\bibitem{ES82}
+		P. Erd\H os and M. Simonovits,
+		\href{https://www.renyi.hu/~p_erdos/1982-02.pdf}{Compactness results in
+			extremal graph theory}, \emph{Combinatorica} \textbf{2} (1982), 275--288.
+
+		\bibitem{F}
+		Z. F\"uredi,
+		\href{https://doi.org/10.1006/jcta.1996.0067}{New asymptotics for bipartite
+			Tur\'an numbers}, \emph{J. Combin. Theory Ser. A} \textbf{75} (1996), 141--144.
+
+		\bibitem{FS}
+		Z. F\"uredi and M. Simonovits,
+		The history of degenerate (bipartite) extremal graph problems,
+		\href{https://arxiv.org/abs/1306.5167}{arXiv:1306.5167} (2013).
+
+		\bibitem{J}
+		O. Janzer,
+		\href{https://arxiv.org/abs/2006.01062}{Rainbow Tur\'an number of even
+			cycles, repeated patterns and blow-ups of cycles},
+		\emph{Israel J. Math.} \textbf{253} (2023), 813--840.
+
+		\bibitem{JS}
+		O. Janzer and B. Sudakov,
+		\href{https://doi.org/10.1017/fms.2024.27}{On the Tur\'an number of the
+			hypercube}, \emph{Forum Math. Sigma} \textbf{12} (2024), e38, 1--19.
+
+		\bibitem{LM}
+		F. Lazebnik and D. Mubayi,
+		\href{https://doi.org/10.1006/aama.2001.0794}{New lower bounds for Ramsey
+			numbers of graphs and hypergraphs},
+		\emph{Adv. Appl. Math.} \textbf{28} (2002), 544--559.
+
+		\bibitem{WZ}
+		Y. Wang and X. Zhao,
+		A Tur\'an number with no asymptotic leading coefficient,
+		\href{https://hexagonmath.org/pdf/2612.00389v1}{Hexagon 2612.00389v1} (2026).
+
+	\end{thebibliography}
+	\endgroup
+\end{document}
