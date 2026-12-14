@@ -48,14 +48,6 @@ A unifying theme across all three works is **algebraic rigidity enforced by a fi
 
 Together, these constructions suggest that the asymptotic landscape of bipartite Turán numbers is far richer than the rational-exponent picture: finite projective geometry and arithmetic over finite fields can be encoded directly into a single forbidden bipartite graph.
 
-### 4. Future Directions
-
-- **Human verification & public Lean release**: Complete independent line-by-line human auditing of Works 2 and 3 (including statement fidelity of the formalizations) before releasing the Lean 4 code or submitting preprints.
-- **Oscillation amplitude**: For graphs with no limiting exponent (Work 2), how wide can $\limsup a_F(n) - \liminf a_F(n)$ be for a connected bipartite graph $F$ containing a cycle?
-- **Leading coefficients at irrational exponents**: For the graphs $F_k$ in Work 3, does $\mathrm{ex}(n, F_k)/n^\alpha$ converge, or can an irrational exponent coexist with (or avoid) coefficient oscillation?
-- **The spectrum of Turán exponents**: Which irrational numbers in $(1, 2)$ arise as Turán exponents of single bipartite graphs—for example, all computable algebraic numbers, or even transcendental exponents?
-- **Simpler constructions**: Reducing the size and structural complexity of the forbidden graphs in all three regimes.
-
 ---
 
 <a id="中文"></a>
