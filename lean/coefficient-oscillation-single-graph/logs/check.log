@@ -1,0 +1,581 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+>>> pinned mathlib revision
+   "rev": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+>>> lake build
+✔ [3462/3463] Built KWZ (7.8s)
+Build completed successfully (3463 jobs).
+>>> source scan
+SCAN OK
+>>> lake env lean Verify.lean
+183 declarations requested
+'KWZ.gap_iff_no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.arithmetic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.asymptotic_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.noIsolates' depends on axioms: [propext, Quot.sound]
+'KWZ.Fixed.card_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.has_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.ex_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.FieldModel.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.FieldModel.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.field_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.odd_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.unconditional_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.conditional_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.conditional_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.conditional_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.order_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+KWZ.Fixed.conditional_exists (no : ¬KWZ.Fixed.GraphObstruction) :
+  ∃ V x G, G.IsBipartite ∧ ¬G.IsAcyclic ∧ KWZ.Goal32 fun n => SimpleGraph.extremalNumber n G
+def KWZ.Fixed.GraphObstruction : Prop :=
+∃ u, StrictMono u ∧ ∀ (i : ℕ), KWZ.Fixed.NearAt i (u i)
+def KWZ.Fixed.NearAt : ℕ → ℕ → Prop :=
+fun i k =>
+  ∃ G x, KWZ.Fixed.H.Free G ∧ 3 * (i + 1) * KWZ.trough k ^ 3 < 4 * (i + 1) * G.edgeFinset.card ^ 2 + KWZ.trough k ^ 3
+def KWZ.Goal32 : (ℕ → ℕ) → Prop :=
+fun f =>
+  ((fun n => ↑(f n)) =Θ[Filter.atTop] fun n => ↑n ^ (3 / 2)) ∧
+    ¬∃ a, Filter.Tendsto (fun n => ↑(f n) / ↑n ^ (3 / 2)) Filter.atTop (nhds a)
+'KWZ.Walk.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Walk.mixed_interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Walk.moment_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Walk.pruned_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Transition.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Transition.transition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Codegree.Budget.incident_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Codegree.Budget.small_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Codegree.huge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Codegree.Grid.errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Codegree.Grid.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Trim.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Trim.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.sample_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.Local.coset_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.exponent_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.even_finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.not_prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+KWZ.Trim.trim {X : Type} [Fintype X] {G : SimpleGraph X} {y : ℝ} (hg : KWZ.Fixed.H.Free G) (hy : 100000 ≤ y)
+  (hn : ↑(Fintype.card X) = y ^ 4000) :
+  ∃ F ≤ G, KWZ.Codegree.Grid F (y ^ 2) ∧ KWZ.Codegree.arcs G ≤ KWZ.Codegree.arcs F + 32 * KWZ.Trim.constant * y ^ 5999
+KWZ.Codegree.Grid.errors.{u_1} {X : Type u_1} [Fintype X] {G : SimpleGraph X} {z : ℝ} (h : KWZ.Codegree.Grid G z) :
+  KWZ.Codegree.W G ≤ 1000000000 * z ^ 3999 ∧ KWZ.Codegree.I G ≤ 1000000000 * z ^ 3999
+KWZ.Stability.sample_recovery.{w, u_1} {X : Type w} {I : Type u_1} [Fintype X] [Fintype I] {T : X → Equiv.Perm X}
+  {W : I → Equiv.Perm X} {u t : ℕ} (hi : ∀ (x y : X), (T x) ((T x) y) = y) (hnI : 0 < Fintype.card I)
+  (hn : 192 * t < Fintype.card X) (hut : u ≤ t) (hscale : 9 * u * Fintype.card X ^ 2 ≤ t ^ 3)
+  (hs : KWZ.Stability.symmetryErrors T ≤ u ^ 2)
+  (he : KWZ.Stability.err (KWZ.Stability.experiment T W) ≤ Fintype.card I * (Fintype.card X * (u + 1) * u ^ 2)) :
+  ∃ K x,
+    ∃ (_ : Finite K),
+      ∃ U φ h,
+        KWZ.Stability.err U ≤ 3 * t ∧
+          Set.InjOn φ {x | U x} ∧
+            Fintype.card X ≤ Nat.card K + 3 * t ∧
+              Nat.card K * Fintype.card X ≤ Fintype.card X * Fintype.card X + Nat.card K * (6 * t) ∧
+                KWZ.Stability.err (KWZ.Stability.tripleLaw φ U T h) ≤ 2 * (u ^ 2 + 36 * t * Fintype.card X)
+KWZ.Stability.not_prepared {X : Type} [Fintype X] {G : SimpleGraph X} [DecidableRel G.Adj] {k : ℕ}
+  (ho : Fintype.card X = KWZ.trough k) (hn : 2 * KWZ.Stability.denom ≤ Fintype.card X) : ¬KWZ.Stability.Prepared G
+def KWZ.Stability.Prepared : {X : Type} → [Fintype X] → (G : SimpleGraph X) → [DecidableRel G.Adj] → Prop :=
+fun {X} [Fintype X] G [DecidableRel G.Adj] =>
+  KWZ.Stability.NearDegree (KWZ.Stability.degrees G) ∧
+    ∃ T,
+      (∀ (x y : X), (T x) ((T x) y) = y) ∧
+        KWZ.Stability.precision * KWZ.Stability.err (KWZ.Stability.dual G T) ≤ Fintype.card X ^ 2 ∧
+          KWZ.Stability.tests * KWZ.Stability.symmetryErrors T ≤ Fintype.card X ^ 2 ∧
+            KWZ.Stability.tests * KWZ.Stability.err (KWZ.Stability.experiment T (KWZ.Stability.middleWord T)) ≤
+              Fintype.card (KWZ.Stability.Middle X) * Fintype.card X ^ 4
+def KWZ.Gap : (ℕ → ℕ) → Prop :=
+fun f => ∃ d, 0 < d ∧ ∃ K, ∀ k ≥ K, 4 * d * f (KWZ.trough k) ^ 2 + KWZ.trough k ^ 3 ≤ 3 * d * KWZ.trough k ^ 3
+'KWZ.Extract.Near.eligible_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.Strong.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.read_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.fixed_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.Near.dirty_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.sampled_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.Near.disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.Near.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.Near.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.Near.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.Big.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.Big.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Extract.even_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.gap_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.no_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.natural_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.exists_bipartite_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure KWZ.Extract.Near {X : Type} [Fintype X] (G : SimpleGraph X) (ε : ℝ) : Prop
+number of parameters: 4
+fields:
+  KWZ.Extract.Near.free : KWZ.Fixed.H.Free G
+  KWZ.Extract.Near.pos : 0 < ε
+  KWZ.Extract.Near.scale : 1 ≤ ε * KWZ.Uniform.size X
+  KWZ.Extract.Near.sparse : ∀ (x : X), KWZ.Codegree.deg G x ≤ ε * KWZ.Uniform.size X
+  KWZ.Extract.Near.paths : KWZ.Codegree.W G ≤ ε * KWZ.Uniform.size X ^ 2
+  KWZ.Extract.Near.pairs : KWZ.Codegree.I G ≤ ε * KWZ.Uniform.size X ^ 2
+  KWZ.Extract.Near.few : KWZ.Codegree.arcs G ≤ ε * KWZ.Uniform.size X ^ 2
+  KWZ.Extract.Near.upper : KWZ.Codegree.squares G ≤ (3 + ε) * KWZ.Uniform.size X ^ 2
+  KWZ.Extract.Near.lower : 3 * KWZ.Uniform.size X ^ 3 ≤ KWZ.Codegree.arcs G ^ 2 + ε * KWZ.Uniform.size X ^ 3
+constructor:
+  KWZ.Extract.Near.mk {X : Type} [Fintype X] {G : SimpleGraph X} {ε : ℝ} (free : KWZ.Fixed.H.Free G) (pos : 0 < ε)
+    (scale : 1 ≤ ε * KWZ.Uniform.size X) (sparse : ∀ (x : X), KWZ.Codegree.deg G x ≤ ε * KWZ.Uniform.size X)
+    (paths : KWZ.Codegree.W G ≤ ε * KWZ.Uniform.size X ^ 2) (pairs : KWZ.Codegree.I G ≤ ε * KWZ.Uniform.size X ^ 2)
+    (few : KWZ.Codegree.arcs G ≤ ε * KWZ.Uniform.size X ^ 2)
+    (upper : KWZ.Codegree.squares G ≤ (3 + ε) * KWZ.Uniform.size X ^ 2)
+    (lower : 3 * KWZ.Uniform.size X ^ 3 ≤ KWZ.Codegree.arcs G ^ 2 + ε * KWZ.Uniform.size X ^ 3) : KWZ.Extract.Near G ε
+KWZ.Extract.Near.prepared {X : Type} [Fintype X] [Nonempty X] {G : SimpleGraph X} {ε : ℝ} [DecidableRel G.Adj]
+  (h : KWZ.Extract.Near G ε) (he : 10 ^ 200 * ε ≤ 1) : KWZ.Stability.Prepared G
+KWZ.Extract.Big.extract {X : Type} [Fintype X] {G : SimpleGraph X} {ε y : ℝ} (h : KWZ.Extract.Big y ε)
+  (hn : KWZ.Uniform.size X = y ^ 4000) (hg : KWZ.Fixed.H.Free G)
+  (hl : 3 * KWZ.Uniform.size X ^ 3 ≤ KWZ.Codegree.arcs G ^ 2 + ε / 2 * KWZ.Uniform.size X ^ 3) :
+  ∃ F ≤ G, KWZ.Extract.Near F ε
+KWZ.Extract.even_graph {X : Type} [Fintype X] {G : SimpleGraph X} {k : ℕ} (ho : Fintype.card X = KWZ.trough k)
+  (hn : 2 * KWZ.Stability.denom ≤ Fintype.card X)
+  (hb : KWZ.Extract.Big (KWZ.Trim.root (Fintype.card X)) KWZ.Extract.tol) (hg : KWZ.Fixed.H.Free G) :
+  KWZ.Codegree.arcs G ^ 2 + KWZ.Extract.tol / 2 * KWZ.Uniform.size X ^ 3 < 3 * KWZ.Uniform.size X ^ 3
+KWZ.Fixed.gap_numeric :
+  ∃ K,
+    ∀ k ≥ K,
+      4 * KWZ.Fixed.gapDenom * KWZ.Fixed.ex (KWZ.trough k) ^ 2 + KWZ.trough k ^ 3 ≤
+        3 * KWZ.Fixed.gapDenom * KWZ.trough k ^ 3
+@[reducible] def KWZ.Fixed.gapDenom : ℕ :=
+2 * 10 ^ 200
+KWZ.Fixed.no_obstruction : ¬KWZ.Fixed.GraphObstruction
+KWZ.Fixed.natural_oscillation : KWZ.Scale KWZ.Fixed.ex ∧ KWZ.Separated KWZ.Fixed.ex
+KWZ.Fixed.oscillation :
+  KWZ.Fixed.H.IsBipartite ∧ ¬KWZ.Fixed.H.IsAcyclic ∧ KWZ.Goal32 fun n => SimpleGraph.extremalNumber n KWZ.Fixed.H
+KWZ.exists_bipartite_oscillation :
+  ∃ V x G,
+    G.IsBipartite ∧
+      ¬G.IsAcyclic ∧
+        ((fun n => ↑(SimpleGraph.extremalNumber n G)) =Θ[Filter.atTop] fun n => ↑n ^ (3 / 2)) ∧
+          ¬∃ a, Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n G) / ↑n ^ (3 / 2)) Filter.atTop (nhds a)
+'KWZ.Stability.odd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.recovered_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.approach_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.rho_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.near_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.density_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.rho_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.tendsto_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.peak_iff_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.peak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.upper_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.even_limit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.lower_limit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+KWZ.Fixed.peak_iff {a : ℕ → ℕ} (ha : Filter.Tendsto a Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun i => ↑(SimpleGraph.extremalNumber (a i) KWZ.Fixed.H) / ↑(a i) ^ (3 / 2)) Filter.atTop
+      (nhds (√3 / 2)) ↔
+    ∃ j, (∀ (i : ℕ), 0 < j i) ∧ Asymptotics.IsEquivalent Filter.atTop (fun i => ↑(a i)) fun i => 3 ^ (2 * j i - 1)
+KWZ.Fixed.upper_limit : Filter.limsup (KWZ.coeff KWZ.Fixed.ex) Filter.atTop = √3 / 2
+KWZ.Fixed.upper_graph {ε : ℝ} (hp : 0 < ε) :
+  ∃ N,
+    ∀ {X : Type} [inst : Fintype X] (G : SimpleGraph X) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card X → KWZ.Fixed.H.Free G → ↑G.edgeFinset.card / KWZ.size32 (Fintype.card X) < √3 / 2 + ε
+KWZ.Fixed.rigidity {η : ℝ} (hη : 0 < η) :
+  ∃ δ,
+    0 < δ ∧
+      ∃ N,
+        ∀ {X : Type} [inst : Fintype X] (G : SimpleGraph X) [inst_1 : DecidableRel G.Adj],
+          N ≤ Fintype.card X →
+            KWZ.Fixed.H.Free G →
+              √3 / 2 - δ ≤ ↑G.edgeFinset.card / KWZ.size32 (Fintype.card X) →
+                ∃ j, 0 < j ∧ |↑(Fintype.card X) / 3 ^ (2 * j - 1) - 1| < η
+KWZ.Fixed.even_limit_bound :
+  ∀ᶠ (k : ℕ) in Filter.atTop, KWZ.coeff KWZ.Fixed.ex (KWZ.trough k) ≤ √3 / 2 - KWZ.Fixed.explicitGap
+KWZ.Fixed.lower_limit_bound : Filter.liminf (KWZ.coeff KWZ.Fixed.ex) Filter.atTop ≤ √3 / 2 - KWZ.Fixed.explicitGap
+def KWZ.Fixed.explicitGap : ℝ :=
+1 / (8 * ↑KWZ.Fixed.gapDenom)
+'KWZ.Family.same_witness' depends on axioms: [propext, Quot.sound]
+'KWZ.Family.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.noIsolates' depends on axioms: [propext, Quot.sound]
+'KWZ.Family.has_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.card_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.card_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.field_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.odd_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.unconditional_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.transition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.huge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.ScaleData.errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.Near.eligible_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.Near.dirty_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.spoiled.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.Ready.disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.Ready.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.Ready.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.approach_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.color_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.label_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.bridge_diffuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.many_spoiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.trail_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.Replace.embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.Big.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.Big.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.rho_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.gap_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.natural_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.peak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.upper_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.upper_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.even_limit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.lower_limit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.forbidden_fixed' depends on axioms: [propext, Quot.sound]
+'KWZ.all_even_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.all_even_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.all_even_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.all_even_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.uniform_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+KWZ.Family.card_vertex (m : ℕ) : Fintype.card (KWZ.Family.Vertex m) = 7 * (m + 1) + 1
+KWZ.Family.card_edges (m : ℕ) [NeZero m] : (KWZ.Family.H m).edgeFinset.card = 12 * (m + 1)
+KWZ.Family.trim {j : ℕ} {X : Type} [Fintype X] {G : SimpleGraph X} {y : ℝ} (hj : Odd j) (hlong : 57 ≤ j)
+  (hg : (KWZ.Family.H j).Free G) (hy : KWZ.Family.barrier j ≤ y) (hn : ↑(Fintype.card X) = y ^ 4000) :
+  ∃ F ≤ G,
+    KWZ.Family.ScaleData j F (y ^ 2) ∧ KWZ.Codegree.arcs G ≤ KWZ.Codegree.arcs F + 32 * KWZ.Family.factor j * y ^ 5999
+KWZ.Family.ScaleData.errors.{u_1} {m : ℕ} {X : Type u_1} [Fintype X] {G : SimpleGraph X} {z : ℝ}
+  (h : KWZ.Family.ScaleData m G z) : KWZ.Codegree.W G ≤ 1000000000 * z ^ 3999 ∧ KWZ.Codegree.I G ≤ 1000000000 * z ^ 3999
+KWZ.Short.Ready.test {X : Type} [Fintype X] {G : SimpleGraph X} {ε : ℝ} [Nonempty X] (h : KWZ.Short.Ready G ε) :
+  (KWZ.Uniform.rate fun t =>
+      ¬KWZ.Stability.experiment (KWZ.Extract.rows G) (KWZ.Short.innerWord (KWZ.Extract.rows G)) t) ≤
+    220000 * ε
+KWZ.Short.many_spoiled {X : Type} [Fintype X] [Nonempty X] {G : SimpleGraph X} {ε z : ℝ} {k r m : ℕ}
+  (hg : KWZ.Family.ScaleData m G z) (hp : 0 < ε) (he : k = 2 * r + 2) (hk : 56 ≤ k)
+  (hb : ↑k ^ 2 * (4 * 6 * 2 ^ 40) < ε * z) (hr : ε < KWZ.Uniform.rate (KWZ.Short.spoiled G)) :
+  ∃ c, KWZ.Walk.Cycle (KWZ.Short.bridge G c) KWZ.Transition.resident (KWZ.Short.packet G) k
+KWZ.Short.Replace.embeds {X : Type} [Fintype X] {G : SimpleGraph X} {c : X → Bool} {p : ℕ} {v : Fin (p + 1) → X × X}
+  {e : Fin p → KWZ.Short.Joint X} {a : KWZ.Short.Joint X} (h : KWZ.Short.Replace G c a v e) (hp : 0 < p) :
+  ¬(KWZ.Family.H (p + 2)).Free G
+KWZ.Short.rare {X : Type} [Fintype X] [Nonempty X] {G : SimpleGraph X} {m : ℕ} {z ε : ℝ}
+  (hg : KWZ.Family.ScaleData m G z) (hp : 0 < ε) (hb : ↑(m - 1) ^ 2 * (4 * 6 * 2 ^ 40) < ε * z) :
+  KWZ.Uniform.rate (KWZ.Short.spoiled G) ≤ ε
+KWZ.Family.Big.extract {m : ℕ} {X : Type} [Fintype X] {G : SimpleGraph X} {ε y : ℝ} [Nonempty X]
+  (h : KWZ.Family.Big m y ε) (hn : KWZ.Uniform.size X = y ^ 4000) (hg : (KWZ.Family.H m).Free G)
+  (hl : 3 * KWZ.Uniform.size X ^ 3 ≤ KWZ.Codegree.arcs G ^ 2 + ε / 2 * KWZ.Uniform.size X ^ 3) :
+  ∃ F ≤ G, KWZ.Short.Ready F ε
+KWZ.Family.gap_numeric {j : ℕ} (hj : Odd j) (hl : 57 ≤ j) :
+  ∃ K,
+    ∀ k ≥ K,
+      4 * KWZ.Fixed.gapDenom * KWZ.Family.ex j (KWZ.trough k) ^ 2 + KWZ.trough k ^ 3 ≤
+        3 * KWZ.Fixed.gapDenom * KWZ.trough k ^ 3
+KWZ.Family.oscillation {j : ℕ} (hj : Odd j) (hl : 57 ≤ j) :
+  (KWZ.Family.H j).IsBipartite ∧
+    ¬(KWZ.Family.H j).IsAcyclic ∧ KWZ.Goal32 fun n => SimpleGraph.extremalNumber n (KWZ.Family.H j)
+KWZ.Family.upper_graph {j : ℕ} (hj : Odd j) (hlong : 57 ≤ j) {ε : ℝ} (hp : 0 < ε) :
+  ∃ N,
+    ∀ {X : Type} [inst : Fintype X] (G : SimpleGraph X) [inst_1 : DecidableRel G.Adj],
+      N ≤ Fintype.card X → (KWZ.Family.H j).Free G → ↑G.edgeFinset.card / KWZ.size32 (Fintype.card X) < √3 / 2 + ε
+KWZ.all_even_oscillation {ℓ : ℕ} (he : Even ℓ) (hl : 58 ≤ ℓ) :
+  (KWZ.forbidden ℓ).IsBipartite ∧
+    ¬(KWZ.forbidden ℓ).IsAcyclic ∧
+      ((fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ))) =Θ[Filter.atTop] fun n => ↑n ^ (3 / 2)) ∧
+        ¬∃ a,
+            Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2)) Filter.atTop
+              (nhds a)
+KWZ.all_even_numeric (ℓ : ℕ) :
+  Even ℓ →
+    58 ≤ ℓ →
+      ∃ K,
+        ∀ k ≥ K,
+          4 * (2 * 10 ^ 200) * SimpleGraph.extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ) ^ 2 + (3 ^ (2 * k)) ^ 3 ≤
+            3 * (2 * 10 ^ 200) * (3 ^ (2 * k)) ^ 3
+KWZ.all_even_peak {ℓ : ℕ} (he : Even ℓ) (hl : 58 ≤ ℓ) {a : ℕ → ℕ} (ha : Filter.Tendsto a Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun i => ↑(SimpleGraph.extremalNumber (a i) (KWZ.forbidden ℓ)) / ↑(a i) ^ (3 / 2)) Filter.atTop
+      (nhds (√3 / 2)) ↔
+    ∃ j, (∀ (i : ℕ), 0 < j i) ∧ Asymptotics.IsEquivalent Filter.atTop (fun i => ↑(a i)) fun i => 3 ^ (2 * j i - 1)
+KWZ.all_even_limits :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (ℓ : ℕ),
+        Even ℓ →
+          58 ≤ ℓ →
+            Filter.limsup (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2)) Filter.atTop =
+                √3 / 2 ∧
+              Filter.liminf (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2)) Filter.atTop ≤
+                  √3 / 2 - ε ∧
+                ∃ K, ∀ k ≥ K, ↑(SimpleGraph.extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ)) / 3 ^ (3 * k) ≤ √3 / 2 - ε
+KWZ.uniform_rigidity {η : ℝ} (hη : 0 < η) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (ℓ : ℕ),
+        Even ℓ →
+          58 ≤ ℓ →
+            ∃ N,
+              ∀ {X : Type} [inst : Fintype X] (G : SimpleGraph X) [inst_1 : DecidableRel G.Adj],
+                N ≤ Fintype.card X →
+                  (KWZ.forbidden ℓ).Free G →
+                    √3 / 2 - δ ≤ ↑G.edgeFinset.card / ↑(Fintype.card X) ^ (3 / 2) →
+                      ∃ i, 0 < i ∧ |↑(Fintype.card X) / 3 ^ (2 * i - 1) - 1| < η
+@[reducible] def KWZ.forbidden : (ℓ : ℕ) → SimpleGraph (KWZ.Family.Vertex (ℓ - 1)) :=
+fun ℓ => KWZ.Family.H (ℓ - 1)
+structure KWZ.Short.Ready {X : Type} [Fintype X] (G : SimpleGraph X) (ε : ℝ) : Prop
+number of parameters: 4
+parents:
+  KWZ.Short.Ready.toNear : KWZ.Short.Near G ε
+fields:
+  KWZ.Short.Near.pos : 0 < ε
+  KWZ.Short.Near.scale : 1 ≤ ε * KWZ.Uniform.size X
+  KWZ.Short.Near.sparse : ∀ (x : X), KWZ.Codegree.deg G x ≤ ε * KWZ.Uniform.size X
+  KWZ.Short.Near.paths : KWZ.Codegree.W G ≤ ε * KWZ.Uniform.size X ^ 2
+  KWZ.Short.Near.pairs : KWZ.Codegree.I G ≤ ε * KWZ.Uniform.size X ^ 2
+  KWZ.Short.Near.few : KWZ.Codegree.arcs G ≤ ε * KWZ.Uniform.size X ^ 2
+  KWZ.Short.Near.upper : KWZ.Codegree.squares G ≤ (3 + ε) * KWZ.Uniform.size X ^ 2
+  KWZ.Short.Near.lower : 3 * KWZ.Uniform.size X ^ 3 ≤ KWZ.Codegree.arcs G ^ 2 + ε * KWZ.Uniform.size X ^ 3
+  KWZ.Short.Ready.rare : KWZ.Uniform.rate (KWZ.Short.spoiled G) ≤ ε
+constructor:
+  KWZ.Short.Ready.mk {X : Type} [Fintype X] {G : SimpleGraph X} {ε : ℝ} (toNear : KWZ.Short.Near G ε)
+    (rare : KWZ.Uniform.rate (KWZ.Short.spoiled G) ≤ ε) : KWZ.Short.Ready G ε
+field notation resolution order:
+  KWZ.Short.Ready, KWZ.Short.Near
+'KWZ.Family.degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.connected_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.size_and_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.card_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.ft_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.Smooth.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.kernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.ft_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.test_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.pole_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.main_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.main_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.series_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.rem_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.rem_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.amp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.positive_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Band.odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.good_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.lower_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Two.lower_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Scale.slope_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.slope_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.no_leading_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+KWZ.Family.degenerate {m : ℕ} (S : (KWZ.Family.H m).Subgraph) (hs : S.verts.Nonempty) : ∃ v ∈ S.verts, S.degree v ≤ 2
+KWZ.Family.connected_after {m : ℕ} (hm : 2 ≤ m) (s : Set (KWZ.Family.Vertex m)) (h : s.ncard ≤ 1) :
+  (SimpleGraph.induce sᶜ (KWZ.Family.H m)).Connected
+KWZ.Two.finite_lower {F : Type} [Field F] {m : ℕ} [Fintype F] [NeZero m] (h₂ : 2 ≠ 0) :
+  ∃ N, 2 * N = Fintype.card F * (Fintype.card F - 1) ∧ N * (Fintype.card F - 2) ≤ 2 * KWZ.Family.ex m N
+KWZ.Two.bound {m n q : ℕ} [NeZero m] (hp : IsPrimePow q) (ho : Odd q) (hn : q ^ 2 ≤ 2 * n) :
+  (q - 2) ^ 3 ≤ 4 * KWZ.Family.ex m n
+KWZ.Band.test_exists : ∃ g R, KWZ.Band.Test g R
+KWZ.Band.odd_powers {d : ℝ} (hd : 0 < d) (hd' : d < 1) :
+  ∀ᶠ (x : ℝ) in Filter.atTop, ∃ q, IsPrimePow q ∧ Odd q ∧ d * x < ↑q ∧ ↑q < x
+KWZ.Two.lower_eventually {m : ℕ} [NeZero m] {r : ℝ} (hr : 0 < r) (hu : r < 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, r ^ 3 * (√2 / 2) ≤ KWZ.coeff (KWZ.Family.ex m) n
+KWZ.Two.lower_limit {m : ℕ} (hm : Odd m) (hl : 57 ≤ m) :
+  1 / √2 ≤ Filter.liminf (KWZ.coeff (KWZ.Family.ex m)) Filter.atTop
+KWZ.size_and_structure {ℓ : ℕ} (hl : 4 ≤ ℓ) :
+  Fintype.card (KWZ.Family.Vertex (ℓ - 1)) = 7 * ℓ + 1 ∧
+    (KWZ.forbidden ℓ).edgeFinset.card = 12 * ℓ ∧
+      (∀ (s : Set (KWZ.Family.Vertex (ℓ - 1))), s.ncard ≤ 1 → (SimpleGraph.induce sᶜ (KWZ.forbidden ℓ)).Connected) ∧
+        ∀ (S : (KWZ.forbidden ℓ).Subgraph), S.verts.Nonempty → ∃ v ∈ S.verts, S.degree v ≤ 2
+KWZ.theorem_1_2 :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (ℓ : ℕ),
+        Even ℓ →
+          58 ≤ ℓ →
+            (KWZ.forbidden ℓ).IsBipartite ∧
+              ¬(KWZ.forbidden ℓ).IsAcyclic ∧
+                Fintype.card (KWZ.Family.Vertex (ℓ - 1)) = 7 * ℓ + 1 ∧
+                  (KWZ.forbidden ℓ).edgeFinset.card = 12 * ℓ ∧
+                    (∀ (s : Set (KWZ.Family.Vertex (ℓ - 1))),
+                        s.ncard ≤ 1 → (SimpleGraph.induce sᶜ (KWZ.forbidden ℓ)).Connected) ∧
+                      (∀ (S : (KWZ.forbidden ℓ).Subgraph), S.verts.Nonempty → ∃ v ∈ S.verts, S.degree v ≤ 2) ∧
+                        1 / √2 ≤
+                            Filter.liminf (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2))
+                              Filter.atTop ∧
+                          Filter.liminf (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2))
+                                Filter.atTop ≤
+                              √3 / 2 - ε ∧
+                            Filter.limsup (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2))
+                                  Filter.atTop =
+                                √3 / 2 ∧
+                              (∃ K,
+                                  ∀ k ≥ K,
+                                    ↑(SimpleGraph.extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ)) / 3 ^ (3 * k) ≤
+                                      √3 / 2 - ε) ∧
+                                ∀ (a : ℕ → ℕ),
+                                  Filter.Tendsto a Filter.atTop Filter.atTop →
+                                    (Filter.Tendsto
+                                        (fun i =>
+                                          ↑(SimpleGraph.extremalNumber (a i) (KWZ.forbidden ℓ)) / ↑(a i) ^ (3 / 2))
+                                        Filter.atTop (nhds (√3 / 2)) ↔
+                                      ∃ j,
+                                        (∀ (i : ℕ), 0 < j i) ∧
+                                          Asymptotics.IsEquivalent Filter.atTop (fun i => ↑(a i)) fun i =>
+                                            3 ^ (2 * j i - 1))
+KWZ.slope_limit {ℓ : ℕ} (he : Even ℓ) (hl : 58 ≤ ℓ) :
+  Filter.Tendsto (fun n => Real.log ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / Real.log ↑n) Filter.atTop
+    (nhds (3 / 2))
+KWZ.no_leading_coefficient {ℓ : ℕ} (he : Even ℓ) (hl : 58 ≤ ℓ) :
+  ¬∃ a c,
+      0 < c ∧ Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ a) Filter.atTop (nhds c)
+'ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Real.zero_at_infty_fourierIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuous.fourier_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithmeticFunction.vonMangoldt.eqOn_LFunctionResidueClassAux {q : ℕ} {a : ZMod q} [NeZero q] (ha : IsUnit a) :
+  Set.EqOn (ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux a)
+    (fun s => LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt.residueClass a n)) s - (↑q.totient)⁻¹ / (s - 1))
+    {s | 1 < s.re}
+ArithmeticFunction.vonMangoldt.continuousOn_LFunctionResidueClassAux {q : ℕ} (a : ZMod q) [NeZero q] :
+  ContinuousOn (ArithmeticFunction.vonMangoldt.LFunctionResidueClassAux a) {s | 1 ≤ s.re}
+Real.zero_at_infty_fourierIntegral.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℝ → E) :
+  Filter.Tendsto (Real.fourierIntegral f) (Filter.cocompact ℝ) (nhds 0)
+Continuous.fourier_inversion.{u_1, u_2} {V : Type u_1} {E : Type u_2} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V] [NormedAddCommGroup E] [NormedSpace ℂ E] {f : V → E}
+  [CompleteSpace E] (h : Continuous f) (hf : MeasureTheory.Integrable f MeasureTheory.volume)
+  (h'f : MeasureTheory.Integrable (Real.fourierIntegral f) MeasureTheory.volume) :
+  Real.fourierIntegralInv (Real.fourierIntegral f) = f
+'KWZ.Thin.realized_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Thin.cap_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Thin.gap_iff_no_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Thin.gap_iff_no_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Thin.gap_iff_no_extremal_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.partial_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.affine_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.partial_affine_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.group_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.affine_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.reverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.total_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.partial_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.PartialTable.pick_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.Local.coset_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.mean_association' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.direct_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Stability.ternary_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.Ready.short_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Short.Ready.ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.uniform_ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.direct_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.direct_no_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.direct_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.direct_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+KWZ.Thin.gap_iff_no_window.{u_1} {V : Type u_1} {H : SimpleGraph V} (h : H ≠ ⊥) :
+  (KWZ.Gap fun n => extremalNumber n H) ↔ ¬KWZ.Thin.WindowSequence H
+KWZ.Thin.gap_iff_no_peak.{u_1} {V : Type u_1} {H : SimpleGraph V} (h : H ≠ ⊥) :
+  (KWZ.Gap fun n => extremalNumber n H) ↔ ¬KWZ.Thin.PeakGraphs H
+KWZ.Thin.gap_iff_no_extremal_peak.{u_1} {V : Type u_1} {H : SimpleGraph V} (h : H ≠ ⊥)
+  (hub :
+    ∀ (b : ℝ),
+      3 < b → ∀ᶠ (k : ℕ) in atTop, 4 * KWZ.Thin.normalized (KWZ.trough k) (extremalNumber (KWZ.trough k) H) ^ 2 < b) :
+  (KWZ.Gap fun n => extremalNumber n H) ↔
+    ¬∃ u,
+        StrictMono u ∧
+          Tendsto (fun i => KWZ.Thin.normalized (KWZ.trough (u i)) (extremalNumber (KWZ.trough (u i)) H)) atTop
+            (nhds (√3 / 2))
+KWZ.Stability.PartialTable.group_at_scale.{w} {X : Type w} [Fintype X] {op : KWZ.Stability.PartialTable.Table X} {L : ℕ}
+  (hi : KWZ.Stability.PartialTable.RowInjective op) (hs : ∀ (a b : X), op a b = op b a) (hn : 0 < Fintype.card X)
+  (hl : 0 < L) (ha : (400 * L) ^ 3 * KWZ.Stability.err (KWZ.Stability.PartialTable.Assoc op) ≤ Fintype.card X ^ 3) :
+  ∃ K x,
+    ∃ (_ : Finite K),
+      ∃ U φ,
+        Set.InjOn φ {x | U x} ∧
+          L * KWZ.Stability.err U ≤ Fintype.card X ∧
+            L * Fintype.card X ≤ L * Nat.card K + Fintype.card X ∧
+              L * Nat.card K ≤ L * Fintype.card X + Fintype.card X ∧
+                L * KWZ.Stability.err (KWZ.Stability.PartialTable.AddLaw op U φ) ≤ Fintype.card X ^ 2
+KWZ.Stability.PartialTable.affine_at_scale.{w} {X : Type w} [Fintype X] {op : KWZ.Stability.PartialTable.Table X}
+  {L : ℕ} (hturn : KWZ.Stability.PartialTable.Turn op) (hs : ∀ (a b : X), op a b = op b a) (e : X) (hl : 0 < L)
+  (ha :
+    (400 * L) ^ 3 * KWZ.Stability.err (KWZ.Stability.PartialTable.Assoc (KWZ.Stability.PartialTable.shift op e)) ≤
+      Fintype.card X ^ 3) :
+  ∃ K x,
+    ∃ (_ : Finite K),
+      ∃ U φ h,
+        Set.InjOn φ {x | U x} ∧
+          L * KWZ.Stability.err U ≤ Fintype.card X ∧
+            L * Fintype.card X ≤ L * Nat.card K + Fintype.card X ∧
+              L * Nat.card K ≤ L * Fintype.card X + Fintype.card X ∧
+                L * KWZ.Stability.err (KWZ.Stability.PartialTable.AddLaw (KWZ.Stability.PartialTable.shift op e) U φ) ≤
+                    Fintype.card X ^ 2 ∧
+                  L * KWZ.Stability.err (KWZ.Stability.PartialTable.AffineLaw op U φ h) ≤ Fintype.card X ^ 2
+KWZ.Stability.PartialTable.pick_middle.{w} {X : Type w} [Fintype X] {s : KWZ.Stability.PartialTable.Table X}
+  [Nonempty X] (ht : KWZ.Stability.PartialTable.Turn s) (hs : ∀ (a b : X), s a b = s b a) :
+  ∃ e,
+    Fintype.card X ^ 2 * KWZ.Stability.err (KWZ.Stability.PartialTable.Assoc (KWZ.Stability.PartialTable.shift s e)) ≤
+      8 * Fintype.card X ^ 3 * KWZ.Stability.err (KWZ.Stability.PartialTable.Defined s) +
+        2 *
+          KWZ.Stability.err
+            (KWZ.Stability.experiment (KWZ.Stability.PartialTable.perm ht) (KWZ.Stability.PartialTable.perm ht))
+KWZ.Stability.Local.coset_real.{u_2} {K : Type u_2} [AddCommGroup K] [Fintype K] [DecidableEq K] (A : Finset K)
+  (ha : A.Nonempty) (h : K) {ε : ℝ} (hε : 0 ≤ ε) (he : ε < 1 / 36)
+  (hb : ↑(KWZ.Stability.err fun p => h - ↑p.1 - ↑p.2 ∈ A) ≤ ε * ↑A.card ^ 2) :
+  ∃ J c,
+    (1 - √ε) * ↑A.card ≤ ↑(Nat.card ↥J) ∧
+      ↑(Nat.card ↥J) ≤ ↑A.card / (1 - 2 * √ε) ∧
+        ↑((A \ KWZ.Stability.Local.translate J c).card + (KWZ.Stability.Local.translate J c \ A).card) ≤
+          5 * √ε * ↑A.card
+KWZ.Stability.mean_association.{w} {X : Type w} [Fintype X] [Nonempty X] {T : X → Equiv.Perm X}
+  (hi : ∀ (x y : X), (T x) ((T x) y) = y) :
+  ∃ e,
+    Fintype.card X ^ 2 * KWZ.Stability.assocErrors (KWZ.Stability.shifted T e) ≤
+      2 * Fintype.card X ^ 3 * KWZ.Stability.symmetryErrors T + 2 * KWZ.Stability.err (KWZ.Stability.experiment T T)
+KWZ.uniform_ternary (L : ℕ) (hL : KWZ.Stability.minimumL ≤ L) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (ℓ : ℕ),
+        Even ℓ →
+          58 ≤ ℓ →
+            ∃ N,
+              ∀ {X : Type} [inst : Fintype X] (G : SimpleGraph X) [inst_1 : DecidableRel G.Adj],
+                N ≤ Fintype.card X →
+                  (KWZ.forbidden ℓ).Free G →
+                    (3 - δ) * ↑(Fintype.card X) ^ 3 ≤ 4 * ↑G.edgeFinset.card ^ 2 →
+                      ∃ F x,
+                        F ≤ G ∧
+                          40 * ↑L * (↑G.edgeFinset.card - ↑F.edgeFinset.card) ≤ KWZ.size32 (Fintype.card X) ∧
+                            KWZ.Stability.TernaryModel F L
+KWZ.Family.direct_goal {m : ℕ} (hm : Odd m) (hl : 57 ≤ m) :
+  (KWZ.Family.H m).IsBipartite ∧ ¬(KWZ.Family.H m).IsAcyclic ∧ KWZ.Goal32 (KWZ.Family.ex m)
+KWZ.direct_uniform {ℓ : ℕ} (he : Even ℓ) (hl : 58 ≤ ℓ) :
+  liminf (fun n => ↑(extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2)) atTop ≤ √3 / 2 - 1 / (16 * 10 ^ 55) ∧
+    ∃ K,
+      ∀ k ≥ K,
+        ↑(extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ)) / 3 ^ (3 * k) ≤ √3 / 2 - 1 / (16 * 10 ^ 55) ∧
+          4 * (2 * 10 ^ 55) * extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ) ^ 2 + (3 ^ (2 * k)) ^ 3 ≤
+            3 * (2 * 10 ^ 55) * (3 ^ (2 * k)) ^ 3
+def KWZ.Stability.TernaryModel : {X : Type} → [Fintype X] → SimpleGraph X → ℕ → Prop :=
+fun {X} [Fintype X] G L =>
+  ∃ K x,
+    ∃ (_ : Finite K),
+      ∃ U φ,
+        (∀ (x_2 : K), 3 • x_2 = 0) ∧
+          (∃ j, Nat.card K = KWZ.peak j) ∧
+            KWZ.Stability.Close L (Fintype.card X) (Nat.card K) ∧
+              Set.InjOn φ {x | U x} ∧
+                L * KWZ.Stability.err U ≤ 3 * Fintype.card X ∧
+                  L * KWZ.Stability.err (KWZ.Stability.zeroTriple G U φ) ≤ 75 * Fintype.card X ^ 2
+def KWZ.Stability.zeroTriple : {X : Type} →
+  [Fintype X] → {K : Type} → [AddCommGroup K] → SimpleGraph X → (X → Prop) → (X → K) → X × X → Prop :=
+fun {X} [Fintype X] {K} [AddCommGroup K] G U φ p =>
+  U p.1 ∧ U p.2 ∧ ∃ z, U z ∧ KWZ.Extract.Strong G p.1 p.2 z ∧ φ p.1 + φ p.2 + φ z = 0
+AXIOM CHECK OK 183

@@ -1,0 +1,72 @@
+'KWZ.exists_bipartite_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.uniform_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.no_leading_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.direct_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.uniform_ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Thin.gap_iff_no_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Family.direct_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+KWZ.theorem_1_2 :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (ℓ : ℕ),
+        Even ℓ →
+          58 ≤ ℓ →
+            (KWZ.forbidden ℓ).IsBipartite ∧
+              ¬(KWZ.forbidden ℓ).IsAcyclic ∧
+                Fintype.card (KWZ.Family.Vertex (ℓ - 1)) = 7 * ℓ + 1 ∧
+                  (KWZ.forbidden ℓ).edgeFinset.card = 12 * ℓ ∧
+                    (∀ (s : Set (KWZ.Family.Vertex (ℓ - 1))),
+                        s.ncard ≤ 1 → (SimpleGraph.induce sᶜ (KWZ.forbidden ℓ)).Connected) ∧
+                      (∀ (S : (KWZ.forbidden ℓ).Subgraph), S.verts.Nonempty → ∃ v ∈ S.verts, S.degree v ≤ 2) ∧
+                        1 / √2 ≤
+                            Filter.liminf (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2))
+                              Filter.atTop ∧
+                          Filter.liminf (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2))
+                                Filter.atTop ≤
+                              √3 / 2 - ε ∧
+                            Filter.limsup (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2))
+                                  Filter.atTop =
+                                √3 / 2 ∧
+                              (∃ K,
+                                  ∀ k ≥ K,
+                                    ↑(SimpleGraph.extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ)) / 3 ^ (3 * k) ≤
+                                      √3 / 2 - ε) ∧
+                                ∀ (a : ℕ → ℕ),
+                                  Filter.Tendsto a Filter.atTop Filter.atTop →
+                                    (Filter.Tendsto
+                                        (fun i =>
+                                          ↑(SimpleGraph.extremalNumber (a i) (KWZ.forbidden ℓ)) / ↑(a i) ^ (3 / 2))
+                                        Filter.atTop (nhds (√3 / 2)) ↔
+                                      ∃ j,
+                                        (∀ (i : ℕ), 0 < j i) ∧
+                                          Asymptotics.IsEquivalent Filter.atTop (fun i => ↑(a i)) fun i =>
+                                            3 ^ (2 * j i - 1))
+KWZ.no_leading_coefficient {ℓ : ℕ} (he : Even ℓ) (hl : 58 ≤ ℓ) :
+  ¬∃ a c,
+      0 < c ∧ Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ a) Filter.atTop (nhds c)
+KWZ.direct_uniform {ℓ : ℕ} (he : Even ℓ) (hl : 58 ≤ ℓ) :
+  Filter.liminf (fun n => ↑(SimpleGraph.extremalNumber n (KWZ.forbidden ℓ)) / ↑n ^ (3 / 2)) Filter.atTop ≤
+      √3 / 2 - 1 / (16 * 10 ^ 55) ∧
+    ∃ K,
+      ∀ k ≥ K,
+        ↑(SimpleGraph.extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ)) / 3 ^ (3 * k) ≤ √3 / 2 - 1 / (16 * 10 ^ 55) ∧
+          4 * (2 * 10 ^ 55) * SimpleGraph.extremalNumber (3 ^ (2 * k)) (KWZ.forbidden ℓ) ^ 2 + (3 ^ (2 * k)) ^ 3 ≤
+            3 * (2 * 10 ^ 55) * (3 ^ (2 * k)) ^ 3
+KWZ.uniform_ternary (L : ℕ) (hL : KWZ.Stability.minimumL ≤ L) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (ℓ : ℕ),
+        Even ℓ →
+          58 ≤ ℓ →
+            ∃ N,
+              ∀ {X : Type} [inst : Fintype X] (G : SimpleGraph X) [inst_1 : DecidableRel G.Adj],
+                N ≤ Fintype.card X →
+                  (KWZ.forbidden ℓ).Free G →
+                    (3 - δ) * ↑(Fintype.card X) ^ 3 ≤ 4 * ↑G.edgeFinset.card ^ 2 →
+                      ∃ F x,
+                        F ≤ G ∧
+                          40 * ↑L * (↑G.edgeFinset.card - ↑F.edgeFinset.card) ≤ KWZ.size32 (Fintype.card X) ∧
+                            KWZ.Stability.TernaryModel F L
+KWZ.Thin.gap_iff_no_peak.{u_1} {V : Type u_1} {H : SimpleGraph V} (h : H ≠ ⊥) :
+  (KWZ.Gap fun n => SimpleGraph.extremalNumber n H) ↔ ¬KWZ.Thin.PeakGraphs H

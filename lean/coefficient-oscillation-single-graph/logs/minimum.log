@@ -1,0 +1,56 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Build completed successfully (2314 jobs).
+@[reducible] def KWZ.Fixed.Point : Type :=
+Bool × Fin 58 ⊕ Fin 57 ⊕ Bool
+@[reducible] def KWZ.Fixed.Block : Type :=
+Fin 57 ⊕ Unit
+@[reducible] def KWZ.Fixed.Witness : Type :=
+Bool × KWZ.Fixed.Block × Bool
+@[reducible] def KWZ.Fixed.Vertex : Type :=
+KWZ.Fixed.Point ⊕ KWZ.Fixed.Witness
+def KWZ.Fixed.belongs : KWZ.Fixed.Point → KWZ.Fixed.Witness → Prop :=
+fun p w => p = KWZ.Fixed.left w.1 w.2.1 ∨ p = KWZ.Fixed.right w.1 w.2.1 ∨ p = KWZ.Fixed.label w.1 w.2.1
+def KWZ.Fixed.H : SimpleGraph KWZ.Fixed.Vertex :=
+{ Adj := KWZ.Fixed.incident, symm := KWZ.Fixed.H._proof_1, loopless := KWZ.Fixed.H._proof_2 }
+def KWZ.Goal32 : (ℕ → ℕ) → Prop :=
+fun f =>
+  ((fun n => ↑(f n)) =Θ[Filter.atTop] fun n => ↑n ^ (3 / 2)) ∧
+    ¬∃ a, Filter.Tendsto (fun n => ↑(f n) / ↑n ^ (3 / 2)) Filter.atTop (nhds a)
+def KWZ.Scale : (ℕ → ℕ) → Prop :=
+fun f => ∃ N, ∀ n ≥ N, n ^ 3 ≤ 4 * 9 ^ 3 * f n ^ 2 ∧ 4 * f n ^ 2 ≤ 3 * 9 ^ 3 * n ^ 3
+def KWZ.Separated : (ℕ → ℕ) → Prop :=
+fun f =>
+  ∃ d,
+    0 < d ∧
+      ∃ K,
+        ∀ k ≥ K,
+          6 * d * KWZ.peak k ^ 3 ≤ 8 * d * f (KWZ.peak k) ^ 2 + KWZ.peak k ^ 3 ∧
+            8 * d * f (KWZ.trough k) ^ 2 + 2 * KWZ.trough k ^ 3 ≤ 6 * d * KWZ.trough k ^ 3
+def KWZ.Gap : (ℕ → ℕ) → Prop :=
+fun f => ∃ d, 0 < d ∧ ∃ K, ∀ k ≥ K, 4 * d * f (KWZ.trough k) ^ 2 + KWZ.trough k ^ 3 ≤ 3 * d * KWZ.trough k ^ 3
+@[reducible] def KWZ.Fixed.gapDenom : ℕ :=
+2 * 10 ^ 200
+KWZ.Fixed.peak_bound : KWZ.PeakBound KWZ.Fixed.ex
+KWZ.Fixed.gap_numeric :
+  ∃ K,
+    ∀ k ≥ K,
+      4 * KWZ.Fixed.gapDenom * KWZ.Fixed.ex (KWZ.trough k) ^ 2 + KWZ.trough k ^ 3 ≤
+        3 * KWZ.Fixed.gapDenom * KWZ.trough k ^ 3
+KWZ.Fixed.no_obstruction : ¬KWZ.Fixed.GraphObstruction
+KWZ.Fixed.natural_oscillation : KWZ.Scale KWZ.Fixed.ex ∧ KWZ.Separated KWZ.Fixed.ex
+KWZ.Fixed.oscillation :
+  KWZ.Fixed.H.IsBipartite ∧ ¬KWZ.Fixed.H.IsAcyclic ∧ KWZ.Goal32 fun n => SimpleGraph.extremalNumber n KWZ.Fixed.H
+KWZ.exists_bipartite_oscillation :
+  ∃ V x G,
+    G.IsBipartite ∧
+      ¬G.IsAcyclic ∧
+        ((fun n => ↑(SimpleGraph.extremalNumber n G)) =Θ[Filter.atTop] fun n => ↑n ^ (3 / 2)) ∧
+          ¬∃ a, Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n G) / ↑n ^ (3 / 2)) Filter.atTop (nhds a)
+'KWZ.Fixed.peak_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.gap_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.Fixed.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KWZ.exists_bipartite_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MINIMUM CHECK OK 4
+KWZ.Threshold (70 modules). Rechecking 1791 constants, including 1325 theorems.
+Base: 3829 imported modules. No project definitions present.
+KERNEL REPLAY OK 1791

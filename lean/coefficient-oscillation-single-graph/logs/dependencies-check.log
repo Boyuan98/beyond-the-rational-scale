@@ -1,0 +1,14 @@
+2972 local declarations in 141 modules
+KWZ.direct_uniform 1590 local declarations 93 modules 1095 mathlib references
+KWZ.Family.direct_goal 1649 local declarations 92 modules 1243 mathlib references
+KWZ.Thin.gap_iff_no_peak 35 local declarations 4 modules 429 mathlib references
+KWZ.uniform_ternary 1555 local declarations 88 modules 1038 mathlib references
+KWZ.exists_bipartite_oscillation 1494 local declarations 70 modules 1210 mathlib references
+KWZ.Fixed.gap_numeric 1404 local declarations 68 modules 1029 mathlib references
+KWZ.Fixed.peak_iff 1489 local declarations 75 modules 1226 mathlib references
+KWZ.all_even_oscillation 1670 local declarations 92 modules 1236 mathlib references
+KWZ.theorem_1_2 1906 local declarations 115 modules 1884 mathlib references
+KWZ.uniform_rigidity 1594 local declarations 91 modules 1068 mathlib references
+KWZ.Two.lower_limit 945 local declarations 63 modules 1517 mathlib references
+KWZ.no_leading_coefficient 1676 local declarations 93 modules 1266 mathlib references
+DEPENDENCY CHECK OK

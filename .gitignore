@@ -1,0 +1,5 @@
+
+# Lean 4 / macOS
+.lake/
+*.olean
+.DS_Store
