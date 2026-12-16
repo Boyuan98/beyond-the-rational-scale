@@ -1,0 +1,15 @@
+reference {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+bytes 73320003 SHA-256 12dde90b1348335bfaf6e151ee0afaf2a7f3eb246b8544a6ad37fa4ee6e57d72
+rows 1375014 expressions 1261459 nonempty names 96805 nonzero levels 311
+declaration records 16438 {'inductive': 585, 'def': 4464, 'thm': 11380, 'axiom': 3, 'quot': 4, 'opaque': 2}
+constants with inductive blocks expanded 17684 {'types': 585, 'ctors': 659, 'recs': 587, 'def': 4464, 'thm': 11380, 'axiom': 3, 'quot': 4, 'opaque': 2}
+other safety markers 0 []
+axioms ['Classical.choice', 'Quot.sound', 'propext']
+def Turaudit.Result.GoalMain
+def Turaudit.Result.GoalOne
+def Turaudit.Result.GoalHosts
+def Turaudit.Result.GoalLimit
+def Turaudit.Result.GoalFamily
+def Turaudit.Result.GoalRatios
+Elaborator-generated helpers in the target namespace: ['Turaudit.Result.OrdinaryProblem._proof_1', 'Turaudit.Result.OrdinaryProblem._proof_2', 'Turaudit.Result.OrdinaryProblem._proof_3', 'Turaudit.Result.OrdinaryProblem._proof_4', 'Turaudit.den._proof_1', 'Turaudit.xi._proof_1']
+Diagnostic inventory complete. See separate type checks.

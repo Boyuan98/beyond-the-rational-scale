@@ -1,0 +1,329 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5 leanexport
+8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8 nanoda_bin
+2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798 leanchecker
+Exporting the declared roots to a closed Lean proof stream.
+SHA-256 of the uncompressed export
+a1f7bc33c7a8e254eb1885418d21833e3852e5ff4198909346e44fff56104f77  -
+Nanoda configuration
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Turaudit.Result.theorem_1_1",
+    "Turaudit.Result.one_graph",
+    "Turaudit.Result.ordinary_hosts",
+    "Turaudit.Result.OrdinaryProblem",
+    "Turaudit.Result.limit_explicit",
+    "Turaudit.Result.arbitrarily_close",
+    "Turaudit.Result.same_graph_limits"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "universes": false,
+    "explicit": false,
+    "indent": 2,
+    "width": 100
+  },
+  "print_success_message": true
+}
+theorem Turaudit.Result.theorem_1_1 :
+  Exists
+    (fun (K : Nat) =>
+    forall (k : Nat),
+    LT.lt K k → Nat.Prime k → Nat.ModEq (OfNat.ofNat 117) k (OfNat.ofNat 1) → (let a : Real :=
+      HSub.hSub (OfNat.ofNat 2)
+        (HDiv.hDiv (Nat.cast k)
+          (HSub.hSub (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast k)) (OfNat.ofNat 117))
+            (HDiv.hDiv (Real.sqrt (OfNat.ofNat 2))
+              (HMul.hMul (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 4)) (Nat.cast k)))));
+    And (Irrational a)
+      (And (LT.lt (OfNat.ofNat 1) a)
+        (And (LT.lt a (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+          (Exists
+            (fun (m : Nat) =>
+            Exists
+              (fun (F : SimpleGraph (Fin m)) =>
+              And (SimpleGraph.Connected F)
+                (And (SimpleGraph.IsBipartite F)
+                  (And (SimpleGraph.Free (SimpleGraph.cycleGraph (OfNat.ofNat 4)) F)
+                    (And (Not (SimpleGraph.IsAcyclic F))
+                      (Exists
+                        (fun (c : Real) =>
+                        Exists
+                          (fun (C : Real) =>
+                          Exists
+                            (fun (n₀ : Nat) =>
+                            And (LT.lt (OfNat.ofNat 0) c)
+                              (And (LT.lt (OfNat.ofNat 0) C)
+                                (And (LE.le (OfNat.ofNat 1) n₀)
+                                  (forall (n : Nat),
+                                  LE.le n₀ n → And
+                                    (LE.le (HMul.hMul c (HPow.hPow (Nat.cast n) a))
+                                      (Nat.cast (SimpleGraph.extremalNumber n F)))
+                                    (LE.le (Nat.cast (SimpleGraph.extremalNumber n F))
+                                      (HMul.hMul C (HPow.hPow (Nat.cast n) a)))))))))))))))))))) :=
+  _
+
+theorem Turaudit.Result.one_graph :
+  Exists
+    (fun (m : Nat) =>
+    Exists
+      (fun (F : SimpleGraph (Fin m)) =>
+      Exists
+        (fun (a : Real) =>
+        And (SimpleGraph.Connected F)
+          (And (SimpleGraph.IsBipartite F)
+            (And (SimpleGraph.Free (SimpleGraph.cycleGraph (OfNat.ofNat 4)) F)
+              (And (Not (SimpleGraph.IsAcyclic F))
+                (And (Irrational a)
+                  (And (LT.lt (OfNat.ofNat 1) a)
+                    (And (LT.lt a (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+                      (Exists
+                        (fun (c : Real) =>
+                        Exists
+                          (fun (C : Real) =>
+                          Exists
+                            (fun (N : Nat) =>
+                            And (LT.lt (OfNat.ofNat 0) c)
+                              (And (LT.lt (OfNat.ofNat 0) C)
+                                (forall (n : Nat),
+                                GE.ge n N → And
+                                  (LE.le (HMul.hMul c (HPow.hPow (Nat.cast n) a))
+                                    (Nat.cast (SimpleGraph.extremalNumber n F)))
+                                  (LE.le (Nat.cast (SimpleGraph.extremalNumber n F))
+                                    (HMul.hMul C (HPow.hPow (Nat.cast n) a)))))))))))))))))) :=
+  _
+
+theorem Turaudit.Result.ordinary_hosts : Turaudit.Result.OrdinaryProblem := _
+
+def Turaudit.Result.OrdinaryProblem :
+  Sort 0 :=
+  Exists
+    (fun (K : Nat) =>
+    forall (k : Nat),
+    LT.lt K k → Nat.Prime k → Eq (HMod.hMod k (OfNat.ofNat 117)) (OfNat.ofNat 1) → (let a :
+      Real :=
+      HSub.hSub (OfNat.ofNat 2)
+        (HDiv.hDiv (Nat.cast k)
+          (HSub.hSub (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast k)) (OfNat.ofNat 117))
+            (HDiv.hDiv (Real.sqrt (OfNat.ofNat 2))
+              (HMul.hMul (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 4)) (Nat.cast k)))));
+    And (Irrational a)
+      (And (LT.lt (OfNat.ofNat 1) a)
+        (And (LT.lt a (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+          (Exists
+            (fun (m : Nat) =>
+            Exists
+              (fun (F : SimpleGraph (Fin m)) =>
+              And (SimpleGraph.Connected F)
+                (And (SimpleGraph.IsBipartite F)
+                  (And
+                    (Not
+                      (Exists
+                        (fun (f : Fin (OfNat.ofNat 4) → Fin m) =>
+                        And (Function.Injective f)
+                          (forall (x y : Fin (OfNat.ofNat 4)),
+                          SimpleGraph.Adj (SimpleGraph.cycleGraph (OfNat.ofNat 4)) x y →
+                          SimpleGraph.Adj F (f x) (f y)))))
+                    (And
+                      (Exists
+                        (fun (v : Fin m) =>
+                        Exists (fun (p : SimpleGraph.Walk F v v) => SimpleGraph.Walk.IsCycle p)))
+                      (Exists
+                        (fun (c : Real) =>
+                        Exists
+                          (fun (C : Real) =>
+                          Exists
+                            (fun (N : Nat) =>
+                            And (LT.lt (OfNat.ofNat 0) c)
+                              (And (LT.lt (OfNat.ofNat 0) C)
+                                (And (LE.le (OfNat.ofNat 1) N)
+                                  (forall (n : Nat),
+                                  LE.le N n → And
+                                    (Exists
+                                      (fun (G : SimpleGraph (Fin n)) =>
+                                      And
+                                        (Not
+                                          (Exists
+                                            (fun (f : Fin m → Fin n) =>
+                                            And (Function.Injective f)
+                                              (forall (x y : Fin m),
+                                              SimpleGraph.Adj F x y → SimpleGraph.Adj G (f x)
+                                                (f y)))))
+                                        (LE.le (HMul.hMul c (HPow.hPow (Nat.cast n) a))
+                                          (Nat.cast (Finset.card (SimpleGraph.edgeFinset G))))))
+                                    (forall (G : SimpleGraph (Fin n)),
+                                    LT.lt (HMul.hMul C (HPow.hPow (Nat.cast n) a))
+                                        (Nat.cast (Finset.card (SimpleGraph.edgeFinset G))) →
+                                    Exists
+                                      (fun (f : Fin m → Fin n) =>
+                                      And (Function.Injective f)
+                                        (forall (x y : Fin m),
+                                        SimpleGraph.Adj F x y → SimpleGraph.Adj G (f x)
+                                          (f y)))))))))))))))))))))
+
+theorem Turaudit.Result.limit_explicit :
+  Exists
+    (fun (k : Nat) =>
+    Exists
+      (fun (m : Nat) =>
+      Exists
+        (fun (F : SimpleGraph (Fin m)) =>
+        Exists
+          (fun (a : Real) =>
+          And (LT.lt (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 40)) k)
+            (And (Nat.Prime k)
+              (And (Nat.ModEq (OfNat.ofNat 117) k (OfNat.ofNat 1))
+                (And
+                  (Eq a
+                    (HSub.hSub (OfNat.ofNat 2)
+                      (HDiv.hDiv (Nat.cast k)
+                        (HSub.hSub
+                          (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast k)) (OfNat.ofNat 117))
+                          (HDiv.hDiv (Real.sqrt (OfNat.ofNat 2))
+                            (HMul.hMul (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 4))
+                              (Nat.cast k)))))))
+                  (And (Irrational a)
+                    (And (LT.lt (OfNat.ofNat 1) a)
+                      (And (LT.lt a (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+                        (And (SimpleGraph.Connected F)
+                          (And (SimpleGraph.IsBipartite F)
+                            (And (SimpleGraph.Free (SimpleGraph.cycleGraph (OfNat.ofNat 4)) F)
+                              (And (Not (SimpleGraph.IsAcyclic F))
+                                (And
+                                  (Exists
+                                    (fun (C : Real) =>
+                                    And (LT.lt (OfNat.ofNat 0) C)
+                                      (Filter.Eventually
+                                        (fun (n : Nat) =>
+                                        LE.le (Nat.cast (SimpleGraph.extremalNumber n F))
+                                          (HMul.hMul C (HPow.hPow (Nat.cast n) a))) Filter.atTop)))
+                                  (And
+                                    (forall (δ : Real),
+                                    LT.lt (OfNat.ofNat 0) δ → Exists
+                                      (fun (c : Real) =>
+                                      And (LT.lt (OfNat.ofNat 0) c)
+                                        (Filter.Eventually
+                                          (fun (n : Nat) =>
+                                          LE.le
+                                            (HMul.hMul c (HPow.hPow (Nat.cast n) (HSub.hSub a δ)))
+                                            (Nat.cast (SimpleGraph.extremalNumber n F)))
+                                          Filter.atTop)))
+                                    (Filter.Tendsto
+                                      (fun (n : Nat) =>
+                                      HDiv.hDiv
+                                        (Real.log (Nat.cast (SimpleGraph.extremalNumber n F)))
+                                        (Real.log (Nat.cast n))) Filter.atTop
+                                      (nhds a)))))))))))))))))) :=
+  _
+
+theorem Turaudit.Result.arbitrarily_close :
+  forall {b : Real},
+  LT.lt b (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)) → (forall (A : Nat),
+  Exists
+    (fun (k : Nat) =>
+    Exists
+      (fun (m : Nat) =>
+      Exists
+        (fun (F : SimpleGraph (Fin m)) =>
+        And (LT.lt A k)
+          (And (Turaudit.Admissible k)
+            (And (Turaudit.Shape F)
+              (And (Irrational (Turaudit.alpha k))
+                (And (LT.lt b (Turaudit.alpha k))
+                  (And (LT.lt (OfNat.ofNat 1) (Turaudit.alpha k))
+                    (And (LT.lt (Turaudit.alpha k) (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+                      (And (Turaudit.Lower (Turaudit.ex F) (Turaudit.alpha k))
+                        (And (Turaudit.Upper (Turaudit.ex F) (Turaudit.alpha k))
+                          (Filter.Tendsto (Turaudit.rate (Turaudit.ex F)) Filter.atTop
+                            (nhds (Turaudit.alpha k))))))))))))))) :=
+  _
+
+theorem Turaudit.Result.same_graph_limits :
+  Exists
+    (fun (K : Nat) =>
+    forall (k : Nat),
+    LT.lt K k → Nat.Prime k → Nat.ModEq (OfNat.ofNat 117) k (OfNat.ofNat 1) → (let a : Real :=
+      HSub.hSub (OfNat.ofNat 2)
+        (HDiv.hDiv (Nat.cast k)
+          (HSub.hSub (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast k)) (OfNat.ofNat 117))
+            (HDiv.hDiv (Real.sqrt (OfNat.ofNat 2))
+              (HMul.hMul (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 4)) (Nat.cast k)))));
+    And (Irrational a)
+      (And (LT.lt (OfNat.ofNat 1) a)
+        (And (LT.lt a (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 2)))
+          (Exists
+            (fun (m : Nat) =>
+            Exists
+              (fun (F : SimpleGraph (Fin m)) =>
+              And (SimpleGraph.Connected F)
+                (And (SimpleGraph.IsBipartite F)
+                  (And (SimpleGraph.Free (SimpleGraph.cycleGraph (OfNat.ofNat 4)) F)
+                    (And (Not (SimpleGraph.IsAcyclic F))
+                      (And
+                        (Exists
+                          (fun (c : Real) =>
+                          Exists
+                            (fun (C : Real) =>
+                            Exists
+                              (fun (N : Nat) =>
+                              And (LT.lt (OfNat.ofNat 0) c)
+                                (And (LT.lt (OfNat.ofNat 0) C)
+                                  (And (LE.le (OfNat.ofNat 1) N)
+                                    (forall (n : Nat),
+                                    GE.ge n N → And
+                                      (LE.le (HMul.hMul c (HPow.hPow (Nat.cast n) a))
+                                        (Nat.cast (SimpleGraph.extremalNumber n F)))
+                                      (LE.le (Nat.cast (SimpleGraph.extremalNumber n F))
+                                        (HMul.hMul C (HPow.hPow (Nat.cast n) a))))))))))
+                        (And
+                          (Filter.Tendsto
+                            (fun (n : Nat) =>
+                            HDiv.hDiv (Real.log (Nat.cast (SimpleGraph.extremalNumber n F)))
+                              (Real.log (Nat.cast n))) Filter.atTop (nhds a))
+                          (And
+                            (forall (b : Real),
+                            LT.lt a b → Filter.Tendsto
+                              (fun (n : Nat) =>
+                              HDiv.hDiv (Nat.cast (SimpleGraph.extremalNumber n F))
+                                (HPow.hPow (Nat.cast n) b)) Filter.atTop (nhds (OfNat.ofNat 0)))
+                            (And
+                              (forall (b : Real),
+                              LT.lt b a → Filter.Tendsto
+                                (fun (n : Nat) =>
+                                HDiv.hDiv (Nat.cast (SimpleGraph.extremalNumber n F))
+                                  (HPow.hPow (Nat.cast n) b)) Filter.atTop Filter.atTop)
+                              (forall (q : Rat),
+                              Or
+                                (And (LT.lt a (Rat.cast q))
+                                  (Filter.Tendsto
+                                    (fun (n : Nat) =>
+                                    HDiv.hDiv (Nat.cast (SimpleGraph.extremalNumber n F))
+                                      (HPow.hPow (Nat.cast n) (Rat.cast q))) Filter.atTop
+                                    (nhds (OfNat.ofNat 0))))
+                                (And (LT.lt (Rat.cast q) a)
+                                  (Filter.Tendsto
+                                    (fun (n : Nat) =>
+                                    HDiv.hDiv (Nat.cast (SimpleGraph.extremalNumber n F))
+                                      (HPow.hPow (Nat.cast n) (Rat.cast q))) Filter.atTop
+                                    Filter.atTop))))))))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 93067 declarations with no errors

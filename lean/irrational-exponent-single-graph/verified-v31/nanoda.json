@@ -1,0 +1,29 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Turaudit.Result.theorem_1_1",
+    "Turaudit.Result.one_graph",
+    "Turaudit.Result.ordinary_hosts",
+    "Turaudit.Result.OrdinaryProblem",
+    "Turaudit.Result.limit_explicit",
+    "Turaudit.Result.arbitrarily_close",
+    "Turaudit.Result.same_graph_limits"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "universes": false,
+    "explicit": false,
+    "indent": 2,
+    "width": 100
+  },
+  "print_success_message": true
+}

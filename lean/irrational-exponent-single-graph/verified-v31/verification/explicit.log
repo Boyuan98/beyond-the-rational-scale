@@ -1,0 +1,73 @@
+def Turaudit.ex.{u_1} : {V : Type u_1} → SimpleGraph V → ℕ → ℝ :=
+fun {V} F n => ↑(extremalNumber n F)
+def Turaudit.alpha : ℕ → ℝ :=
+fun k => exponent k (xi k)
+def Turaudit.xi : ℕ → ℝ :=
+fun k => √2 / ↑(C k)
+def Turaudit.exponent : ℕ → ℝ → ℝ :=
+fun k w => 2 - ↑k / den k w
+def Turaudit.den : ℕ → ℝ → ℝ :=
+fun k w => 2 * ↑k - 117 - w
+def Turaudit.C : ℕ → ℕ :=
+fun k => 10000 * k
+def Turaudit.Lower : (ℕ → ℝ) → ℝ → Prop :=
+fun f a => ∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in atTop, c * ↑n ^ a ≤ f n
+def Turaudit.Upper : (ℕ → ℝ) → ℝ → Prop :=
+fun f a => ∃ c, 0 < c ∧ ∀ᶠ (n : ℕ) in atTop, f n ≤ c * ↑n ^ a
+def Turaudit.Shape.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} F => F.Connected ∧ F.IsBipartite ∧ (cycleGraph 4).Free F ∧ ¬F.IsAcyclic
+def Turaudit.Admissible : ℕ → Prop :=
+fun k => 10 ^ 40 < k ∧ Nat.Prime k ∧ k ≡ 1 [MOD 117]
+def Turaudit.PaperGoal : Prop :=
+∃ K, ∀ (k : ℕ), K < k → Nat.Prime k → k ≡ 1 [MOD 117] → SharpAt k
+def Turaudit.Aux.OrdinaryPNT : Prop :=
+∃ c, 0 < c ∧ ∀ᶠ (L : ℝ) in atTop, |thetaAP 1 1 (Real.exp L) - Real.exp L| ≤ Real.exp L * Real.exp (-(c * √L))
+theorem Turaudit.Result.single : ∃ k m F,
+  Admissible k ∧
+    Shape F ∧
+      Irrational (alpha k) ∧
+        1 < alpha k ∧
+          alpha k < 3 / 2 ∧
+            Upper (ex F) (alpha k) ∧
+              (∀ (δ : ℝ), 0 < δ → Lower (ex F) (alpha k - δ)) ∧
+                WeakRate (ex F) (alpha k) ∧
+                  Tendsto (rate (ex F)) atTop (𝓝 (alpha k)) ∧
+                    (∀ (q : ℚ), ¬(Lower (ex F) ↑q ∧ Upper (ex F) ↑q)) ∧
+                      (UniformWindow k ∨ Aux.OrdinaryPNT → Lower (ex F) (alpha k)) :=
+Exists.casesOn (eventually_atTop.mp Result.all) fun N hN =>
+  Exists.casesOn (Mass.choose N) fun k h =>
+    And.casesOn h fun hk right =>
+      And.casesOn right fun ha right =>
+        Exists.casesOn (hN k (LT.lt.le hk) ha) fun m h =>
+          Exists.casesOn h fun F h =>
+            And.casesOn h fun ho right =>
+              And.casesOn right fun hd hs =>
+                have hb :=
+                  alpha_bounds
+                    (have this :=
+                      have this := ha.left;
+                      Decidable.byContradiction fun a => Turaudit.Result.single._proof_1_1✝ N k this a;
+                    this);
+                Exists.intro k
+                  (Exists.intro m
+                    (Exists.intro F
+                      ⟨ha,
+                        ⟨ho.shape,
+                          ⟨ho.irrational,
+                            ⟨hb.left, ⟨hb.right, ⟨ho.upper, ⟨hd, ⟨ho.weak, ⟨ho.log_limit, ⟨ho.exclude, hs⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩))
+Result.irrational_limit : ∃ m F a,
+  F.Connected ∧
+    F.IsBipartite ∧
+      (cycleGraph 4).Free F ∧
+        ¬F.IsAcyclic ∧
+          Irrational a ∧ 1 < a ∧ a < 3 / 2 ∧ Tendsto (fun n => Real.log ↑(extremalNumber n F) / Real.log ↑n) atTop (𝓝 a)
+'Turaudit.Result.irrational_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.sharp_of_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'limit_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.limit_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.no_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.family_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Projective.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.all' depends on axioms: [propext, Classical.choice, Quot.sound]

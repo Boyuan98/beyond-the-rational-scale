@@ -1,0 +1,15 @@
+proof {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+bytes 817797297 SHA-256 a1f7bc33c7a8e254eb1885418d21833e3852e5ff4198909346e44fff56104f77
+rows 15092403 expressions 14411934 nonempty names 585681 nonzero levels 4968
+declaration records 89819 {'inductive': 1544, 'def': 17386, 'thm': 70880, 'axiom': 3, 'quot': 4, 'opaque': 2}
+constants with inductive blocks expanded 93067 {'types': 1544, 'ctors': 1702, 'recs': 1546, 'def': 17386, 'thm': 70880, 'axiom': 3, 'quot': 4, 'opaque': 2}
+other safety markers 0 []
+axioms ['Classical.choice', 'Quot.sound', 'propext']
+thm Turaudit.Result.theorem_1_1
+thm Turaudit.Result.one_graph
+thm Turaudit.Result.ordinary_hosts
+thm Turaudit.Result.limit_explicit
+thm Turaudit.Result.arbitrarily_close
+thm Turaudit.Result.same_graph_limits
+Verified names: StrongPNT is present. No sorryAx, Lean.trustCompiler, Turaudit.Aux.FKS28 or Turaudit.Analytic.SW3.
+Diagnostic inventory complete. See separate type checks.

@@ -1,0 +1,3 @@
+14 upstream PNT modules, separate from the Audit declaration counts
+897 modules, 5536 checked names, {'def': 1562, 'theorem': 3524, 'structure': 242, 'abbrev': 190, 'instance': 4, 'inductive': 14}
+No source occurrences of forbidden proof shortcuts

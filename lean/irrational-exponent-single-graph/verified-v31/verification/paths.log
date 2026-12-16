@@ -1,0 +1,6 @@
+Turaudit.Result.theorem_1_1 modules 880 named inventory entries 5255 project constants incl. generated 8583 StrongPNT True
+Turaudit.Result.one_graph modules 880 named inventory entries 5257 project constants incl. generated 8585 StrongPNT True
+Turaudit.Result.limit_explicit modules 879 named inventory entries 5255 project constants incl. generated 8587 StrongPNT False
+Turaudit.Result.ordinary_hosts modules 882 named inventory entries 5259 project constants incl. generated 8591 StrongPNT True
+Turaudit.Result.arbitrarily_close modules 880 named inventory entries 5257 project constants incl. generated 8588 StrongPNT True
+Reference paths checked, including the two single-graph directions and critical pairing.

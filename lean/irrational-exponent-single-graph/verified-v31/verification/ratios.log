@@ -1,0 +1,40 @@
+Turaudit.Result.same_graph_limits : ∃ K,
+  ∀ (k : ℕ),
+    K < k →
+      Nat.Prime k →
+        k ≡ 1 [MOD 117] →
+          have a := 2 - ↑k / (2 * ↑k - 117 - √2 / (10 ^ 4 * ↑k));
+          Irrational a ∧
+            1 < a ∧
+              a < 3 / 2 ∧
+                ∃ m F,
+                  F.Connected ∧
+                    F.IsBipartite ∧
+                      (SimpleGraph.cycleGraph 4).Free F ∧
+                        ¬F.IsAcyclic ∧
+                          (∃ c C N,
+                              0 < c ∧
+                                0 < C ∧
+                                  1 ≤ N ∧
+                                    ∀ n ≥ N,
+                                      c * ↑n ^ a ≤ ↑(SimpleGraph.extremalNumber n F) ∧
+                                        ↑(SimpleGraph.extremalNumber n F) ≤ C * ↑n ^ a) ∧
+                            Filter.Tendsto (fun n => Real.log ↑(SimpleGraph.extremalNumber n F) / Real.log ↑n)
+                                Filter.atTop (nhds a) ∧
+                              (∀ (b : ℝ),
+                                  a < b →
+                                    Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n F) / ↑n ^ b) Filter.atTop
+                                      (nhds 0)) ∧
+                                (∀ b < a,
+                                    Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n F) / ↑n ^ b) Filter.atTop
+                                      Filter.atTop) ∧
+                                  ∀ (q : ℚ),
+                                    a < ↑q ∧
+                                        Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n F) / ↑n ^ ↑q)
+                                          Filter.atTop (nhds 0) ∨
+                                      ↑q < a ∧
+                                        Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n F) / ↑n ^ ↑q)
+                                          Filter.atTop Filter.atTop
+'Turaudit.Result.ratio_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.ratio_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.same_graph_limits' depends on axioms: [propext, Classical.choice, Quot.sound]

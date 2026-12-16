@@ -1,0 +1,55 @@
+Parsed 17682 reference constants and 93067 proof constants.
+statement mismatch for Turaudit.Result.theorem_1_1
+mismatch at .a.b.b.b.b.b.v.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.b.b.b.b.v.a.a.f.a.f.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.b.b.b.b.v.a.a.f.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_2 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 116 (instOfNatNat 116)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 115 (instOfNatNat 115)))
+mismatch at .a.b.b.b.b.b.v.a.a.a.f.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.b.b.b.b.v.a.a.a.a.f.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_3 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8)))
+mismatch at .a.b.b.b.b.b.b.a.a.f.a.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_4 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+mismatch at .a.b.b.b.b.b.b.a.a.f.a.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+REF #[Turaudit.Result.OrdinaryProblem._proof_1, Turaudit.Result.OrdinaryProblem._proof_2, Turaudit.Result.OrdinaryProblem._proof_3, Turaudit.Result.OrdinaryProblem._proof_4]
+THM #[Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc]
+ok? Turaudit.Result.theorem_1_1 false
+statement mismatch for Turaudit.Result.one_graph
+mismatch at .a.b.a.b.a.b.a.a.a.a.a.a.f.a.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_4 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+mismatch at .a.b.a.b.a.b.a.a.a.a.a.a.f.a.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+REF #[Turaudit.Result.OrdinaryProblem._proof_4, Turaudit.Result.OrdinaryProblem._proof_1]
+THM #[Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc]
+ok? Turaudit.Result.one_graph false
+ok? Turaudit.Result.ordinary_hosts true
+statement mismatch for Turaudit.Result.limit_explicit
+mismatch at .a.b.a.b.a.b.a.b.a.a.a.f.a.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.a.b.a.b.a.b.a.a.a.f.a.a.a.a.f.a.f.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.a.b.a.b.a.b.a.a.a.f.a.a.a.a.f.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_2 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 116 (instOfNatNat 116)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 115 (instOfNatNat 115)))
+mismatch at .a.b.a.b.a.b.a.b.a.a.a.f.a.a.a.a.a.f.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.a.b.a.b.a.b.a.a.a.f.a.a.a.a.a.a.f.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_3 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8)))
+mismatch at .a.b.a.b.a.b.a.b.a.a.a.a.a.a.f.a.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_4 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+mismatch at .a.b.a.b.a.b.a.b.a.a.a.a.a.a.f.a.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+REF #[Turaudit.Result.OrdinaryProblem._proof_1, Turaudit.Result.OrdinaryProblem._proof_2, Turaudit.Result.OrdinaryProblem._proof_3, Turaudit.Result.OrdinaryProblem._proof_4]
+THM #[Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc]
+ok? Turaudit.Result.limit_explicit false
+statement mismatch for Turaudit.Result.arbitrarily_close
+mismatch at .b.d.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_4 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+mismatch at .b.d.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .b.b.b.a.b.a.b.a.b.a.a.a.a.a.a.f.a.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_4 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+mismatch at .b.b.b.a.b.a.b.a.b.a.a.a.a.a.a.f.a.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+REF #[Turaudit.Result.OrdinaryProblem._proof_4, Turaudit.Result.OrdinaryProblem._proof_1]
+THM #[Nat.instAtLeastTwoHAddOfNat, instOfNatNat, Nat.instNeZeroSucc]
+ok? Turaudit.Result.arbitrarily_close false
+statement mismatch for Turaudit.Result.same_graph_limits
+mismatch at .a.b.b.b.b.b.v.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.b.b.b.b.v.a.a.f.a.f.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.b.b.b.b.v.a.a.f.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_2 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 116 (instOfNatNat 116)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 115 (instOfNatNat 115)))
+mismatch at .a.b.b.b.b.b.v.a.a.a.f.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+mismatch at .a.b.b.b.b.b.v.a.a.a.a.f.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_3 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 9 (instOfNatNat 9)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 8 (instOfNatNat 8)))
+mismatch at .a.b.b.b.b.b.b.a.a.f.a.a.f.a.a.a: Turaudit.Result.OrdinaryProblem._proof_4 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+mismatch at .a.b.b.b.b.b.b.a.a.f.a.a.a.a.a: Turaudit.Result.OrdinaryProblem._proof_1 || Nat.instAtLeastTwoHAddOfNat (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (Nat.instNeZeroSucc (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))
+REF #[Turaudit.Result.OrdinaryProblem._proof_1, Turaudit.Result.OrdinaryProblem._proof_2, Turaudit.Result.OrdinaryProblem._proof_3, Turaudit.Result.OrdinaryProblem._proof_4]
+THM #[Nat.instAtLeastTwoHAddOfNat, Nat.instNeZeroSucc]
+ok? Turaudit.Result.same_graph_limits false
+Const does not match between challenge and target 'Turaudit.xi'
+Lake.Check.checkAxioms accepted all six theorem roots with only propext, Classical.choice and Quot.sound.
+
+real	3m23.032s
+user	3m13.620s
+sys	0m4.914s

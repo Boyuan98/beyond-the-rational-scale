@@ -1,0 +1,13 @@
+Parsed 17684 reference constants and 93067 proof constants.
+Matched the statement of Turaudit.Result.theorem_1_1.
+Matched the statement of Turaudit.Result.one_graph.
+Matched the statement of Turaudit.Result.ordinary_hosts.
+Matched the statement of Turaudit.Result.limit_explicit.
+Matched the statement of Turaudit.Result.arbitrarily_close.
+Matched the statement of Turaudit.Result.same_graph_limits.
+Compared all statement dependencies and all three axiom signatures with Lake.Check.compareAt.
+Lake.Check.checkAxioms accepted all six theorem roots with only propext, Classical.choice and Quot.sound.
+
+real	3m22.352s
+user	3m18.382s
+sys	0m4.200s

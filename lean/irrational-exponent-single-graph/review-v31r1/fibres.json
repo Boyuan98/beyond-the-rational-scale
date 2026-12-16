@@ -1,0 +1,36 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Turaudit.Review.same_key",
+    "Turaudit.Review.fixed_image",
+    "Turaudit.Review.fixed_product",
+    "Turaudit.Review.dyadic",
+    "Turaudit.Review.fixed_bounds",
+    "Turaudit.Review.whole_preserves",
+    "Turaudit.Review.coarser_preserves",
+    "Turaudit.Review.retained_upper",
+    "Turaudit.Review.retained_diagonal",
+    "Turaudit.Review.diagonal_example",
+    "Turaudit.Review.cuts",
+    "Turaudit.Review.certify",
+    "Turaudit.Review.clash",
+    "Turaudit.Review.off_diagonal_example"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "universes": false,
+    "explicit": false,
+    "indent": 2,
+    "width": 98
+  },
+  "print_success_message": true
+}

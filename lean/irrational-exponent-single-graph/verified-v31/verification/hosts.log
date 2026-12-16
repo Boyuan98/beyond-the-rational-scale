@@ -1,0 +1,64 @@
+def Turaudit.Result.OrdinaryProblem : Prop :=
+∃ K,
+  ∀ (k : ℕ),
+    K < k →
+      Nat.Prime k →
+        k % 117 = 1 →
+          have a := 2 - ↑k / (2 * ↑k - 117 - √2 / (10 ^ 4 * ↑k));
+          Irrational a ∧
+            1 < a ∧
+              a < 3 / 2 ∧
+                ∃ m F,
+                  F.Connected ∧
+                    F.IsBipartite ∧
+                      (¬∃ f,
+                            Function.Injective f ∧
+                              ∀ (x y : Fin 4), (SimpleGraph.cycleGraph 4).Adj x y → F.Adj (f x) (f y)) ∧
+                        (∃ v p, p.IsCycle) ∧
+                          ∃ c C N,
+                            0 < c ∧
+                              0 < C ∧
+                                1 ≤ N ∧
+                                  ∀ (n : ℕ),
+                                    N ≤ n →
+                                      (∃ G,
+                                          (¬∃ f,
+                                                Function.Injective f ∧ ∀ (x y : Fin m), F.Adj x y → G.Adj (f x) (f y)) ∧
+                                            c * ↑n ^ a ≤ ↑G.edgeFinset.card) ∧
+                                        ∀ (G : SimpleGraph (Fin n)),
+                                          C * ↑n ^ a < ↑G.edgeFinset.card →
+                                            ∃ f, Function.Injective f ∧ ∀ (x y : Fin m), F.Adj x y → G.Adj (f x) (f y)
+Turaudit.Result.ordinary_hosts : Turaudit.Result.OrdinaryProblem
+'Turaudit.Result.ordinary_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turaudit.Result.copy_iff' does not depend on any axioms
+structure SimpleGraph.Copy.{u_1, u_2} {V : Type u_1} {W : Type u_2} (H : SimpleGraph W) (G : SimpleGraph V) :
+  Type (max u_1 u_2)
+number of parameters: 4
+fields:
+  SimpleGraph.Copy.toHom : H →g G
+  SimpleGraph.Copy.injective' : Function.Injective ⇑self.toHom
+constructor:
+  SimpleGraph.Copy.mk.{u_1, u_2} {V : Type u_1} {W : Type u_2} {H : SimpleGraph W} {G : SimpleGraph V} (toHom : H →g G)
+    (injective' : Function.Injective ⇑toHom) : H.Copy G
+def SimpleGraph.IsAcyclic.{u_1} : {V : Type u_1} → SimpleGraph V → Prop :=
+fun {V} G => ∀ ⦃v : V⦄ (c : G.Walk v v), ¬c.IsCycle
+def SimpleGraph.edgeFinset.{u_1} : {V : Type u_1} → (G : SimpleGraph V) → [Fintype ↑G.edgeSet] → Finset (Sym2 V) :=
+fun {V} G [Fintype ↑G.edgeSet] => G.edgeSet.toFinset
+Turaudit.Result.alpha_limit : Filter.Tendsto Turaudit.alpha Filter.atTop (nhds (3 / 2))
+'Turaudit.Result.alpha_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Result.arbitrarily_close : ∀ {b : ℝ},
+  b < 3 / 2 →
+    ∀ (A : ℕ),
+      ∃ k m F,
+        A < k ∧
+          Turaudit.Admissible k ∧
+            Turaudit.Shape F ∧
+              Irrational (Turaudit.alpha k) ∧
+                b < Turaudit.alpha k ∧
+                  1 < Turaudit.alpha k ∧
+                    Turaudit.alpha k < 3 / 2 ∧
+                      Turaudit.Lower (Turaudit.ex F) (Turaudit.alpha k) ∧
+                        Turaudit.Upper (Turaudit.ex F) (Turaudit.alpha k) ∧
+                          Filter.Tendsto (Turaudit.rate (Turaudit.ex F)) Filter.atTop (nhds (Turaudit.alpha k))
+'Turaudit.Result.arbitrarily_close' depends on axioms: [propext, Classical.choice, Quot.sound]

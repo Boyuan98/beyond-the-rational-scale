@@ -1,0 +1,89 @@
+@Turaudit.Review.same_key : ∀ {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+  {i j c : W} {a b : Turaudit.Steps.Step W},
+  a ∈ Turaudit.Review.completions S q i c →
+    b ∈ Turaudit.Review.completions S q j c → Turaudit.Steps.commonKey a = Turaudit.Steps.commonKey b
+'Turaudit.Review.same_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.fixed_image : ∀ {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)) (q : Turaudit.Colour.Tuple W W)
+  (i j c : W),
+  Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c =
+    Finset.image Turaudit.Steps.link (Turaudit.Review.completions S q i c ×ˢ Turaudit.Review.completions S q j c)
+'Turaudit.Review.fixed_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.fixed_product : ∀ {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)) (q : Turaudit.Colour.Tuple W W)
+  (i j c : W),
+  (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c).card =
+    (Turaudit.Review.completions S q i c).card * (Turaudit.Review.completions S q j c).card
+'Turaudit.Review.fixed_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.dyadic : ∀ {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+  {i c : W} {P d w : ℕ},
+  Turaudit.Steps.Levels S P d w →
+    (Turaudit.Review.completions S q i c).Nonempty →
+      (Turaudit.Review.completions S q i c).card ≤ w ∧ w ≤ 2 * (Turaudit.Review.completions S q i c).card
+'Turaudit.Review.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.fixed_bounds : ∀ {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+  {i j c : W} {P d w : ℕ},
+  Turaudit.Steps.Levels S P d w →
+    (Turaudit.Review.completions S q i c).Nonempty →
+      (Turaudit.Review.completions S q j c).Nonempty →
+        w ^ 2 ≤ 4 * (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c).card ∧
+          (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c).card ≤ w ^ 2
+'Turaudit.Review.fixed_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.whole_preserves : ∀ {W : Type u_1} {S U : Finset (Turaudit.Steps.Step W)}
+  {q : Turaudit.Colour.Tuple W W} {i c : W},
+  Turaudit.Steps.Whole S U Turaudit.Steps.atChoice →
+    (Turaudit.Review.completions U q i c).Nonempty →
+      Turaudit.Review.completions U q i c = Turaudit.Review.completions S q i c
+'Turaudit.Review.whole_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.coarser_preserves : ∀ {W : Type u_1} {S U : Finset (Turaudit.Steps.Step W)}
+  {q : Turaudit.Colour.Tuple W W} {i j c : W},
+  Turaudit.Steps.Whole S U Turaudit.Steps.atWit →
+    (Turaudit.Review.completions U q i c).Nonempty →
+      (Turaudit.Review.completions U q j c).Nonempty →
+        Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c = Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c
+'Turaudit.Review.coarser_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.retained_upper : ∀ {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {P d w : ℕ},
+  Turaudit.Steps.Levels S P d w →
+    ∀ (q : Turaudit.Colour.Tuple W W) (i j c : W),
+      (Turaudit.Review.fixed (Turaudit.Steps.retained S) q i j c).card ≤ w ^ 2
+'Turaudit.Review.retained_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.retained_diagonal : ∀ {W : Type u_1} (S : Finset (Turaudit.Steps.Step W))
+  (q : Turaudit.Colour.Tuple W W) (i c : W), Turaudit.Review.fixed (Turaudit.Steps.retained S) q i i c = ∅
+'Turaudit.Review.retained_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Review.diagonal_example : ∃ S q,
+  (Turaudit.Review.fixed (Turaudit.Steps.raw S) q () () ()).card = 1 ∧
+    (Turaudit.Review.fixed (Turaudit.Steps.retained S) q () () ()).card = 0
+'Turaudit.Review.diagonal_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.cuts : ∀ {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)),
+  ∃ U P d w,
+    Turaudit.Steps.Whole S U Turaudit.Steps.atChoice ∧
+      0 < P ∧ 0 < d ∧ 0 < w ∧ Turaudit.Steps.Levels U P d w ∧ S.card ≤ Turaudit.Rect.bins S.card ^ 3 * U.card
+'Turaudit.Review.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.certify : ∀ {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)),
+  ∃ U P d w,
+    U ⊆ S ∧
+      0 < P ∧
+        0 < d ∧
+          0 < w ∧
+            Turaudit.Steps.Levels U P d w ∧
+              S.card ≤ Turaudit.Rect.bins S.card ^ 3 * U.card ∧
+                ∀ (q : Turaudit.Colour.Tuple W W) (i j c : W),
+                  (Turaudit.Review.fixed (Turaudit.Steps.retained U) q i j c).card ≤ w ^ 2 ∧
+                    ((Turaudit.Review.completions U q i c).Nonempty →
+                      (Turaudit.Review.completions U q j c).Nonempty →
+                        Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c =
+                            Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c ∧
+                          (Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c).card =
+                              (Turaudit.Review.completions S q i c).card * (Turaudit.Review.completions S q j c).card ∧
+                            w ^ 2 ≤ 4 * (Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c).card ∧
+                              (Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c).card ≤ w ^ 2)
+'Turaudit.Review.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Turaudit.Review.clash : ∀ {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+  {i j c x : W},
+  (∀ a ∈ Turaudit.Review.completions S q i c, a.x = x) →
+    (∀ b ∈ Turaudit.Review.completions S q j c, b.x = x) → Turaudit.Review.fixed (Turaudit.Steps.retained S) q i j c = ∅
+'Turaudit.Review.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Review.off_diagonal_example : ∃ S q,
+  S.card = 2 ∧
+    4 ≠ 5 ∧
+      (Turaudit.Review.fixed (Turaudit.Steps.raw S) q 4 5 6).card = 1 ∧
+        (Turaudit.Review.fixed (Turaudit.Steps.retained S) q 4 5 6).card = 0
+'Turaudit.Review.off_diagonal_example' depends on axioms: [propext, Classical.choice, Quot.sound]

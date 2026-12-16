@@ -1,0 +1,12 @@
+Total modules: 897
+Audited source declarations: 5536
+Kinds: {'def': 1562, 'theorem': 3524, 'structure': 242, 'abbrev': 190, 'instance': 4, 'inductive': 14}
+Axiom dependencies: {'Classical.choice,Quot.sound,propext': 4672, 'Quot.sound,propext': 189, '(none)': 450, 'propext': 205, 'Quot.sound': 19, 'Classical.choice,propext': 1}
+All requested axiom reports present, no extra axioms or diagnostics.
+The arbitrary-host formulation, witness at every order and proximity to 3/2 have been checked.
+Both the explicit limit and the full two-sided theorem have been checked without analytic hypotheses.
+Checked in SharpCheck.lean: StrongPNT Turaudit.Aux.ordinary Turaudit.Result.paper Turaudit.Result.sharp Turaudit.Result.theorem_1_1 Turaudit.Result.one_graph independent_statement
+4f402d283ca4714675580bdde37543fdf33ed4e96204391b84ef7474a888d317 Audit.lean
+9aa80ffe0727c94f23a0d4ba378273071235ea550d77231bf97a3b78c09d2b67 AuditChecks.lean
+4801efef0cffff8edf816b885e10c7ad443009f0ce25f553a31230d119960e36 declarations.json
+ac5bee2c5a909e4208c9fac00bdba1a8389ab98db2ebd475a6adcc0dbbef3897 lake-manifest.json

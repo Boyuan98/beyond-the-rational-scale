@@ -1,0 +1,10 @@
+'Presentation.unchangedMain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.unchangedOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.unchangedHosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.unchangedLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.unchangedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Presentation.unchangedRatios' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA-256 of the uncompressed, separately elaborated reference
+12dde90b1348335bfaf6e151ee0afaf2a7f3eb246b8544a6ad37fa4ee6e57d72  -
+653d84c0fee07a0e184b0e2bcada3b6b4dcd58bff055ea79d13401900613a5da (compressed reference)
+Byte-identical independent reference export using both checkouts of the ten locked dependencies.

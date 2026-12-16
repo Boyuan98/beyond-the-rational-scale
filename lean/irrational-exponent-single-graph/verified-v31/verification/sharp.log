@@ -1,0 +1,50 @@
+def SimpleGraph.extremalNumber.{u_1} : ℕ → {W : Type u_1} → SimpleGraph W → ℕ :=
+fun n {W} H => {G | H.Free G}.sup fun x => x.edgeFinset.card
+@[reducible] def SimpleGraph.Free.{u_1, u_2} : {V : Type u_1} → {W : Type u_2} → SimpleGraph W → SimpleGraph V → Prop :=
+fun {V} {W} H G => ¬H ⊑ G
+@[reducible] def SimpleGraph.IsContained.{u_1, u_2} : {V : Type u_1} →
+  {W : Type u_2} → SimpleGraph W → SimpleGraph V → Prop :=
+fun {V} {W} H G => Nonempty (H.Copy G)
+@[reducible] def ChebyshevPsi : ℝ → ℝ :=
+fun x => Chebyshev.psi x
+StrongPNT : ∃ c > 0, (ChebyshevPsi - id) =O[Filter.atTop] fun x => x * Real.exp (-c * Real.log x ^ (1 / 2))
+'StrongPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Aux.ordinary : Turaudit.Aux.OrdinaryPNT
+'Turaudit.Aux.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Result.paper : Turaudit.PaperGoal
+'Turaudit.Result.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Result.sharp : Turaudit.OneSharp
+'Turaudit.Result.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Result.theorem_1_1 : ∃ K,
+  ∀ (k : ℕ),
+    K < k →
+      Nat.Prime k →
+        k ≡ 1 [MOD 117] →
+          have a := 2 - ↑k / (2 * ↑k - 117 - √2 / (10 ^ 4 * ↑k));
+          Irrational a ∧
+            1 < a ∧
+              a < 3 / 2 ∧
+                ∃ m F,
+                  F.Connected ∧
+                    F.IsBipartite ∧
+                      (cycleGraph 4).Free F ∧
+                        ¬F.IsAcyclic ∧
+                          ∃ c C n₀,
+                            0 < c ∧
+                              0 < C ∧
+                                1 ≤ n₀ ∧
+                                  ∀ (n : ℕ),
+                                    n₀ ≤ n → c * ↑n ^ a ≤ ↑(extremalNumber n F) ∧ ↑(extremalNumber n F) ≤ C * ↑n ^ a
+'Turaudit.Result.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Result.one_graph : ∃ m F a,
+  F.Connected ∧
+    F.IsBipartite ∧
+      (cycleGraph 4).Free F ∧
+        ¬F.IsAcyclic ∧
+          Irrational a ∧
+            1 < a ∧
+              a < 3 / 2 ∧
+                ∃ c C N,
+                  0 < c ∧ 0 < C ∧ ∀ n ≥ N, c * ↑n ^ a ≤ ↑(extremalNumber n F) ∧ ↑(extremalNumber n F) ≤ C * ↑n ^ a
+'Turaudit.Result.one_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'independent_statement' depends on axioms: [propext, Classical.choice, Quot.sound]

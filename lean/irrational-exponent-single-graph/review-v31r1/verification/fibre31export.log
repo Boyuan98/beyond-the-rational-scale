@@ -1,0 +1,7 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+All 14 named supplement theorems have the expected axiom report.
+Uncompressed SHA-256
+647d2b0694ad7eb9b9df070457e216ac1a6eda25e616bddb25f1298948141284  -
+276c28224bd36fd8e7e3c9b960d25a54b72430b584d4e2dd306567bd61d2118d FibreReadout.lean
+a759060cfa4c2ff54e2a6665f98fd3c2963fe2302b4e6db700372c281e91e5cc FibreCheck.lean
+4289a0d63212166a403317f87e6c9f98299905895b9215d24a54e4cfe96fab6e fibres.jsonl.zst

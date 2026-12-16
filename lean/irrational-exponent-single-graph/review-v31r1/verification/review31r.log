@@ -1,0 +1,53 @@
+pages 49 warnings 0 bytes 1448470 c547ba18579091ba25a2020bcc02b177e77a9d0006913e717657bb7cb15a614d
+outline 148 total links 8
+1 end 701 right 535 text 1182 head Lean 4 证明与独立核查　/　修订报告 v31.1 
+2 end 658 right 535 text 1776 head 核查范围 / §§1–2 TeX 94–117，200–221，28
+3 end 696 right 536 text 1731 head 定理核对 / §1 TeX 94–117 用普通图语言重述主命题 
+4 end 685 right 538 text 1393 head 依赖关系 / §2 TeX 200–341 定图之后再取极限 
+5 end 591 right 535 text 1223 head 普通宿主的上界 / §2.3 TeX 364–382 用强归纳替换创
+6 end 616 right 541 text 1417 head 算术恢复 / §3.1，§3.3 TeX 384–437，488–5
+7 end 645 right 537 text 1276 head 迹与整除 / §3.2–3.3 TeX 439–465，583–61
+8 end 630 right 535 text 1533 head 求值点数与负例 / §3.3 TeX 467–486，570–637
+9 end 647 right 535 text 1259 head 模型的几何输入 / §§4.1–4.2 TeX 639–784 真正
+10 end 671 right 536 text 1191 head 模型供给 / §4.3 TeX 786–852 只数仿射点线就能得到
+11 end 617 right 535 text 1236 head 验收顺序 / §§1，4.4 TeX 156–160，854–878
+12 end 632 right 537 text 1289 head 原稿的解析数论输入 / §4.4 TeX 854–878 统一的短区
+13 end 590 right 535 text 1293 head 替代证明 / 1　改变基域 增补分析，非原稿宣称 怎样把同余条件交给
+14 end 602 right 535 text 1300 head 替代证明 / 2　Pell 同余 独立算术引理 给所有大素数共用一个
+15 end 591 right 535 text 1170 head 替代证明 / 3　全阶数覆盖 独立解析归约 现在只需普通的带误差素数
+16 end 649 right 536 text 1279 head 消去公共参数 / §5.1 TeX 880–972 有限性要随同见证
+17 end 602 right 538 text 1305 head 固定自同构 / §5.2 TeX 974–1056 不同元素的像怎样
+18 end 593 right 541 text 1224 head 有限纤维与统一试验 / §§6.1–6.3 TeX 1058–121
+19 end 621 right 537 text 1356 head 从外到内恢复 / §§6.3–6.5 TeX 1176–1311 先
+20 end 597 right 535 text 1362 head 两张表 / §§7.1–7.2 TeX 1313–1470 同一标架
+21 end 553 right 535 text 1269 head 四步游走与闭游走 / §7.3 TeX 1378–1393，1454
+22 end 578 right 535 text 1084 head 避让与非零 / §§8.1–8.2 TeX 1525–1673 一次
+23 end 645 right 535 text 1568 head 比较链 / §8.3 TeX 1675–1741 匹配和共词之间还差
+24 end 535 right 535 text 1070 head 全标签 / §§9.1–9.2 TeX 1742–1801 比较只需
+25 end 655 right 535 text 1404 head 一个跳变 / §§9.3–9.4 TeX 1803–1864 模型里
+26 end 706 right 538 text 1675 head 宿主实现 / §9.4 TeX 1866–1923 构造整张图时的占
+27 end 560 right 536 text 1049 head 复用已知比较 / §§10.1–10.2 TeX 1925–2050
+28 end 569 right 535 text 1046 head 符号域 / §10.3 TeX 2051–2099 从局部等值决定得
+29 end 689 right 538 text 1317 head 局部证书 / §§10.4–10.5 TeX 2101–2199 同
+30 end 552 right 539 text 986 head 三端点共线 / §11.1 TeX 2210–2273 一个线性证明
+31 end 579 right 535 text 1177 head 从 𝐻 到 𝐹 / §§11.1–11.2 TeX 2275–230
+32 end 597 right 535 text 1224 head 常数与抽样 / §§11.3–11.4 TeX 2305–2384 
+33 end 576 right 541 text 1108 head 三阶矩 / §11.5 TeX 2385–2446 先固定 𝐹 取极
+34 end 649 right 538 text 1384 head 配对的通用步骤 / §§11.6–11.7 TeX 2448–255
+35 end 680 right 541 text 1580 head 小于临界值的共度 / §12 TeX 2557–2747 三个角色什
+36 end 636 right 535 text 1176 head 小集上的统一二阶矩 / §13 TeX 2749–2873 两轮限制
+37 end 707 right 541 text 1503 head 选圈与分色 / §§14.1–14.2 TeX 2875–2979 
+38 end 632 right 539 text 1330 head 固定两基点 / §14.3–14.4 TeX 2981–3080 从
+39 end 654 right 535 text 1237 head 反向不可扩张 / §14.4 TeX 3082–3130 两次独立选
+40 end 677 right 537 text 1523 head 权重与关合 / §§14.4–14.5 TeX 3132–3196 
+41 end 643 right 535 text 1288 head 临界点 / §14.6 TeX 3198–3239 同一二阶矩必须覆
+42 end 620 right 535 text 1250 head 改造一 / §§4–6 对应第 9–10、18–19 页 同一整系数
+43 end 639 right 535 text 1477 head 共同水平方案 / §§6.1–6.3 对应第 18–19 页 有限纤
+44 end 648 right 537 text 1379 head 共同水平方案 / §6.4 对应第 19 页 射影分离同时容许两种水
+45 end 672 right 537 text 1665 head 共同水平方案 / §6.4 对应第 19、44 页 从有限样本恢复同
+46 end 685 right 540 text 1955 head 证据 / 01 ProofPaths.md　·　MainDeclar
+47 end 652 right 538 text 1620 head 证据 / 02 Irrational-Turan-Lean4-Ver
+48 end 705 right 535 text 1627 head 证据 / 03 Irrational-Turan-Lean4-Cer
+49 end 603 right 535 text 1152 head 证据 / 04 补充核查　·　FibreReadout.lean 固
+Unanticipated visual changes away from page numbers []
+All 40 unchanged body pages match at 144 dpi. Review the other nine pages visually.

@@ -1,0 +1,197 @@
+theorem Turaudit.Review.same_key.{u_1} :
+  forall {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+    {i j c : W} {a b : Turaudit.Steps.Step W},
+  Membership.mem (Turaudit.Review.completions S q i c) a → Membership.mem
+      (Turaudit.Review.completions S q j c) b →
+  Eq (Turaudit.Steps.commonKey a) (Turaudit.Steps.commonKey b) :=
+  _
+
+theorem Turaudit.Review.fixed_image.{u_1} :
+  forall {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)) (q : Turaudit.Colour.Tuple W W)
+    (i j c : W),
+  Eq (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c)
+    (Finset.image Turaudit.Steps.link
+      (SProd.sprod (Turaudit.Review.completions S q i c)
+        (Turaudit.Review.completions S q j c))) :=
+  _
+
+theorem Turaudit.Review.fixed_product.{u_1} :
+  forall {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)) (q : Turaudit.Colour.Tuple W W)
+    (i j c : W),
+  Eq (Finset.card (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c))
+    (HMul.hMul (Finset.card (Turaudit.Review.completions S q i c))
+      (Finset.card (Turaudit.Review.completions S q j c))) :=
+  _
+
+theorem Turaudit.Review.dyadic.{u_1} :
+  forall {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+    {i c : W} {P d w : Nat},
+  Turaudit.Steps.Levels S P d w → Finset.Nonempty (Turaudit.Review.completions S q i c) → And
+    (LE.le (Finset.card (Turaudit.Review.completions S q i c)) w)
+    (LE.le w (HMul.hMul (OfNat.ofNat 2) (Finset.card (Turaudit.Review.completions S q i c)))) :=
+  _
+
+theorem Turaudit.Review.fixed_bounds.{u_1} :
+  forall {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+    {i j c : W} {P d w : Nat},
+  Turaudit.Steps.Levels S P d w → Finset.Nonempty (Turaudit.Review.completions S q i c) →
+  Finset.Nonempty (Turaudit.Review.completions S q j c) → And
+    (LE.le (HPow.hPow w (OfNat.ofNat 2))
+      (HMul.hMul (OfNat.ofNat 4)
+        (Finset.card (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c))))
+    (LE.le (Finset.card (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c))
+      (HPow.hPow w (OfNat.ofNat 2))) :=
+  _
+
+theorem Turaudit.Review.whole_preserves.{u_1} :
+  forall {W : Type u_1} {S U : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+    {i c : W},
+  Turaudit.Steps.Whole S U Turaudit.Steps.atChoice → Finset.Nonempty
+      (Turaudit.Review.completions U q i c) →
+  Eq (Turaudit.Review.completions U q i c) (Turaudit.Review.completions S q i c) :=
+  _
+
+theorem Turaudit.Review.coarser_preserves.{u_1} :
+  forall {W : Type u_1} {S U : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+    {i j c : W},
+  Turaudit.Steps.Whole S U Turaudit.Steps.atWit → Finset.Nonempty
+      (Turaudit.Review.completions U q i c) →
+  Finset.Nonempty (Turaudit.Review.completions U q j c) → Eq
+    (Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c)
+    (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c) :=
+  _
+
+theorem Turaudit.Review.retained_upper.{u_1} :
+  forall {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {P d w : Nat},
+  Turaudit.Steps.Levels S P d w → (forall (q : Turaudit.Colour.Tuple W W) (i j c : W),
+  LE.le (Finset.card (Turaudit.Review.fixed (Turaudit.Steps.retained S) q i j c))
+    (HPow.hPow w (OfNat.ofNat 2))) :=
+  _
+
+theorem Turaudit.Review.retained_diagonal.{u_1} :
+  forall {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)) (q : Turaudit.Colour.Tuple W W)
+    (i c : W),
+  Eq (Turaudit.Review.fixed (Turaudit.Steps.retained S) q i i c)
+    EmptyCollection.emptyCollection :=
+  _
+
+theorem Turaudit.Review.diagonal_example :
+  Exists
+    (fun (S : Finset (Turaudit.Steps.Step Unit)) =>
+    Exists
+      (fun (q : Turaudit.Colour.Tuple Unit Unit) =>
+      And
+        (Eq
+          (Finset.card
+            (Turaudit.Review.fixed (Turaudit.Steps.raw S) q Unit.unit Unit.unit Unit.unit))
+          (OfNat.ofNat 1))
+        (Eq
+          (Finset.card
+            (Turaudit.Review.fixed (Turaudit.Steps.retained S) q Unit.unit Unit.unit Unit.unit))
+          (OfNat.ofNat 0)))) :=
+  _
+
+theorem Turaudit.Review.cuts.{u_1} :
+  forall {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)),
+  Exists
+    (fun (U : Finset (Turaudit.Steps.Step W)) =>
+    Exists
+      (fun (P : Nat) =>
+      Exists
+        (fun (d : Nat) =>
+        Exists
+          (fun (w : Nat) =>
+          And (Turaudit.Steps.Whole S U Turaudit.Steps.atChoice)
+            (And (LT.lt (OfNat.ofNat 0) P)
+              (And (LT.lt (OfNat.ofNat 0) d)
+                (And (LT.lt (OfNat.ofNat 0) w)
+                  (And (Turaudit.Steps.Levels U P d w)
+                    (LE.le (Finset.card S)
+                      (HMul.hMul (HPow.hPow (Turaudit.Rect.bins (Finset.card S)) (OfNat.ofNat 3))
+                        (Finset.card U))))))))))) :=
+  _
+
+theorem Turaudit.Review.certify.{u_1} :
+  forall {W : Type u_1} (S : Finset (Turaudit.Steps.Step W)),
+  Exists
+    (fun (U : Finset (Turaudit.Steps.Step W)) =>
+    Exists
+      (fun (P : Nat) =>
+      Exists
+        (fun (d : Nat) =>
+        Exists
+          (fun (w : Nat) =>
+          And (LE.le U S)
+            (And (LT.lt (OfNat.ofNat 0) P)
+              (And (LT.lt (OfNat.ofNat 0) d)
+                (And (LT.lt (OfNat.ofNat 0) w)
+                  (And (Turaudit.Steps.Levels U P d w)
+                    (And
+                      (LE.le (Finset.card S)
+                        (HMul.hMul
+                          (HPow.hPow (Turaudit.Rect.bins (Finset.card S)) (OfNat.ofNat 3))
+                          (Finset.card U)))
+                      (forall (q : Turaudit.Colour.Tuple W W) (i j c : W),
+                      And
+                        (LE.le
+                          (Finset.card
+                            (Turaudit.Review.fixed (Turaudit.Steps.retained U) q i j c))
+                          (HPow.hPow w (OfNat.ofNat 2)))
+                        (Finset.Nonempty (Turaudit.Review.completions U q i c) → Finset.Nonempty
+                            (Turaudit.Review.completions U q j c) →
+                        And
+                          (Eq (Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c)
+                            (Turaudit.Review.fixed (Turaudit.Steps.raw S) q i j c))
+                          (And
+                            (Eq
+                              (Finset.card (Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c))
+                              (HMul.hMul (Finset.card (Turaudit.Review.completions S q i c))
+                                (Finset.card (Turaudit.Review.completions S q j c))))
+                            (And
+                              (LE.le (HPow.hPow w (OfNat.ofNat 2))
+                                (HMul.hMul (OfNat.ofNat 4)
+                                  (Finset.card
+                                    (Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c))))
+                              (LE.le
+                                (Finset.card
+                                  (Turaudit.Review.fixed (Turaudit.Steps.raw U) q i j c))
+                                (HPow.hPow w (OfNat.ofNat 2)))))))))))))))) :=
+  _
+
+theorem Turaudit.Review.clash.{u_1} :
+  forall {W : Type u_1} {S : Finset (Turaudit.Steps.Step W)} {q : Turaudit.Colour.Tuple W W}
+    {i j c x : W},
+  (forall (a : Turaudit.Steps.Step W),
+    Membership.mem (Turaudit.Review.completions S q i c) a → Eq (Turaudit.Steps.Step.x a) x) →
+  (forall (b : Turaudit.Steps.Step W),
+    Membership.mem (Turaudit.Review.completions S q j c) b → Eq (Turaudit.Steps.Step.x b) x) →
+  Eq (Turaudit.Review.fixed (Turaudit.Steps.retained S) q i j c)
+    EmptyCollection.emptyCollection :=
+  _
+
+theorem Turaudit.Review.off_diagonal_example :
+  Exists
+    (fun (S : Finset (Turaudit.Steps.Step (Fin (OfNat.ofNat 10)))) =>
+    Exists
+      (fun (q : Turaudit.Colour.Tuple (Fin (OfNat.ofNat 10)) (Fin (OfNat.ofNat 10))) =>
+      And (Eq (Finset.card S) (OfNat.ofNat 2))
+        (And (Ne (OfNat.ofNat 4) (OfNat.ofNat 5))
+          (And
+            (Eq
+              (Finset.card
+                (Turaudit.Review.fixed (Turaudit.Steps.raw S) q (OfNat.ofNat 4) (OfNat.ofNat 5)
+                  (OfNat.ofNat 6))) (OfNat.ofNat 1))
+            (Eq
+              (Finset.card
+                (Turaudit.Review.fixed (Turaudit.Steps.retained S) q (OfNat.ofNat 4)
+                  (OfNat.ofNat 5) (OfNat.ofNat 6))) (OfNat.ofNat 0)))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 6353 declarations with no errors
