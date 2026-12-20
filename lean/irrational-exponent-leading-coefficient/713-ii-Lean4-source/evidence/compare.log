@@ -1,0 +1,7 @@
+Parsed 17667 reference constants and 87042 proof constants.
+Matched the statement of Turaudit.Exact.not_erdos_713_ii.
+Matched the statement of Turaudit.Exact.one.
+Matched the statement of Turaudit.Exact.all_large.
+Matched the statement of Turaudit.Exact.ordinary.
+Compared all statement dependencies and all three axiom signatures with Lake.Check.compareAt.
+Lake.Check.checkAxioms accepted all four theorem roots with only propext, Classical.choice and Quot.sound.

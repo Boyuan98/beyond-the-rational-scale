@@ -1,0 +1,3 @@
+Parsed 17667 reference constants and 17667 proof constants.
+uncaught exception: missing theorem Turaudit.Exact.not_erdos_713_ii
+PASS: rejected a proof file with no theorem roots.

@@ -1,0 +1,26 @@
+{
+  "use_stdin": true,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Turaudit.Exact.not_erdos_713_ii",
+    "Turaudit.Exact.one",
+    "Turaudit.Exact.all_large",
+    "Turaudit.Exact.ordinary"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "universes": false,
+    "explicit": false,
+    "indent": 2,
+    "width": 100
+  },
+  "print_success_message": true
+}

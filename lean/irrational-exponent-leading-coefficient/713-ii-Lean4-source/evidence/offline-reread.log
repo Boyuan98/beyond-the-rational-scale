@@ -1,0 +1,15 @@
+Writing fresh local logs to /workspace/scratch/c00e8ad6a992/713-second-1220/independent/tmp/tmp.h2XEO2lQne
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+d2bfc7bf986db71e8735b4385e91d7e08e6c5b2727f3c3f820bc513babe3dc6d  -
+1d5f25a10696a001611d59f60aeb2d6c322cf14e76b98b51af6e9037b2a4c10f  -
+Checked 87042 declarations with no errors
+Lean default kernel accepts the solution
+Parsed 17667 reference constants and 87042 proof constants.
+Matched the statement of Turaudit.Exact.not_erdos_713_ii.
+Matched the statement of Turaudit.Exact.one.
+Matched the statement of Turaudit.Exact.all_large.
+Matched the statement of Turaudit.Exact.ordinary.
+Compared all statement dependencies and all three axiom signatures with Lake.Check.compareAt.
+Lake.Check.checkAxioms accepted all four theorem roots with only propext, Classical.choice and Quot.sound.
+uncaught exception: missing theorem Turaudit.Exact.not_erdos_713_ii
+PASS. The preceding missing-theorem message is the expected negative control.

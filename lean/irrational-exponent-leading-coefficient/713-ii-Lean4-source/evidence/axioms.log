@@ -1,0 +1,196 @@
+Turaudit.Exact.not_erdos_713_ii :
+  ¬∀ (q : ℕ) (G : SimpleGraph (Fin q)),
+      G.IsBipartite →
+        2 ≤ G.edgeFinset.card →
+          ∀ (α c : ℝ),
+            α ∈ Set.Ico 1 2 →
+              0 < c →
+                (Asymptotics.IsEquivalent Filter.atTop (fun n => ↑(SimpleGraph.extremalNumber n G)) fun n =>
+                    c * ↑n ^ α) →
+                  α ∈ Set.range Rat.cast
+'Turaudit.Exact.not_erdos_713_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.one :
+  ∃ m F a,
+    F.Connected ∧
+      F.IsBipartite ∧
+        (SimpleGraph.cycleGraph 4).Free F ∧
+          ¬F.IsAcyclic ∧
+            Irrational a ∧
+              4 / 3 < a ∧
+                a < 3 / 2 ∧
+                  0 < (a - 1) ^ (a - 1) / a ^ a ∧
+                    Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n F) / ↑n ^ a) Filter.atTop
+                      (nhds ((a - 1) ^ (a - 1) / a ^ a))
+'Turaudit.Exact.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.all_large :
+  ∃ K,
+    ∀ (k : ℕ),
+      K < k →
+        Nat.Prime k →
+          k ≡ 1 [MOD 117] →
+            have a := 2 - ↑k / (2 * ↑k - 117 - √2 / (10 ^ 4 * ↑k));
+            Irrational a ∧
+              4 / 3 < a ∧
+                a < 3 / 2 ∧
+                  0 < (a - 1) ^ (a - 1) / a ^ a ∧
+                    ∃ m F,
+                      F.Connected ∧
+                        F.IsBipartite ∧
+                          (SimpleGraph.cycleGraph 4).Free F ∧
+                            ¬F.IsAcyclic ∧
+                              Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n F) / ↑n ^ a) Filter.atTop
+                                (nhds ((a - 1) ^ (a - 1) / a ^ a))
+'Turaudit.Exact.all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.ordinary :
+  ∃ K,
+    ∀ (k : ℕ),
+      K < k →
+        Nat.Prime k →
+          k ≡ 1 [MOD 117] →
+            have a := 2 - ↑k / (2 * ↑k - 117 - √2 / (10 ^ 4 * ↑k));
+            have c := (a - 1) ^ (a - 1) / a ^ a;
+            Irrational a ∧
+              4 / 3 < a ∧
+                a < 3 / 2 ∧
+                  0 < c ∧
+                    ∃ m F,
+                      F.Connected ∧
+                        F.IsBipartite ∧
+                          2 ≤ F.edgeFinset.card ∧
+                            (¬∃ f,
+                                  Function.Injective f ∧
+                                    ∀ (x y : Fin 4), (SimpleGraph.cycleGraph 4).Adj x y → F.Adj (f x) (f y)) ∧
+                              (∃ v p, p.IsCycle) ∧
+                                ∀ (ε : ℝ),
+                                  0 < ε →
+                                    ∃ N,
+                                      1 ≤ N ∧
+                                        ∀ (n : ℕ),
+                                          N ≤ n →
+                                            (∃ G,
+                                                (¬∃ f,
+                                                      Function.Injective f ∧
+                                                        ∀ (x y : Fin m), F.Adj x y → G.Adj (f x) (f y)) ∧
+                                                  (c - ε) * ↑n ^ a < ↑G.edgeFinset.card) ∧
+                                              ∀ (G : SimpleGraph (Fin n)),
+                                                (c + ε) * ↑n ^ a ≤ ↑G.edgeFinset.card →
+                                                  ∃ f,
+                                                    Function.Injective f ∧
+                                                      ∀ (x y : Fin m), F.Adj x y → G.Adj (f x) (f y)
+'Turaudit.Exact.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.at_parameter {k : ℕ} (hk : Turaudit.Admissible k) (law : Turaudit.Mass.Law k) :
+  ∃ m F,
+    Turaudit.Shape F ∧
+      Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n F) / ↑n ^ Turaudit.alpha k) Filter.atTop
+        (nhds (Turaudit.Exact.coeff (Turaudit.alpha k)))
+'Turaudit.Exact.at_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.limit_of_strong {k b B : ℕ} {Y : Turaudit.PlaneModel.Condition k} (hk : Turaudit.Admissible k)
+  (law : Turaudit.Mass.Law k) (hs : Turaudit.Exact.Strong Y b B) {p₀ : ℕ} (ha : Turaudit.PlaneModel.Abundant Y p₀) :
+  Filter.Tendsto (fun n => ↑(SimpleGraph.extremalNumber n (Turaudit.PlaneModel.fixed hk Y b)) / ↑n ^ Turaudit.alpha k)
+    Filter.atTop (nhds (Turaudit.Exact.coeff (Turaudit.alpha k)))
+'Turaudit.Exact.limit_of_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.upper {k b B : ℕ} {Y : Turaudit.PlaneModel.Condition k} (hk : Turaudit.Admissible k)
+  (law : Turaudit.Mass.Law k) (hs : Turaudit.Exact.Strong Y b B) (z : ℝ) :
+  z > Turaudit.Exact.coeff (Turaudit.alpha k) →
+    ∀ᶠ (n : ℕ) in Filter.atTop, Turaudit.ex (Turaudit.PlaneModel.fixed hk Y b) n / ↑n ^ Turaudit.alpha k < z
+'Turaudit.Exact.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.lower {k p₀ : ℕ} {Y : Turaudit.PlaneModel.Condition k} (hy : Turaudit.PlaneModel.Abundant Y p₀)
+  (hk : Turaudit.Admissible k) (b : ℕ) (x : ℝ) :
+  x < Turaudit.Exact.coeff (Turaudit.alpha k) →
+    ∀ᶠ (n : ℕ) in Filter.atTop, x < Turaudit.ex (Turaudit.PlaneModel.fixed hk Y b) n / ↑n ^ Turaudit.alpha k
+'Turaudit.Exact.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.all_logs {k : ℕ} (hk : 119 ≤ k) (p₀ : ℕ) {X : ℕ → ℝ} (hX : Filter.Tendsto X Filter.atTop Filter.atTop) :
+  ∃ z,
+    (∀ᶠ (n : ℕ) in Filter.atTop, (z n).Good k p₀) ∧
+      Filter.Tendsto (fun n => (z n).j) Filter.atTop Filter.atTop ∧
+        Filter.Tendsto (fun n => X n - Real.log ↑((z n).M k)) Filter.atTop (nhds 0) ∧
+          Filter.Tendsto (fun n => Real.log ↑((z n).M k) * (Turaudit.alpha k - Turaudit.alphaJ k (z n).j)) Filter.atTop
+            (nhds 0)
+'Turaudit.Exact.all_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.actual {k p₀ n : ℕ} {Y : Turaudit.PlaneModel.Condition k} (hy : Turaudit.PlaneModel.Abundant Y p₀)
+  (hk : Turaudit.Admissible k) (b : ℕ) {z : Turaudit.Exact.Terms} (hz : z.Good k p₀) (hb : z.B k ≤ n)
+  (hroom : 2 * n ≤ z.a * z.M k) :
+  (↑n - ↑(z.B k)) * ↑(z.B k) / ↑(z.q k) - ↑n * √↑(z.q k) ≤ Turaudit.ex (Turaudit.PlaneModel.fixed hk Y b) n
+'Turaudit.Exact.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.level_lower {k : ℕ} (hk : Turaudit.Admissible k) [NeZero k] (f : Turaudit.Level.System k) (c b : ℕ)
+  (x : ℝ) :
+  x < (Turaudit.alpha k - 1) ^ (Turaudit.alpha k - 1) / Turaudit.alpha k ^ Turaudit.alpha k →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      x <
+        ↑(SimpleGraph.extremalNumber n (Turaudit.PlaneModel.fixed hk (Turaudit.Level.same f c) b)) /
+          ↑n ^ Turaudit.alpha k
+'Turaudit.Exact.level_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.cap_upper {k b B : ℕ} {z : ℝ} {Y : Turaudit.PlaneModel.Condition k} (hk : Turaudit.Admissible k)
+  (law : Turaudit.Mass.Law k) (hs : Turaudit.Exact.Strong Y b B) (hz : Turaudit.Exact.coeff (Turaudit.alpha k) < z) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (G : SimpleGraph (Fin n)), Turaudit.Exact.Capped hk Y b G → ↑(Turaudit.Core.edges G) ≤ z * Turaudit.Exact.mass k n
+'Turaudit.Exact.cap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.lift_upper {a c d z : ℝ} {W : Type} {F : SimpleGraph W} (hF : Turaudit.Shape F) (ha : 1 < a)
+  (had : a < 1 + d) (hc : 0 < c) (hc' : c < 4) (hu : Turaudit.Exact.LocalUpper F a d c) (hz : c < z) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, Turaudit.ex F n ≤ z * ↑n ^ a
+'Turaudit.Exact.lift_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.Atlas.total {k B n : ℕ} {θ ε : ℝ} {G : SimpleGraph (Fin n)} (A : Turaudit.Exact.Atlas k B θ G)
+  (hk : 10 ^ 40 < k) (hn : 0 < n) (hθ : 0 < θ) (hε : 0 < ε)
+  (hs : ∀ (i j : A.I), (A.P i).d = (A.P j).d → (A.P i).shared (A.P j) ≤ ε * Turaudit.Exact.mass k n) :
+  (1 - 2 * θ) * ↑(Turaudit.Core.edges G) ≤
+    Turaudit.Exact.coeff (Turaudit.alpha k) * Turaudit.Exact.mass k n + θ * Turaudit.Exact.mass k n +
+        ↑(Fintype.card A.I) * (Turaudit.Exact.dust n + Turaudit.Exact.noise n) +
+      ↑(Fintype.card A.I) ^ 2 * (ε * Turaudit.Exact.mass k n)
+'Turaudit.Exact.Atlas.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.Patch.capture {k B b : ℕ} {θ : ℝ} {Y : Turaudit.PlaneModel.Condition k} (hk : Turaudit.Admissible k)
+  (law : Turaudit.Mass.Law k) (hs : Turaudit.Exact.Strong Y b B) (hθ : 0 < θ) (hθ' : θ ≤ 1) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (G : SimpleGraph (Fin n)),
+      Turaudit.Exact.Capped hk Y b G →
+        ∀ (Z : Finset (Fin n)),
+          θ * Turaudit.Exact.mass k n ≤ Turaudit.Exact.vol G Z → ∃ S ⊆ Z, Nonempty (Turaudit.Exact.Patch k B θ G S)
+'Turaudit.Exact.Patch.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.Patch.rare {k B b : ℕ} {θ ε : ℝ} {Y : Turaudit.PlaneModel.Condition k} (hk : Turaudit.Admissible k)
+  (law : Turaudit.Mass.Law k) (hs : Turaudit.Exact.Strong Y b B) (hθ : 0 < θ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (G : SimpleGraph (Fin n)),
+      Turaudit.Exact.Capped hk Y b G →
+        ∀ (S T : Finset (Fin n)) (A : Turaudit.Exact.Patch k B θ G S) (D : Turaudit.Exact.Patch k B θ G T),
+          A.d = D.d → A.shared D ≤ ε * Turaudit.Exact.mass k n
+'Turaudit.Exact.Patch.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.Trim.clearance {k : ℕ} {u : ℝ} (hk : Turaudit.Admissible k) (Y : Turaudit.PlaneModel.Condition k) (b : ℕ)
+  (law : Turaudit.Mass.Law k) (hu : 0 < u) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (G J : SimpleGraph (Fin n)) (c : Fin n → ℝ),
+      Turaudit.Exact.Capped hk Y b G →
+        J ≤ G →
+          J.IsBipartite →
+            (∀ (x : Fin n), 0 ≤ c x) →
+              2 * u * Turaudit.Exact.mass k n + ∑ x, c x ≤ ↑(Turaudit.Core.edges J) →
+                ∃ m H j,
+                  Turaudit.CleanHost (Turaudit.Exact.Shore.test Y b) k 2 n (u * Turaudit.Exact.degree k n) H ∧
+                    ∀ (x : Fin m), u * Turaudit.Exact.degree k n + c (j x) ≤ ↑(H.degree x)
+'Turaudit.Exact.Trim.clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.View.collision {u v : ℝ} {k B b : ℕ} {Y : Turaudit.PlaneModel.Condition k} (hk : 10 ^ 40 < k)
+  (hu : 0 < u) (hv : 0 < v) (hs : Turaudit.Exact.Strong Y b B) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (d : Bool), Turaudit.Exact.View.Conflict k B n u v Y b d
+'Turaudit.Exact.View.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.Drawing.representation {W R : Type} [Field R] [Fintype W] {G : SimpleGraph W}
+  {s : Turaudit.Boards.UnitScale} {q : ℕ} {T : Turaudit.Boards.Tables s G q} {K : ℕ} {N : ℝ}
+  {p : Turaudit.Routing.Plan (Turaudit.Routing.comp T K N) N} {h : ℝ} {C : Set Turaudit.Catalog.Model} {m b₀ : ℕ}
+  {V : Finset ↥p.W} [Fintype R] (D : Turaudit.Exact.Drawing G R) (r : Turaudit.Symbols.Region C m p h V)
+  (hc : Turaudit.Certificate.Enough m N b₀) :
+  ∃ φ U,
+    ∀ (x : Turaudit.Certificate.Pt r),
+      Turaudit.Vectors.Rel (Turaudit.Vectors.via (⇑φ) (Turaudit.Certificate.point r hc x)) (U (D.v ↑x))
+'Turaudit.Exact.Drawing.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.Transfer.overlap {I F R S : Type} [Field F] [Field R] [Field S] {x : I → Turaudit.Vectors.Vec F}
+  {v : I → Turaudit.Vectors.Vec R} {w : I → Turaudit.Vectors.Vec S} [Fintype I] {B C : ℕ} (hb : 1 ≤ B)
+  (hv : Turaudit.Exact.Sparse v B) (hw : Turaudit.Exact.Pencils w C) (hx : Turaudit.Vectors.Faithful x) {φ : F →+* R}
+  {ψ : F →+* S} {U : Turaudit.Vectors.Vec R ≃ₗ[R] Turaudit.Vectors.Vec R}
+  {V : Turaudit.Vectors.Vec S ≃ₗ[S] Turaudit.Vectors.Vec S}
+  (hu : ∀ (i : I), Turaudit.Vectors.Rel (Turaudit.Vectors.via (⇑φ) (x i)) (U (v i)))
+  (ht : ∀ (i : I), Turaudit.Vectors.Rel (Turaudit.Vectors.via (⇑ψ) (x i)) (V (w i))) : Fintype.card I ≤ C * B
+'Turaudit.Exact.Transfer.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Exact.Pull.choose {k : ℕ} (hk : Turaudit.Admissible k) :
+  ∃ f C b B, Turaudit.Exact.Strong (Turaudit.Level.same f C) b B
+'Turaudit.Exact.Pull.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Mass.eventually_law.{u, v} : ∀ᶠ (k : ℕ) in Filter.atTop, Turaudit.Mass.Law k
+'Turaudit.Mass.eventually_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Turaudit.Aux.ordinary : Turaudit.Aux.OrdinaryPNT
+'Turaudit.Aux.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]

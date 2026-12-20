@@ -1,0 +1,14 @@
+PrimeNumberTheoremAnd/Auxiliary.lean: OK
+PrimeNumberTheoremAnd/EulerMaclaurin.lean: OK
+PrimeNumberTheoremAnd/Fourier.lean: OK
+PrimeNumberTheoremAnd/Mathlib/Algebra/Notation/Support.lean: OK
+PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean: OK
+PrimeNumberTheoremAnd/MediumPNT.lean: OK
+PrimeNumberTheoremAnd/MellinCalculus.lean: OK
+PrimeNumberTheoremAnd/Rectangle.lean: OK
+PrimeNumberTheoremAnd/ResidueCalcOnRectangles.lean: OK
+PrimeNumberTheoremAnd/SmoothExistence.lean: OK
+PrimeNumberTheoremAnd/Sobolev.lean: OK
+PrimeNumberTheoremAnd/StrongPNT.lean: OK
+PrimeNumberTheoremAnd/ZetaBounds.lean: OK
+PrimeNumberTheoremAnd/ZetaConj.lean: OK

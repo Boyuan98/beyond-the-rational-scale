@@ -1,0 +1,12 @@
+Source: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/713.lean
+GitHub blob ID as reported by fetch_file: 58409e507a9fc00d2ff4b2c4a22d8a7e97367bef
+SHA-256 of the complete retrieved upstream file: ad2d59d4b96735946c1715d84e19b966bb6ebb9e930728f8b84e8b211c9c5c30
+Copyright 2026 The Formal Conjectures Authors. Licensed under Apache-2.0.
+Only the following mathematical assertion is used. It appears below without its proof placeholder. We changed its name and enclose the entire assertion in a negation. No conjecture is imported.
+
+∀ (q : ℕ) (G : SimpleGraph (Fin q)), G.IsBipartite → 2 ≤ G.edgeFinset.card →
+      ∀ α c : ℝ, α ∈ Set.Ico 1 2 → 0 < c →
+        Asymptotics.IsEquivalent atTop
+          (fun n : ℕ => (extremalNumber n G : ℝ))
+          (fun n : ℕ => c * (n : ℝ) ^ α) →
+        α ∈ Set.range ((↑) : ℚ → ℝ)

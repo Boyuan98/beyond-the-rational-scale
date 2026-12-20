@@ -1,0 +1,4090 @@
+% !TeX program = pdflatex
+% Compile with pdfLaTeX until the cross-references stabilize (usually three passes).
+% All figures and references are included. No bibliography processor is needed.
+%
+% Guide to the separate formal proof. No Lean files are required for typesetting.
+% "Lean modules" comments below give selected entry points in 713-ii-Lean4-source.
+% A module name A.B denotes A/B.lean. Specific.lean is in 713-ii-extended-check.
+% Toolchain leanprover/lean4:v4.36.0
+% mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+% SHA-256 of the uncompressed proof export for the four main statements
+% 1d5f25a10696a001611d59f60aeb2d6c322cf14e76b98b51af6e9037b2a4c10f
+% SHA-256 after including the three declarations for the specific witness
+% 591e6bca4d52262ab8fd8f680ec554dd4124c143d58185cd1d67047be785d548
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Irrational Turán exponents with asymptotic leading coefficients: completing the negative resolution of Erdős Problem 713},
+ pdfsubject={Extremal graph theory},pdfauthor={Liying Kang, Yuanpei Wang, Xiamiao Zhao},
+ pdfkeywords={Turan number, bipartite graph, irrational Turan exponent, asymptotic leading coefficient, Erdos-Simonovits conjecture}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\renewcommand{\qedsymbol}{\ensuremath{\blacksquare}}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\enspace\ignorespaces}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\wh}{\widehat}
+\newcommand{\wt}{\widetilde}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathsf D}
+\newcommand{\qq}{\mathsf Q}
+\newcommand{\same}{\mathrel{\doteq}}
+\newcommand{\pre}{\preccurlyeq}
+\newcommand{\suc}{\succcurlyeq}
+\newcommand{\smaller}{\prec}
+\newcommand{\larger}{\succ}
+\newcommand{\HH}{H^\dagger}
+\DeclareMathOperator{\ex}{ex}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\charac}{char}
+\DeclareMathOperator{\cod}{codeg}
+\newcommand{\tran}{\mathsf T}
+\newcommand{\mt}{-\mathsf T}
+\newcommand{\ct}{c_\alpha}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\pres}{\mathrel{\sim_{\rm pr}}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\sects}[2]{Sections~\ref{#1}--\ref{#2}}
+\title{\vspace{-1.35cm}\LARGE\bfseries Irrational Turán exponents with asymptotic leading coefficients: completing the negative resolution of Erdős Problem 713}
+\author{%
+Liying Kang\thanks{Department of Mathematics, Shanghai University, Shanghai 200444, P.R.\ China, and Newtouch Center for Mathematics of Shanghai University, Shanghai 200444, P.R.\ China. Supported by the National Natural Science Foundation of China (Grant Nos.\ 12571375 and 12331012). Email: \texttt{lykang@shu.edu.cn}.}
+\qquad
+Yuanpei Wang\thanks{Department of Mathematics, Shanghai University, Shanghai 200444, P.R.\ China. Email: \texttt{boyuan@shu.edu.cn}.}
+\qquad
+Xiamiao Zhao\thanks{Department of Mathematical Sciences, Tsinghua University, Beijing 100084, P.R.\ China. Email: \texttt{zxm23@mails.tsinghua.edu.cn}.}%
+}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.35em}
+
+% Lean modules Audit.Arithmetic Exact.Main Exact.Ordinary Exact.Erdos713
+\begin{abstract}
+Must the Tur\'an exponent of a bipartite graph be rational?
+Erd\H{o}s and Simonovits conjectured that for every bipartite graph $F$
+containing a cycle, there exist a rational number $\alpha\in[1,2)$ and a
+constant $c>0$ such that $\ex(n,F)\sim c n^\alpha$; in 1981, Erd\H{o}s
+[\emph{Combinatorica} \textbf{1} (1981), 25--42] specifically asked both
+whether such a limiting constant always exists and whether, whenever
+$\ex(n,F)\sim c n^\alpha$ holds with $c>0$, the exponent $\alpha$ must be
+rational (parts~(i) and~(ii) of Erd\H{o}s Problem~713). While the
+existence of an asymptotic leading coefficient (part~(i)) was recently
+disproved in Kang, Wang and Zhao [arXiv:2612.24129], the rationality
+implication (part~(ii)) remained open.
+
+We resolve this rationality question in the negative by constructing
+infinitely many finite, connected, $C_4$-free bipartite graphs $F$
+containing a cycle for which
+\[
+ \ex(n,F)\sim \frac{(\alpha-1)^{\alpha-1}}{\alpha^\alpha}\,n^\alpha
+\]
+with $\alpha$ irrational and $4/3<\alpha<3/2$. Specifically, for every
+sufficiently large prime $k\equiv 1\pmod{117}$, this asymptotic holds with
+$\alpha = 2 - k/\bigl(2k - 117 - \sqrt{2}/(10^4 k)\bigr)$; in particular,
+the realized irrational exponents accumulate at $3/2$. Together with
+arXiv:2612.24129, this completes the negative resolution of both parts of
+the Erd\H{o}s--Simonovits conjecture (Erd\H{o}s Problem~713). The
+construction and limit theorem have been formalized in Lean~4.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} Tur\'an number; bipartite graph; irrational Tur\'an exponent; asymptotic leading coefficient; Erd\H{o}s--Simonovits conjecture
+
+\smallskip
+\noindent\textbf{AMS (2000) subject classification:} 05C35, 05C40, 51E15
+
+\section{Introduction}\label{sec:intro}
+
+For a graph $F$, the Tur\'an number $\ex(n,F)$ is the maximum number of
+edges in an $n$-vertex graph containing no copy of $F$ as a subgraph.
+All graphs are finite and simple unless otherwise stated. Suppose that
+$\ex(n,F)=(c+o(1))n^\alpha$ for some real numbers $\alpha\in[1,2)$ and
+$c>0$. Must $\alpha$ be rational?
+
+Erd\H{o}s \cite[p.~119, (8)]{E67} asked about the growth of the extremal
+threshold $\ex(n,F)+1$ for a bipartite graph, and Erd\H{o}s and Simonovits
+\cite[pp.~377--379]{ES70} studied power laws with a leading constant for
+$\ex(n,F)$. Erd\H{o}s \cite[Section~III.2, (1)]{E81} listed the existence
+of such an asymptotic among their joint problems, and in 1982 Erd\H{o}s
+and Simonovits proposed a conjecture for finite families containing a
+bipartite graph \cite[Conjecture~2]{ES82}. Throughout, they suggested that
+the exponent $\alpha$ should be rational; Erd\H{o}s
+\cite[Section~8, (1)]{E88} and F\"uredi and Simonovits
+\cite[Conjecture~1.6]{FS13} explicitly included rationality in their
+formulations. We state the single-graph case for graphs containing a cycle.
+
+\begin{conjecture}\label{conj:ES}
+For every bipartite graph $F$ containing a cycle, there exist a rational
+number $\alpha\in[1,2)$ and a constant $c>0$ such that
+$\ex(n,F)=(c+o(1))n^\alpha$.
+\end{conjecture}
+
+Conjecture~\ref{conj:ES} combines two distinct assertions: the existence
+of an asymptotic leading coefficient and the rationality of the exponent.
+Recently, Kang, Wang and Zhao \cite{KWZ} (following the finite-family
+disproof of Wang and Zhao \cite{WZ}) disproved the existence of a leading
+coefficient by constructing infinitely many $2$-connected, $2$-degenerate
+bipartite graphs $H$ with $\ex(n,H)=\Theta(n^{3/2})$ for which
+$\ex(n,H)/n^{3/2}$ does not converge.
+
+The rationality question asks whether, even when a bipartite graph $F$
+with at least two edges does satisfy an asymptotic power law
+$\ex(n,F)\sim c n^\alpha$ with $\alpha\in[1,2)$ and $c>0$, the exponent
+$\alpha$ must be rational:
+\[
+ \ex(n,F)\sim c n^\alpha \quad\Longrightarrow\quad \alpha\in\mathbb Q .
+\]
+This implication was asked explicitly by Erd\H{o}s
+\cite[Section~III.2, following (1)]{E81} and is recorded as part~(ii) of
+Erd\H{o}s Problem~713 in \cite{FC}. Convergence to a positive leading
+constant is essential here: an estimate $\ex(n,F)=\Theta(n^\alpha)$ with
+irrational $\alpha$ alone would leave the implication open.
+
+The rational exponents conjecture asks a different, converse question:
+given a rational $r\in[1,2]$, is there a graph $F$ with
+$\ex(n,F)=\Theta(n^r)$? Bukh and Conlon \cite{BC} realized every rational
+$r\in(1,2)$ by a finite family, and Conlon et al.\
+\cite[Theorem~1.2]{CJ} obtained the single-graph version. In this paper
+we resolve the rationality implication in the negative, showing that
+irrational Tur\'an exponents occur even with an exact asymptotic leading
+coefficient.
+
+\subsection{The main result}
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large prime $k\equiv1\pmod{117}$, put
+\[
+ \xi=\frac{\sqrt2}{10^4 k},\qquad D=2k-117-\xi,\qquad
+ \alpha=2-\frac{k}{D},\qquad
+ \ct=\frac{(\alpha-1)^{\alpha-1}}{\alpha^\alpha}.
+\]
+There is a finite connected bipartite graph $F$, containing a cycle
+but no $4$-cycle, such that
+\[
+ \frac43<\alpha<\frac32,\qquad \alpha\notin\mathbb Q,\qquad
+ \lim_{n\to\infty}\frac{\ex(n,F)}{n^\alpha}=\ct>0 .
+\]
+\end{theorem}
+
+The bounds on $\alpha$ follow from $3k/2<D<2k$, and its irrationality
+follows from $\xi=2k-117-k/(2-\alpha)$. In Theorem~\ref{thm:main}, the
+graph $F$ is fixed before the accuracy or the host order $n$ is specified.
+
+Moreover, these irrational exponents accumulate at $3/2$. To see that the
+primes $k\equiv 1\pmod{117}$ are unbounded, take a positive integer $a$
+divisible by $117$ and all primes up to a given bound. A prime divisor of
+the cyclotomic value $\Phi_{117}(a)>1$ cannot divide $a$ since
+$\Phi_{117}(0)=1$; modulo this prime, $X^{117}-1$ is separable, so $a$ has
+order $117$ and the prime is congruent to $1\pmod{117}$.
+
+An earlier draft \cite{Base} and the Lean~4 project \cite{V31}
+established two-sided bounds $\ex(n,F)=\Theta(n^\alpha)$ up to constant
+factors. The exact coefficient $\ct$ in Theorem~\ref{thm:main} and the
+idea of comparing the two roles of a vertex appeared in \cite{Supp}. Here
+we follow the Lean~4 proof of the limit theorem; the point sets and the
+list of tests below determine a new forbidden graph $F$, used throughout
+both the upper and lower bounds.
+
+\subsection{Where the exponent and the coefficient come from}
+
+Write
+\[
+ \beta=\alpha-1,\qquad \nu=\frac{\beta}{1-\beta}=\frac{k-117-\xi}{k},
+ \qquad \lambda=\frac{\beta}{1+\beta}.
+\]
+In a projective plane of order $q$, the main term for incidences between
+$a$ points and $b$ lines is $ab/q$. Our construction will force
+$b\le q^{1+\nu}$, whence $b/q\le b^\beta$. For $a+b\le n$, we obtain
+\begin{equation}\label{eq:opt}
+ ab^\beta\le n^\alpha\max_{0\le t\le1}(1-t)t^\beta
+       =(1-\lambda)\lambda^\beta n^\alpha=\ct n^\alpha .
+\end{equation}
+Since the derivative of $(1-t)t^\beta$ on $(0,1)$ is
+$t^{\beta-1}(\beta-(1+\beta)t)$, attaining equality requires roughly
+$\lambda n$ lines in a plane of order $(\lambda n)^{2-\alpha}$.
+
+\step{The arithmetic difficulty}
+Take $q=m^k$. For each of about $q$ slopes we use $k$ trace coordinates
+for the intercept, of which $k-118$ are free while the remaining
+coordinates specify a row indexed by one element of an inner field of
+order $m$. On a field extension of degree $s$, we remove the first $d$
+eigenspaces from the possible inputs. The Pell equation
+$(10^4 k)^2(d^2-1)=2s^2$ makes the resulting power $m^{1-d/s}$ approach
+$m^{1-\xi}$ from below. Because a fixed forbidden graph can check only
+bounded pieces of this description, an automorphism recovered by those
+checks might a priori have fewer visible eigenvalues than its degree; a
+logarithmic derivative and three extra coordinates rule out this
+possibility. To attain the exact coefficient $\ct$, both the error in the
+exponent times $\log n$ and the error in the logarithm of the line count
+must tend to zero. Three doublings in the Pell sequence provide enough
+freedom in the field degree for the ordinary prime number theorem with its
+classical error term to suffice.
+
+\step{The graph-theoretic difficulty}
+In a bipartite subgraph with few pairs of large codegree, we find two
+tables of collinear triples that provide differences and ratios, and hence
+field coordinates. We combine all impossible finite tests on these tables
+into a single graph $H$. A second operation replaces the incidences of $H$
+by configurations forcing collinearity, producing $F$ and allowing us to
+handle large codegrees by pairing paths. Only the single graph $F$ is
+forbidden in the extremal problem.
+
+Because a single bipartite cut could lose half the edges of an arbitrary
+host, we take several cuts and protect degrees on one side of each. A
+vertex may act as a point in one local representation and as a line in
+another. Comparing the two representations on the edges they actually
+share shows that too few edges have conflicting roles to affect the
+leading term, allowing us to apply \eqref{eq:opt} once in the original
+host.
+
+\step{Organization of the paper}
+\sect{sec:reduction} deduces Theorem~\ref{thm:main} from three main
+propositions. \sects{sec:arith}{sec:recovery} establish the arithmetic and
+geometric estimates. \sects{sec:tables}{sec:field} construct $H$ and
+recover projective coordinates. \sects{sec:collinear}{sec:large} construct
+$F$ and control the cost of deleting edges. Finally, \sect{sec:lean}
+identifies the choices defining $F$ and the main declarations in the
+Lean~4 proof.
+
+% Lean modules Audit.Scale Audit.ProjectScene Exact.Rule Exact.View
+%     Exact.Clearance
+\section{From local coordinates to an exact asymptotic}\label{sec:reduction}
+
+Fix a prime $k>10^{40}$, $k\equiv1\pmod{117}$, for which the
+conclusion of Proposition~\ref{prop:mass} below holds. That
+proposition permits every sufficiently large such prime. Put
+\[
+ \eta=k^{-1/2},\quad \delta=k^{-1/4},\quad
+ \gamma=1/(20k^2),\quad \beta_0=1-117/k-\gamma<\nu .
+\]
+For a host of order at most $n$ use $N=\sqrt n$,
+$D_n=\lfloor N^{1+\eta}\rfloor$. A graph is \emph{capped} if its
+maximum degree is at most $D_n$. Write $v(G),e(G)$ for the numbers
+of vertices and edges, $N_G(x)$ for the neighbourhood of $x$ and
+$d_G(x,S)=|N_G(x)\cap S|$. Constants may depend on fixed
+parameters. All estimates in $n$ are uniform over graphs and
+subsets of the indicated types. Logarithms are natural.
+
+\subsection{Three ingredients}
+
+Points and lines of $\PP^2(K)$ are each represented by nonzero
+column vectors in $K^3$ up to scalar, denoted by $v\pres w$.
+Incidence means $l^{\tran}x=0$. A change of coordinates $U$ acts
+by $U$ on points and by $U^{\mt}$ on lines. We normalize a vector
+by making its first nonzero entry one. For sets of $a$ points and
+$b$ lines in a plane of order $q$, the incidence count satisfies
+\begin{equation}\label{eq:mix}
+                  |I-ab/q|\le\sqrt{qab}.
+\end{equation}
+Indeed, the numbers of chosen lines through the $q^2+q+1$ points
+have sum $(q+1)b$ and sum of squares $qb+b^2$. Their sum of squared
+deviations from $b/q$ is at most $qb$. Apply Cauchy--Schwarz on
+the chosen points.
+
+A \emph{model} specifies a finite field $K$ and selected points
+and lines in $\PP^2(K)$, with all their incidences. It may include
+additional data. Given a finite field $R$, an assignment chooses
+a model from a class $\cM$, an arbitrary map $x\mapsto\wh x$
+from $R$ to $K$, and $U\in\GL_3(K)$. The \emph{field facts} are
+the individual conditions
+\[
+ \wh0=0,\qquad\wh1=1,\qquad
+ \wh x+\wh y=\wh{x+y},\qquad \wh x\,\wh y=\wh{xy},\qquad
+ \wh x\ne\wh y\ \ (x\ne y).
+\]
+We call a list of conditions \emph{$b_0$-consistent} if every
+sublist of at most $b_0$ holds in a single assignment, which may
+depend on that sublist. For marked sets $\cP,\cL$ in $\PP^2(R)$
+we require the field facts and one condition per marked object.
+For a point $x$ the condition is $\wh x\pres Ux'$ for a selected
+point $x'$ of the model. For a line $j$ it is
+$\wh j\pres U^{\mt}j'$ for a selected line $j'$. Hats on vectors
+apply entrywise to the normalized representative. In particular
+a marked object in a test cannot have zero image.
+
+\begin{proposition}[Models]\label{prop:models}
+There are a class $\cM$ and integers $b_0,B\ge1$ with the following
+properties.
+\begin{enumerate}
+\item For every sufficiently large $n$, some model has $n$ vertices
+and $(\ct+o(1))n^\alpha$ incidences.
+\item Suppose $q=|R|$ is sufficiently large, $\cP,\cL$ are
+$b_0$-consistent with $\cM$, each has size at least
+$q^{1+\beta_0}$ and a member of $\cL$ contains at least
+$q^{\beta_0}+1$ members of $\cP$. Then for an integer $m$,
+\begin{equation}\label{eq:rule}
+ \begin{aligned}
+ q&=m^k,\qquad |\cL|\le q^{1+\nu},\\
+ |\cP\cap l|&\le Bm^{k-117}+1\quad\text{for every projective line }l,\\
+ \cL&\text{ is covered by at most }m^{k-1}\text{ lines in the dual plane}.
+ \end{aligned}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+The class is defined in \sects{sec:arith}{sec:models}. The
+polynomials determining it and the consistency bound are chosen
+in \sects{sec:lists}{sec:recovery}.
+
+Write $\cod_J(x,y,\ldots)$ for the number of common neighbours.
+To measure how often a two-edge path has an alternative with the
+same ends put
+\[
+ S_2(J)=\sum_{\substack{x\ne y\\\cod_J(x,y)\ge2}}\cod_J(x,y),
+\]
+using ordered pairs on both sides. For a graph $H$ and $h>0$ call
+a bipartite graph $J$ \emph{clean} if it is $H$-free, capped, of
+order at most $n$, and satisfies
+\[
+ e(J)\ge nh/2,\qquad d_J(x)\ge h\ \text{ for all }x,\qquad
+ S_2(J)<N^{4-\delta}.
+\]
+A \emph{drawing} of $J$ over a field associates a nonzero
+three-vector $v_x$ to each vertex. Adjacent vertices have orthogonal
+vectors, and different neighbours of any one vertex have different
+projective images. No nonincidence condition is imposed.
+
+\begin{proposition}[One graph for the tests]\label{prop:plane}
+For $\cM,b_0$ as above the construction in
+\sects{sec:tables}{sec:field} gives a finite connected bipartite
+graph $H$ with an edge, absent from every model. Fix $u>0$ and
+put $h=u n^\beta$. For all sufficiently large $n$, in any clean
+$J$ with either side $Z$ prescribed, there are sets
+\[
+ S\subseteq Z,\qquad T=\{y:d_J(y,S)\ge n^{1/5}\}
+\]
+and normalized vectors on $S,T$ over a finite field $R$, $|R|=q$,
+with the following properties.
+\begin{enumerate}
+\item On each set the vectors are projectively distinct. They
+represent edges between the sets by incidences. In one orientation
+as points and lines the sets are $b_0$-consistent with $\cM$.
+\item $n^{0.49}\le q\le n^{0.51}$, both sets have size at least
+$hq/2$, and in either orientation some line contains at least $h/2$
+marked points.
+\item For every drawing $v$ of the whole of $J$ over another
+finite field $R'$, there are an embedding $\varphi:R\to R'$ and
+$U\in\GL_3(R')$ such that the vectors $x_s$ on $S$ satisfy
+\begin{equation}\label{eq:transfer}
+                     \varphi(x_s)\pres Uv_s\qquad(s\in S).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+In particular $q\le 2n/h=(2/u)n^{2-\alpha}$. Since
+$(2-\alpha)\beta_0<\beta$, we have $q^{\beta_0}+1\le h/2$ for
+large $n$. Proposition~\ref{prop:models} gives \eqref{eq:rule} in
+the consistent orientation. Thus $hq/2\le q^{1+\nu}$ and
+\begin{equation}\label{eq:linear}
+ |S|\ge hq/2\ge\rho(u)n,\qquad \rho(u)=(u/2)^{1+1/\nu}.
+\end{equation}
+
+\begin{proposition}[Replacing the incidences]\label{prop:clean}
+Write $H$ as a relation between points and lines. Delete its edges
+and attach two new private points $u_j,v_j$ to each old line $j$.
+For each old incidence $xj$ attach a fresh copy of the three-terminal
+graph of \sect{sec:collinear} at $(x,u_j,v_j)$. The resulting $F$
+is connected, bipartite, cyclic and $C_4$-free. It is absent from
+every model.
+
+For fixed $u>0$, $h=u n^\beta$ and all sufficiently large $n$,
+let $J$ be a capped $F$-free bipartite graph of order at most $n$.
+For arbitrary $w_x\ge0$, if
+\[
+                       e(J)\ge 2nh+\sum_x w_x ,
+\]
+then $J$ contains a clean subgraph $J'$ with
+$d_{J'}(x)\ge h+w_x$ at every retained vertex.
+\end{proposition}
+
+The proof occupies \sects{sec:collinear}{sec:large}. The threshold
+on $k$ for the codegree estimate there is uniform over all fixed
+nonempty relations. The threshold on $n$ can depend on the
+relation. Thus the order of choices is $k$, then the model class
+and budgets, then $H$ and $F$, and only then the desired precision
+and $n$.
+
+% Lean modules Exact.Reservoir Exact.Atlas Exact.Exclude Exact.Conflict
+%     Exact.Mutual Exact.Records Exact.Mix Exact.Total Exact.Cap Exact.Uncap
+\subsection{Recording edges of the original host}
+
+Propositions~\ref{prop:models} and \ref{prop:clean} give the lower
+bound immediately. For the upper bound let $G$ be an arbitrary
+capped $F$-free graph of order $n$. Write $\vol(Z)=\sum_{x\in Z}d_G(x)$.
+Fix $0<\theta<1/2$ and set $u=\theta^3/16$.
+
+Whenever $\vol(Z)\ge\theta n^\alpha$, choose $U\subseteq Z$
+maximizing $\theta\vol(U)-2e(G[U])$. Removing or adding a vertex
+gives
+\[
+ 2d_G(x,U)\le\theta d_G(x)\quad(x\in U),\qquad
+ 2d_G(x,U)\ge\theta d_G(x)\quad(x\in Z\setminus U).
+\]
+Summing the second inequality gives $3\vol(U)\ge\theta\vol(Z)$.
+In the cut from $U$ to its entire complement, put
+$w_x=(1-\theta)d_G(x)$ on $U$ and $w_x=0$ elsewhere. By the
+first inequality the excess of the cut size over the sum of these
+weights is
+\[
+ \theta\vol(U)-2e(G[U])\ge\tfrac12\theta\vol(U)
+             \ge(\theta^3/6)n^\alpha\ge2u n^\alpha .
+\]
+Apply Proposition~\ref{prop:clean} to this cut, then
+Proposition~\ref{prop:plane} to the clean subgraph $J'$ with the
+side in $U$ prescribed. For each $x\in S$, record the edges of
+$J'$ from $x$ to $T$ as directed edges. The degree bound with
+weights and the definition of $T$ give at least
+\begin{equation}\label{eq:record}
+                        (1-\theta)\vol(S)-n^{6/5}
+\end{equation}
+records, since each omitted endpoint receives fewer than $n^{1/5}$
+edges from $S$.
+
+Take a maximal collection $(S_i,T_i,J_i)_{i=1}^t$ obtained in this
+way with the source sets $S_i$ disjoint. Here $J_i$ is the actual
+clean subgraph in $G$. By \eqref{eq:linear},
+$t\le L_\theta=1/\rho(u)$, and the remaining vertices have total
+degree less than $\theta n^\alpha$. Give each $S_i$ its role, point
+or line, in the orientation satisfying \eqref{eq:rule}. Only
+membership in a source set assigns a global role. Neither the fields
+nor the roles assigned locally to the targets need agree.
+
+\begin{lemma}\label{lem:mutual}
+For fixed $\eps>0$ and all sufficiently large $n$, if $S_i,S_j$
+have the same role, at most $\eps n^\alpha$ edges from $S_i$ to
+$S_j$ are recorded in both directions.
+\end{lemma}
+\begin{proof}
+We may take $i\ne j$. The edges in question form exactly the cut
+between $X=S_i\cap T_j$ and $Y=S_j\cap T_i$ in $J_i\cap J_j$.
+Suppose both source sets are points. If both are lines, interchange
+the two representations below.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\small}]
+\node at (-4,.94) {$X=S_i\cap T_j$};
+\node at (4,.94) {$Y=S_j\cap T_i$};
+\foreach \id/\xx/\yy/\lab in {a/-4/.20/points in $i$,b/4/.20/lines in $i$,
+                         c/-4/-1.04/lines in $j$,d/4/-1.04/points in $j$}
+ \node[draw,rounded corners=2pt,minimum width=2.6cm,minimum height=.64cm]
+     (\id) at (\xx,\yy) {\lab};
+\draw[->] (a) -- node[above] {record $x\to y$} (b);
+\draw[->] (d) -- node[below] {record $y\to x$} (c);
+\draw[dashed] (a) -- (c);
+\draw[dashed] (b) -- (d);
+\node at (0,-.42) {$xy\in E(J_i)\cap E(J_j)$};
+\end{tikzpicture}
+\end{center}
+
+If the cut has more than $\eps n^\alpha$ edges, apply
+Proposition~\ref{prop:clean} with zero weights and $v=\eps/2$ in
+place of $u$. The resulting clean subgraph has no isolated vertices.
+Both representations therefore restrict to drawings of this same
+subgraph, one giving points on $X$, the other giving lines there.
+Apply Proposition~\ref{prop:plane} again, prescribing the side in
+$X$. We get at least $\rho(v)n$ distinct points $x_s$ in one plane.
+By \eqref{eq:transfer} they map into both old planes by field
+embeddings followed by projectivities.
+
+In the second plane the images are covered by $m_j^{k-1}$ dual
+lines. If one contains two of them, say the images of $x_a,x_b$,
+all its preimages lie on the line with vector $x_a\times x_b$.
+Indeed a field embedding preserves this nonzero cross product and
+reflects vanishing of the dot product. The images of these preimages
+in the first plane are collinear. Thus each covering line accounts
+for at most $Bm_i^{k-117}+1$ vertices, also when it contains at most
+one image. Since $m_i^k,m_j^k\le(2/u)n^{2-\alpha}$, this gives
+\[
+ \rho(v)n\le m_j^{k-1}(Bm_i^{k-117}+1)
+       =O_{k,u,B}\big(n^{(2k-118)/D}\big)=o(n),
+\]
+a contradiction since $1-\xi>0$.
+\end{proof}
+
+\subsection{Counting from the point side}
+
+We need only the records from point sources to line sources.
+Indeed, let $A,L$ be the unions of point and line sources, respectively,
+and put $a=|A|$, $b=|L|$, $e=e(G)$. Let $\cR$ be the set of
+records, $\cP'$ those from $A$ to $L$, and $\cB$ the records
+whose reverse is also recorded and whose endpoints have the same
+role. By \eqref{eq:record} and the bound on the remaining volume,
+\[
+              2(1-\theta)e\le|\cR|+t n^{6/5}+\theta n^\alpha .
+\]
+The union of $\cR$ with its reverse has size at most $2e$. In their
+intersection, each edge with opposite roles contributes a record to
+$\cP'$ and its reverse. Hence
+\[
+ 2|\cR|\le2e+2|\cP'|+|\cB|,\qquad |\cB|\le t^2\eps n^\alpha ,
+\]
+using Lemma~\ref{lem:mutual} for each ordered pair of sets.
+
+For a point source $S_i$, let $b_i=|T_i\cap L|$. Since
+$b_i\le q_i^{1+\nu}$, we have $b_i/q_i\le b_i^\beta\le b^\beta$.
+By \eqref{eq:mix} this source contributes to $\cP'$ at most
+\[
+             |S_i|b_i/q_i+\sqrt{q_i|S_i|b_i}
+                   \le |S_i|b^\beta+n^{1.255}.
+\]
+The disjointness of the sources and \eqref{eq:opt} give
+$|\cP'|\le\ct n^\alpha+t n^{1.255}$. Combining and relaxing the
+error terms,
+\[
+ (1-2\theta)e\le(\ct+\theta+t^2\eps)n^\alpha
+                       +t(n^{6/5}+n^{1.255}).
+\]
+Given $z>\ct$, take $\theta=(z-\ct)/(2z+3)$ and then
+$\eps=\theta/L_\theta^2$. For large $n$ the last term is at most
+$\theta n^\alpha$. Since $(1-2\theta)z=\ct+3\theta$, this proves
+$e\le z n^\alpha$. It also follows from the two record inequalities
+that $e-|\cP'|\le 2\theta e+O(\theta n^\alpha)$ for large $n$
+with an absolute implied constant.
+
+\subsection{Removing the degree cap}
+
+Put $f(n)=\ex(n,F)$. In any $F$-free graph choose an edge-maximal
+capped spanning subgraph. By the capped bound with $z=4$, the
+number $s$ of vertices of degree $D_n$ satisfies
+$sD_n\le8n^\alpha$, so $s=o(n)$ since $\alpha<1+(1+\eta)/2$.
+Every omitted edge meets this set by maximality. If $s>0$, take its union with a uniform $s$-subset of
+all $n$ vertices. Each omitted edge survives with probability at
+least $s/n$. The union has size at most $2s$ and we can pad by
+isolates since $F$ is connected with an edge. Thus at most
+$(n/s)f(2s)$ edges were omitted. For $s=0$ there are none.
+
+For the preliminary bound $f(n)\le C_1 n^\alpha$, take a bipartite
+cut of an extremal graph with at least half its edges, by random
+bipartition. Apply the preceding argument to this cut. For large
+$n$, $2s<n$ and $2^\alpha(s/n)^{\alpha-1}\le1/4$. By strong
+induction at most $C_1n^\alpha/4$ edges of the cut were omitted,
+so $f(n)\le 2(4+C_1/4)n^\alpha$. Take $C_1\ge16$ covering the
+initial range. Now use the cap and sampling directly on the
+original graph. At most
+$2^\alpha C_1(s/n)^{\alpha-1}n^\alpha=o(n^\alpha)$ edges were
+omitted. The capped bound for every $z>\ct$ proves the desired
+upper bound. This reduces Theorem~\ref{thm:main} to the three
+propositions.
+
+% Lean modules Audit.ReadoutBase Audit.ReadoutTest Audit.ReadoutCharacteristic
+%     Audit.ReadoutPell Audit.Separation Audit.ReadoutTraces
+%     Audit.ReadoutMissing Audit.ReadoutResult
+\section{The arithmetic carried by an intercept}\label{sec:arith}
+
+Set $C=10^4k$ and $B_0=10C^2+10$. We specify all tables
+allowed in the models, since the entire class determines the graph
+of tests. We use the elementary structure of finite fields. In
+particular the multiplicative group is cyclic, the Galois group
+of a finite extension is generated by Frobenius, and trace is
+onto. For the last fact, in degree $A$ over a field of size $h$
+the nonzero trace polynomial $\sum_{i=0}^{A-1} X^{h^i}$ has degree
+less than $h^A$. Hence the trace pairing is nondegenerate as well.
+
+\subsection{The table laws}
+
+Let $L$ be a finite field with automorphism $\sigma$, fixed field
+$H_0$, and $A=[L:H_0]$. Require that $\sigma y-y=1$ have no
+solution. Indeed $\sigma$ has order $A$, the trace is onto, and
+$\im(\sigma-I)=\ker\Tr_{L/H_0}$ by dimension. Thus the requirement
+is equivalent to $\charac L\nmid A$. Write
+$T=\Tr_{L/H_0}/A$. Let $\Lambda$ consist of those $\mu\in H_0^*$
+for which $\sigma z=\mu z$ has a nonzero solution. For $\mu\in\Lambda$
+use the projection test
+\begin{equation}\label{eq:projection}
+ v=P_\mu(x)\quad\Longleftrightarrow\quad
+ \sigma v=\mu v,\qquad x-v=(\sigma-\mu I)y\quad\text{for some }y.
+\end{equation}
+For such a $z$, division by $z$ reduces this to the trace test at
+$1$, giving $P_\mu(x)=zT(x/z)$. In particular $P_1=T$.
+Each eigenspace is a line over $H_0$. Products and inverses show
+that $\Lambda$ is a subgroup of the $A$th roots of unity. We do
+not assume it has order $A$.
+
+A table on $L$ has five common entries $(g,z,a,w,\mu_*)$, an input set
+$X\subset L$, and one row
+\[
+            (x,\sigma x,u_x,v_x,\iota_1(x),\iota_2(x),\iota_3(x))
+                    \quad(x\in X).
+\]
+The following are its full requirements in addition to regularity
+of $\sigma$ above.
+\begin{enumerate}
+\item $g,\mu_*\in\Lambda\setminus\{1\}$, $z\ne0$, $\sigma z=gz$.
+For every $\mu\in\Lambda$, $P_\mu(a)\ne0$. Define
+$f(\mu)=P_\mu(w)/P_\mu(a)\in H_0$ and $s_0=f(g^{-1})+1$.
+We require
+\[
+ f(1)=0,\quad f(g\mu)=f(\mu)+1\ \ (\mu\ne g^{-1}),\quad
+ C^2 f(\mu_*)^2=2s_0^2+C^2 .
+\]
+The map $(\mu,\omega,i)\mapsto f(\mu)+s_0 f(\omega)+i s_0^2$
+on $\Lambda^2\times\{0,\ldots,B_0-1\}$ is injective.
+\item Each input is outside $H_0$. The triples of tags $\iota(x)$
+are distinct. Within any one tag column, distinct values $v,v'$
+satisfy $T((v-v')^2)\ne0$.
+\item For every $x\in X$ and $b\in H_0$,
+\begin{equation}\label{eq:logder}
+ T\left(\frac1{b-x}\right)
+ \left(1+T\left(\frac{v_x}{b-z}\right)\right)
+                 =T\left(\frac{u_x}{b-z}\right).
+\end{equation}
+\item If $\mu\in\Lambda$, $\mu\ne\mu_*$ and
+$f(\mu)+f(\mu_*/\mu)=f(\mu_*)$, then $P_\mu(x)=0$ for every input.
+\end{enumerate}
+The function $f$ off $\Lambda$ and the row function off $X$ can be
+extended arbitrarily. These laws use only the field and $\sigma$,
+by \eqref{eq:projection}.
+
+\subsection{Why bounded tests control an unbounded degree}
+
+A witness of cost $u$ for a condition consists of at most $u$ old
+conditions implying it in every assignment. We use two elementary
+rules throughout.
+
+\begin{lemma}\label{lem:budget}
+If each new condition has a witness of cost at most $u$, then
+$\max(1,u)b$-consistency suffices to adjoin all of them and retain
+$b$-consistency. If a disjunction of $v$ conditions has a witness
+of cost $u$, then $(u+vb)$-consistency suffices to adjoin one
+disjunct and retain $b$-consistency.
+\end{lemma}
+\begin{proof}
+Take unions of witnesses. In the second case, if every choice
+fails, take the union of the $v$ obstructing batches with a witness
+for the disjunction and realize them together.
+\end{proof}
+
+These rules allow any bounded number of stages, choosing the
+budgets backwards. Only the first rule permits us to make an
+unbounded number of additions at one stage. In a field calculation
+we include the facts for intermediate results, tests for nonzero
+denominators and, when reflecting equality, the inequality of any
+proposed distinct answers.
+
+\begin{lemma}\label{lem:arith}
+On a finite field $L$ suppose we are given an automorphism $\sigma$,
+five common entries, a set $X$ of size at least $|L|^{9/10}$ and
+rows beginning with $x,\sigma x$. Assign names in the field of
+an allowed table, always matching the five common entries. Suppose
+the following individual requests are
+$b_*=(1000+10 B_0+10 C)$-consistent. They are the field facts,
+the tests $\wh{\sigma y}=\sigma'(\wh y)$ for $y\in L$, and, for
+each $x\in X$, membership of its named row in the assigned table.
+Here $\sigma'$ is the assigned automorphism. In a single batch
+all requests refer to the same table and the same naming map.
+Then
+$|\Lambda|=A$ and $|X|\le |L|^{1-\xi}$.
+\end{lemma}
+\begin{proof}
+Use the table notation in $L$ and put $h=|H_0|$, $s=|\Lambda|$.
+We have $s\mid A$. A solution of $\sigma y-y=1$ could be tested
+in one batch, contradicting regularity. Thus \eqref{eq:projection}
+works in $L$.
+
+\step{Transferring the index}
+Fixedness and a nonzero eigenvector witness membership in the
+assigned spectrum. A solution $y$ in \eqref{eq:projection}
+witnesses the named projection in the assigned table. Consequently
+$P_\mu(a)\ne0$ for each $\mu\in\Lambda$, since a zero projection
+would transfer. The common entries give $g,\mu_*\in H_0$ different
+from $1$, $z\ne0$ and $\sigma z=gz$. If $\mu_*$ had no eigenvector,
+$\sigma-\mu_*I$ would be invertible, giving a solution of
+$(\sigma-\mu_*I)y=a$. Testing that solution makes the assigned
+projection of the header entry $a$ zero at the assigned target. This proves $\mu_*\in\Lambda$.
+
+Two projections and the equation $P_\mu(w)=f(\mu)P_\mu(a)$ now
+read the index. The initial and successor rules follow by testing
+at most two indices together. If a $g$-orbit on $\Lambda$ missed
+$1$, it would miss $g^{-1}$ as well. Summing the successor rule
+around it would give $\ord(g)\cdot1=0$, impossible since
+$\ord(g)\mid h-1$. Hence $\Lambda=\langle g\rangle$ and
+$f(g^i)=i\cdot1$ for $0\le i<s$. This induction takes place in $L$.
+
+\step{Lifting the integers}
+Write $\mu_*=g^d$, $0<d<s$. Thus $s_0=s\cdot1$. A collision of
+two digit triples transfers to a collision in one table, retaining
+any inequality between the eigenvalues. The $B_0s^2$ digit values lie in the prime field by the index
+formula, so $\charac L\ge B_0s^2$. Transferring the Pell
+equation gives an integer difference divisible by the characteristic,
+of absolute value at most $(C^2+2)s^2+C^2<B_0s^2$. Therefore
+\begin{equation}\label{eq:intpell}
+                 C^2d^2=2s^2+C^2,\qquad d/s>\xi .
+\end{equation}
+
+\step{Enough evaluation points}
+Two rows transfer injectivity of the tag triples, and a further
+projection transfers separation within a column. For a largest
+column set $W$ we have $|W|^3\ge|X|\ge |L|^{9/10}$, so
+$|W|^4\ge |L|=h^A$. On $W$ the matrix
+$1-T((y-x)^2)^{h-1}$ is the identity. With $e_i$ a basis of $L$
+over $H_0$, the quantity $T((y-x)^2)$ is a linear combination,
+with coefficients depending on $x$, of the $A+2$ functions
+$1,T(y^2),T(e_i y)$. Expanding the power gives
+\[
+             |W|\le1+\binom{A+h}{h-1}\le 2^{A+h}.
+\]
+If $h\le2A$, this would give $h\le2^{12}$, contrary to
+$h\ge B_0s^2$. Thus $h>2A$.
+
+\step{All the eigenlines}
+Each input is outside $H_0$, since equality of its first two row
+entries would transfer.
+Test \eqref{eq:logder} at one $b\in H_0$ at a time, including the
+row, fixedness of $b$ and the three projections. This proves the
+identity for every $b\in H_0$ with the same $u_x,v_x$.
+Put $c=z^s\in H_0$. For any $u\in L$ the geometric sum gives
+\[
+ T\left(\frac{u}{b-z}\right)=\frac{B_u(b)}{b^s-c},\qquad
+ B_u(Z)=\sum_{i=0}^{s-1}T(uz^i)Z^{s-1-i}.
+\]
+Indeed the $s$ conjugates of $z$ are the distinct $g^iz$, so the
+denominator never vanishes on $H_0$. Let $M_x$ be the minimal
+polynomial of $x$ over $H_0$, of degree $t\mid A$. Each conjugate
+occurs $A/t$ times in the trace, giving
+$T(1/(b-x))=M_x'(b)/(tM_x(b))$. On clearing denominators,
+\[
+ M_x'(Z)\big(Z^s-c+B_{v_x}(Z)\big)=tM_x(Z)B_{u_x}(Z).
+\]
+This holds identically since the degree is at most $t+s-1<h$.
+Separability gives $M_x\mid Z^s-c+B_{v_x}$, so $t\le s$.
+If $s<A$, then $s\le A/2$. There are at most
+$\sum_{i=1}^{\lfloor A/2\rfloor}h^i\le2h^{A/2}$ elements of such
+degrees, fewer than $|X|$. Hence $s=A$.
+
+\step{Counting}
+For $i<d$ the index equation in the last table law holds at
+$\mu=g^i$. Test it with $\mu\ne\mu_*$, the row, and the actual
+projection of $x$ in $L$. Uniqueness in the assigned table forces
+the named projection to be zero. A nonzero value in $L$ could be
+kept nonzero in this test, a contradiction. Thus we never need to
+pull back a solution of an existential equation. The $A$ eigenlines
+span, and \eqref{eq:intpell} yields
+\[
+               |X|\le h^{s-d}=|L|^{1-d/s}\le |L|^{1-\xi}.
+\]
+
+For clarity, testing eigenvalue membership uses at most five facts,
+a supplied projection at most six (write the difference equation
+as an equality of sums), and reading an index at most twenty.
+A digit takes at most $80+2B_0$ facts by repeated addition, and
+only two are compared. The equation with $C$ uses at most $2C$
+additional facts for its coefficient. The remaining tests each
+use at most four eigenvalues, three index readings, three further
+projections, two rows and fewer than a hundred elementary field
+operations. These costs fit $b_*$.
+\end{proof}
+
+% Lean modules Audit.LevelShift Audit.LevelAbundance Audit.PlaneTower
+%     Audit.PlaneSlots Audit.PlaneLines Audit.LabPower Audit.LabDerivative
+%     Audit.Box Audit.PellSplit Audit.Extension Audit.PrimeTransfer
+%     Exact.Window Exact.Cover Exact.Sizes Exact.Lower
+%     PrimeNumberTheoremAnd.StrongPNT
+\section{The models and the lower bound}\label{sec:models}
+
+\subsection{One class for all orders}
+
+Fix $117$ integer polynomials $\mathbf f=(f_1,\ldots,f_{117})$
+in $k$ pairs of variables and a characteristic cutoff $p_*$. They
+will be chosen in \sect{sec:recovery}. Indices on blocks lie in
+$\mathbb Z/k\mathbb Z$. Write
+\[
+ \Phi(\mathbf z)=\sum_{t\bmod k}\mathbf f((z_{i+t})_{i\bmod k}),
+ \qquad [P]_\tau=(\tau^i P)_{0\le i<k}.
+\]
+Take any allowed table on $L$, $|L|=m$, of characteristic greater
+than $p_*$. Extend $L$ to $K$ of degree $k$, put $q=m^k$, and
+let $\tau y=y^m$ on $K$. The model class
+$\cM=\cM(\mathbf f,p_*)$ consists of the following choices.
+
+\step{Points}
+Select any subset of one level $\Phi([P]_\tau)=t$ in the affine
+plane $P=(x,y)\in K^2$. Cyclic invariance gives $t\in L^{117}$,
+so some level has size at least $m^{2k-117}$. Both the level and
+the subset may vary.
+
+\step{Lines}
+For each $\omega\in K\setminus L$ take all lines $y=\omega x+b$
+whose intercept coordinates are of the form
+\begin{equation}\label{eq:intercept}
+ \begin{aligned}
+ (\Tr_{K/L}(b\omega^i))_{0\le i<k}
+  =\big(&g,z,a,w,\mu_*,\,x',\sigma x',u_{x'},v_{x'},\iota(x'),\\[-2pt]
+        &\underbrace{0,\ldots,0}_{106},\
+          \underbrace{*,\ldots,*}_{k-118}\big).
+ \end{aligned}
+\end{equation}
+Here $x'\in X$, the three entries of $\iota(x')$ are written as
+one block and each star is arbitrary in $L$. The $k$ powers of
+$\omega$ form a basis since $k$ is prime. Trace duality makes
+these coordinates bijective, giving exactly
+$(q-m)m^{k-118}|X|$ lines. Use homogeneous representatives
+$(x,y,1)^{\tran}$ and $(\omega,-1,b)^{\tran}$ and keep all incidences.
+
+\subsection{Constructing the tables}
+
+For $j\ge1$ put
+\[
+ d_j+t_j\sqrt2=(3+2\sqrt2)^j,\qquad
+ s_j=Ct_j,\qquad w_j=s_j(2k-117)-d_j,\qquad
+ \alpha_j=2-\frac{ks_j}{w_j}.
+\]
+Write $s=s_j,d=d_j$. We have $0<d<s$,
+$s_{j+1}/s_j=3+2d_j/t_j\le6$, and
+\begin{equation}\label{eq:pell}
+ C^2(d^2-1)=2s^2,\qquad 0<d/s-\xi=\frac1{s^2(d/s+\xi)},\qquad
+ 0<\alpha-\alpha_j\le\frac1{\xi s^2}.
+\end{equation}
+For the last bound subtract the fractions and use
+$D,2k-117-d/s>k$.
+
+Suppose $j\ge6$, $r\ge1$ and $p$ is prime with
+\begin{equation}\label{eq:goodpower}
+ s\mid p^r-1,\qquad p>\max\{p_*,(sr)^{10},B_0(sr)^2\}.
+\end{equation}
+Write $a_0=p^r$, $H_0=\F_{a_0}$, $L=\F_{a_0^s}$ and
+$\sigma x=x^{a_0}$. Choose $g\in H_0^*$ of order $s$ and
+$z\ne0$ with $z^{a_0-1}=g$. This is possible by cyclicity, as
+$g^{1+a_0+\cdots+a_0^{s-1}}=g^s=1$. The powers $z^i$, $0\le i<s$,
+are eigenvectors with distinct eigenvalues $g^i$ and form a basis.
+We take $\mu_*=g^d$, $a=\sum_{i<s}z^i$, $w=\sum_{i<s}iz^i$.
+Thus $f(g^i)=i\cdot1$ and $s_0=s\cdot1$. The digit values lie
+between $0$ and $B_0s^2-1<p$. The first table law follows.
+Take
+\[
+       X=\langle z^d,\ldots,z^{s-1}\rangle_{H_0}\setminus\{0\},
+       \qquad |X|=a_0^{s-d}-1 .
+\]
+There are no fixed inputs, and the last law holds since passing
+through the end of the index list adds $s\ne0$ to the index sum.
+
+\step{Two trace entries}
+Put $c=z^s$. In the notation of Lemma~\ref{lem:arith}, the map
+$u\mapsto B_u$ is an isomorphism onto $H_0[Z]_{<s}$ by trace
+duality. For $N_x(Z)=\prod_{i<s}(Z-\sigma^i x)$ choose
+\[
+           B_{u_x}=N_x'/s,\qquad B_{v_x}=N_x-(Z^s-c).
+\]
+The polynomial $N_x$ lies in $H_0[Z]$ and has no root in $H_0$.
+The product rule gives $T(1/(b-x))=N_x'(b)/(sN_x(b))$
+even with repeated conjugates. This gives \eqref{eq:logder}.
+
+\step{Three separating tags}
+Let $A_0=sr$ be the absolute degree of $L$. Compose $T$ with the
+trace from $H_0$ to $\F_p$ to get a nonzero linear functional $P$.
+The form $P(uv)$ is nondegenerate, since multiplication by a
+nonzero element is onto. In an orthogonal basis over $\F_p$ we
+can make the first $A_0-1$ diagonal entries one. Indeed for two
+nonzero entries $a_1,a_2$ the sets of values of $a_1u^2$ and
+$1-a_2v^2$ each have size $(p+1)/2$, hence meet. Split off the
+resulting unit vector and continue in its orthogonal complement.
+
+With the last coordinate zero take the box $W$ of integer coordinates
+in $[0,\lfloor\sqrt{p/A_0}\rfloor)$ on all other axes. A nonzero
+difference has sum of squares strictly between $0$ and $p$, so
+$P((y-x)^2)\ne0$ and hence $T((y-x)^2)\ne0$. Its side is at least
+$p^{9/20}/2$ by \eqref{eq:goodpower}. Thus $|W|^3\ge p^{A_0}$
+since $p>A_0^{10}$, $A_0\ge C$ and
+$3(9/20)(A_0-1)-A_0>A_0/4$. In particular the factor
+$p^{A_0/4}$ covers $2^{3(A_0-1)}$.
+An injection $X\to W^3$ supplies the tags. This finishes the table.
+
+\subsection{A common extension degree for the units}
+
+We next make the congruence in \eqref{eq:goodpower} automatic
+while keeping $r$ small enough to approximate a specified order.
+Write $\varphi$ for Euler's totient function.
+
+\begin{lemma}\label{lem:deg}
+For $j=32l$, $l\ge1$, there is a positive integer $r$ with
+\[
+ r l^3\le\varphi(C)s_j,\qquad p^r\equiv1\pmod{s_j}
+                              \quad\text{whenever }(p,s_j)=1 .
+\]
+\end{lemma}
+\begin{proof}
+First, $2i\mid\varphi(d_i)$ for every positive even $i$. Work
+modulo $d_i$. By $d_i+1=2d_{i/2}^2$, the element $z=2d_{i/2}$
+satisfies $z^2=2$. Put $u=3+2z$, with inverse $3-2z$. Then
+$u^a+u^{-a}=2d_a$, so the first nonnegative $a$ with
+$(u^2)^a=-1$ is $i$, since $0<2d_a<d_i$ for $a<i$.
+The order of $u^2$ divides $2i$. Any proper divisor is at most $i$
+and could be subtracted from $i$, contradicting this first occurrence.
+This proves the divisibility.
+
+Start with $r_0=\varphi(t_{4l})$ as a common exponent modulo $t_{4l}$.
+It is divisible by $l$ since $d_{2l}\mid t_{4l}$ and
+$\varphi(d_{2l})\mid\varphi(t_{4l})$. Suppose $4l\mid i$ and we
+have a common exponent $r'$ modulo $t_i$, with $l\mid r'$ and
+$r'l^g\le t_i$. Put
+\[
+                      r''=2r'\varphi(d_i)/l .
+\]
+Then $l\mid r''$, $\varphi(d_i)\mid r''$ and
+$r''l^{g+1}\le 2t_i d_i=t_{2i}$. A unit modulo $t_{2i}$ is odd,
+so raising it to $2r'$ gives $1$ modulo $2t_i$. As
+$(2t_i,d_i)=1$, $r''$ works modulo $t_{2i}$. Three doublings give
+$r_3 l^3\le t_j$. Finally take $r=r_3\varphi(C)C$. For a unit
+modulo $Ct_j$, its $r_3\varphi(C)$th power $x$ is $1$ modulo
+both factors. In $x^C-1=(x-1)(1+\cdots+x^{C-1})$ the first
+factor is divisible by $t_j$ and the second by $C$, even if the
+moduli overlap.
+\end{proof}
+
+\subsection{Every sufficiently large order}
+
+Set $X_0=\log(\lambda n)$ and $M=a_0^{w_j}$. We claim that we can
+choose $j,r,p$ satisfying \eqref{eq:goodpower}, with $j\to\infty$,
+so that
+\begin{equation}\label{eq:errors}
+                X_0-\log M=o(1),\qquad
+                (\alpha-\alpha_j)\log M=o(1).
+\end{equation}
+Fix an integer $T_0\ge1$. Take $j=32l$ maximal with $s_j^2\le T_0 X_0$.
+Then $s^2\le T_0 X_0<6^{64}s^2$ and $l\to\infty$. With $r$ from
+Lemma~\ref{lem:deg} set $Y=X_0/(rw_j)$ and $\Delta=1/(T_0rw_j)$.
+Since $w_j\le2ks$,
+\[
+ Y\ge\frac{l^3}{2kT_0\varphi(C)},\qquad
+ \log(1/\Delta)=O_{k,T_0}(l).
+\]
+Our analytic input is the classical prime number theorem with
+error term. For some $c_1>0$,
+\[
+ \sum_{p\le e^y}\log p=e^y+O\big(e^{y-c_1\sqrt y}\big),
+\]
+where the sum is over primes. The prime-power version
+\cite{PNT} gives this at once, since the higher powers contribute
+$O(y^2 e^{y/2})$. Subtract at $Y$ and $Y-\Delta$.
+The main difference is at least $e^Y\Delta/2$ and
+both errors are $o(e^Y\Delta)$. Thus some prime satisfies
+$Y-\Delta<\log p\le Y$. Since $\log(sr)=O_k(l)$, the prime exceeds
+the cutoff in \eqref{eq:goodpower} and is coprime to $s$. We obtain
+\[
+     0\le X_0-\log M<1/T_0,\qquad
+     0<(\alpha-\alpha_j)\log M\le 6^{64}/(\xi T_0)
+\]
+by \eqref{eq:pell}. For each fixed $T_0$ these conclusions, with
+$j\ge\max(6,T_0)$, hold for all large $n$. Taking the largest
+successful $T_0\le n$ makes $T_0$ tend to infinity and proves
+\eqref{eq:errors}.
+
+Now $m=a_0^s$, $q=m^k$, and the number of lines is
+\[
+ B_n=(q-m)m^{k-118}(a_0^{s-d}-1),\qquad
+ M=q\,m^{k-118}a_0^{s-d}.
+\]
+Thus $B_n\sim M\sim\lambda n$ and
+$q=M^{2-\alpha_j}\sim(\lambda n)^{2-\alpha}$. Some level contains
+at least $m^{2k-117}=a_0^d M$ points. Keep all $B_n$ lines and
+any $n-B_n$ points on this level. By \eqref{eq:mix} the edge count is
+\[
+ \frac{(n-B_n)B_n}{q}+O(n\sqrt q)=(\ct+o(1))n^\alpha ,
+\]
+since $2-\alpha/2<\alpha$. This proves Proposition~\ref{prop:models}(i)
+for every fixed system and cutoff.
+
+% Lean modules Audit.Consistency Audit.QEGeneral Audit.QEFiniteTuple
+%     Audit.QETransport Audit.EliminateResult Audit.ListChoice
+%     Audit.ListSelection Audit.SelectField Audit.LiftPick
+\section{Choosing an automorphism by bounded tests}\label{sec:lists}
+
+In this section the assignments include arbitrary names
+$R\to K$ with field facts as individual conditions. The fields
+are finite. Each assignment has an automorphism $\tau$ of $K$,
+and may have further data and conditions. Write $\phi_y=\tau(\wh y)$.
+We need one automorphism of $R$ whose values describe all the
+$\phi_y$ in bounded batches.
+
+\subsection{Algebraic tests}
+
+We give the elementary elimination facts used below. A bounded
+formula in the language of rings has bounded numbers of variables,
+parameters and operations, including Boolean operations and
+quantifiers. Bounds may depend on fixed integer coefficients.
+All its quantifiers in this paragraph range over algebraically
+closed fields.
+
+\begin{lemma}\label{lem:qe}
+A bounded formula is equivalent to a Boolean combination of
+boundedly many polynomial equations of bounded degree, uniformly
+in the characteristic. Finiteness of a fibre is itself expressible
+by a bounded formula. If a definable set is contained in the zero
+set of a nonzero polynomial, one such polynomial can be taken of
+uniformly bounded degree.
+\end{lemma}
+\begin{proof}
+Eliminate one existential variable $Z$ at a time in disjunctive
+normal form. A conjunction asks for $F_i(Z)=0$, $G(Z)\ne0$, after
+multiplying the inequations. If all $F_i$ are identically zero
+we need only $G\ne0$ as a polynomial. Otherwise, for a positive
+degree bound $d$ on the $F_i$, we need $\gcd_i F_i\nmid G^d$.
+Branching on leading coefficients in the Euclidean algorithm and
+clearing denominators gives the assertions about elimination.
+
+After specialization, off the zero set of the product of all
+nonzero test polynomials the truth value is constant. This proves
+the last assertion, since two nonempty polynomial open sets in
+affine space intersect. In one variable a finite fibre is contained
+in the union of the roots of the nonzero tests. Thus its size is
+bounded. Apply this to each coordinate projection to obtain a
+uniform bound on finite fibres in any fixed dimension. One can
+then test finiteness by excluding one more distinct solution than
+this bound.
+\end{proof}
+
+Consequently a sentence with integer coefficients true in an
+algebraically closed field of characteristic zero holds in
+algebraically closed fields of all sufficiently large characteristics.
+A true formula over $\overline R$ with parameters from $R$ can
+be forced over $\overline K$ with the named parameters by a bounded
+number of field facts, by certifying the eliminated tests.
+We also use the following consequence. For formulas over a subfield
+$E$, work in an algebraically closed extension with arbitrarily many
+algebraically independent elements over $E$. A definable set is
+dense (contained in no proper polynomial zero set) precisely when it
+contains a tuple algebraically independent over $E$ of full length.
+This follows by evaluating the nonzero tests at such a tuple.
+An infinite definable set has an infinite, hence cofinite, coordinate
+projection and can supply a point with a coordinate transcendental
+over any given finitely generated extension of $E$ inside this field.
+
+\subsection{Eliminating common parameters}
+
+\begin{lemma}\label{lem:eliminate}
+Suppose for each $y\in R$ a bounded witness places $\phi_y$ in
+a finite subset of $\overline K$ defined by a bounded formula.
+The parameters consist of a bounded tuple common to the assignment
+and boundedly many named elements of $R$ depending on $y$. The
+witness must force finiteness as well as membership. Then each $y$
+has a list of at most $D_1$ nonzero polynomials in $R[Z]$, of
+degrees at most $D_1$, with a bounded witness that some named
+polynomial on the list vanishes at $\phi_y$. The bound $D_1$
+depends only on the formula format.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:qe}, $\phi_y$ is a root of some test polynomial
+nonzero after specialization. Expand in a common column $B$ of
+$v\ge1$ monomials in the shared parameters, including $1$.
+After testing the coefficient calculations in $R$, we have a
+bounded list of vector polynomials $P\in R[Z]^v$ of degree $<r$
+for each $y$, such that some choice satisfies
+\[
+           \wh P(\phi_y)B=0,\qquad \wh P(Z)B\not\equiv0.
+\]
+The polynomial and its nonvanishing coefficient may depend on
+the assignment.
+
+For $0\le i<v$ put $h_i=(r+1)^i$. Use a list at each $y^{h_i}$,
+checking $\phi_{y^{h_i}}=\phi_y^{h_i}$. For every choice of rows
+$P_i$ from these lists, take the determinants with rows
+$P_i(Z^{h_i})$, allowing any subset of rows to be replaced by
+arbitrary constant coordinate vectors. Keep every nonzero
+determinant. For lists of length at most $a$, both the number and
+the degrees are bounded by
+$\max\{a^v(v+1)^v,(r+1)^v\}$. Test all determinant coefficient
+calculations, including zeros.
+
+To see why a determinant works, fix a realizing assignment and
+successful rows. At $Z=\phi_y$ their values annihilate $B$.
+Take a maximal independent subset of these values and complete
+it to a basis with coordinate vectors. Some row $j$ was omitted.
+One coefficient of its named polynomial does not annihilate $B$.
+Its expansion in this basis therefore uses a coordinate vector
+with nonzero coefficient. Replace that vector by row $j$, placing
+the polynomial rows in their original slots. The resulting
+determinant vanishes at $\phi_y$ by maximality, but replacing row
+$j$ by that one coefficient gives a nonzero determinant at $\phi_y$.
+By multilinearity some choice of coefficients in the other rows
+gives a nonzero determinant too. The corresponding monomial cannot
+cancel, since $\sum_i h_i e_i$ uniquely determines the digits
+$0\le e_i<r$. Thus the named determinant polynomial is nonzero.
+The coefficient tests ensure that its original polynomial is on
+our list.
+\end{proof}
+
+\subsection{One choice for the entire field}
+
+\begin{lemma}\label{lem:select}
+Under the hypotheses of Lemma~\ref{lem:eliminate}, suppose
+$\charac R>(D_1^2)^4$. Given any desired output consistency,
+sufficient input consistency allows us to adjoin individually
+\[
+                   \tau(\wh y)=\wh{\tau_0 y}\quad(y\in R)
+\]
+for a single automorphism $\tau_0$ of $R$.
+\end{lemma}
+\begin{proof}
+All list polynomials split in the extension $E/R$ of degree $D_1!$.
+Present it by a monic irreducible polynomial $f$. Extend assignments
+by a root of $\wh f$ in $\overline K$, writing the leading $1$
+literally. Name $z\in E$ by evaluating its polynomial representative
+of degree below $D_1!$ at this root, with named coefficients. Write
+the result as $\wt z$, using $\wh z$ on $R$. The field facts for
+$E$ have bounded witnesses. For a sum or product check the polynomial
+identity modulo $f$, including its quotient, coefficient by coefficient.
+For inequalities check the inverse of the difference. This does not require
+irreducibility of $\wh f$. Testing the splitting identities and
+nonzero leading coefficients now gives lists
+\[
+             \phi_y\in\{\wt a:a\in S_y\},\qquad S_y\subset E,
+             \qquad |S_y|\le d=D_1^2 .
+\]
+Include the lists and field facts in a system $\Sigma$ by
+Lemma~\ref{lem:budget}.
+
+Hereafter work with the extended assignments. Let $C_x(b)$ consist of the choices $a\in S_x$ for which adjoining
+$\phi_x=\wt a$ leaves $b$-consistency. Define $C_{x,y}(b)$ similarly
+for pairs of choices. Each member of $C_x(1+dJ)$ has a partner in
+$C_{x,y}(J)$ by the disjunction rule. There is a fixed $u$ such that
+for $0\le t\le d^4$ an integer,
+\[
+ (a,c)\in C_{x,y}(b+u+2)\quad\Longrightarrow\quad
+                a+tc\in C_{x+ty}(b).
+\]
+Indeed, $\tau$ fixes the prime field. With the two choices, bounded
+calculations give $\phi_{x+ty}=\wt{a+tc}$. If this value is missing
+from the list, that list and at most $d$ inequalities contradict
+consistency. Include these checks in $u$, so any requested test
+with the new choice can be replaced by the calculation.
+
+For output level $b$ (raised to check individual field laws), take
+$B_1=u+2$ and, for $1\le i\le d$, put
+\[
+ J_i=B_i+u+2,\qquad c_i=1+dJ_i,\qquad B_{i+1}=B_i+c_i+c_i b.
+\]
+Start with $(1+dB_{d+1})$-consistency of $\Sigma$. The nonincreasing
+maxima $\max_x|C_x(B_i)|$ lie in $\{1,\ldots,d\}$, so consecutive
+ones agree, say at $i,i+1$ with value $m'$. Choose $x$ attaining
+$m'$ at $i+1$. For any $y$, at least $m'$ first coordinates occur
+in $C_{x,y}(J_i)$. Choose $t$ making $a+tc$ injective on these
+at most $d^2$ pairs. Each two distinct pairs exclude at most one
+value, and the $d^4+1$ integers are distinct in $R$. The image
+lies in $C_{x+ty}(B_i)$ of size at most $m'$. Thus every one of
+those first coordinates has a unique partner.
+
+Fix one $a\in C_x(B_{i+1})$ once for all $y$. Each wrong partner
+fails $J_i$-consistency, so in the presence of this choice at most
+$J_i$ old conditions exclude it. Along with the list these give a
+witness of cost at most $c_i$ for the correct partner. Adjoin all
+correct choices individually by Lemma~\ref{lem:budget}. If a
+sum were mapped incorrectly, the three choices, the two addition
+facts and one inequality in $E$ would contradict additivity of
+$\tau$. The product, zero, one and inequality tests work in the same
+way. The selected map $R\to E$ is therefore a field embedding,
+with image $R$ by uniqueness of the subfield of given order.
+The chosen equalities now involve only the original names, so we
+can forget the extension and its root.
+\end{proof}
+
+% Lean modules Audit.SliceGeneric Audit.OrbitEnergy Audit.SeparateGeneric
+%     Audit.SeparateInteger Audit.ThinGridSplit Audit.FibreGeneric
+%     Audit.FibreException
+\section{A common level that determines the coordinates}\label{sec:level}
+
+We construct the integer system used in \sect{sec:models}.
+The proof uses interpolation on disjoint cyclic orbits. It will
+give both the finite lists needed on a line and uniqueness of a
+projective change of coordinates.
+
+\subsection{Two uniform properties}
+
+Work over an algebraically closed field. For a triple $v$ with
+$v_3\ne0$ write $\pi(v)=(v_1/v_3,v_2/v_3)$. Use $\pi$ blockwise
+on arrays of triples and always require the indicated denominators
+to be nonzero. A parametrized line $z\mapsto\pi(a+zb)$ is
+\emph{proper} if some $b_i a_3-a_i b_3\ne0$ for $i=1,2$. It is
+then injective on its domain. Consider the following requirements
+on $\Phi$.
+
+\begin{enumerate}
+\item\label{item:slice} Given $k$ proper lines $L_i$ and any level
+$t$, put
+\[
+        \mathcal V=\{z\in K^k:\Phi((L_i(z_i))_{i<k})=t\}.
+\]
+In this formula $K$ denotes the algebraically closed field. If
+each $z_i$ is either fixed or taken from a common list of $117$
+variables, with repetitions allowed, the set of resulting
+\emph{tuples} $z\in\mathcal V$ is finite.
+\item\label{item:separate} Consider two arrays $A(z),B(z)$ of $k$
+triples of affine-linear forms in $2k$ variables. Assume separately
+for each array that vanishing of all corresponding two-by-two
+minors at two inputs implies equality of the inputs. Also assume
+that for every cyclic shift of one array some corresponding minor
+against the other is a nonzero polynomial. For arbitrary levels
+$t,u$, every projection onto $2k-117$ coordinates of the set
+\[
+      \{z:\Phi(\pi A(z))=t,\ \Phi(\pi B(z))=u\}
+\]
+is contained in the zero set of a nonzero polynomial.
+\end{enumerate}
+
+In (i) the case $z_0=\cdots=z_{k-1}$ matters as much as fixing
+$k-117$ coordinates. In (ii) we allow different levels because
+two assignments may disagree on all their common parameters.
+
+\begin{lemma}\label{lem:levels}
+There are integer polynomials $\mathbf f$ for which \textup{(i)}
+and \textup{(ii)} hold in all sufficiently large characteristics.
+All finite cardinality and degree bounds in these two properties
+can be made uniform.
+\end{lemma}
+\begin{proof}
+Put $P=2(3k(2k+1)+117)$, $s=P+7k+118$, $d=2ks$. For each of
+the $117$ polynomials take all products of $d$ letters from
+$1,Z_1,\ldots,Z_{2k}$, with a separate coefficient for each word.
+This includes every monomial of degree at most $d$. First take
+all coefficients algebraically independent over $\mathbb Q$ in an
+algebraically closed field of infinite transcendence degree.
+
+For $h\le2s$ distinct cyclic orbits, prescribing $\Phi$ on them
+gives $117h$ independent linear constraints on the coefficients
+over the field generated by the inputs and target values. Indeed,
+among at most $kh$ distinct orbit points we can isolate any one
+by a product of at most $kh-1$ affine-linear forms, each vanishing
+at a different unwanted point. In the cyclic sum its multiplicity
+is nonzero in characteristic zero. This proves independence for
+one coefficient row and the $117$ rows have disjoint coefficients.
+
+Here is the parameter count we use. If $p$ elements generate,
+up to algebraic extension, the inputs and targets and also $a$
+further elements jointly algebraically independent with the coefficients,
+then
+\begin{equation}\label{eq:cost}
+                              117h+a\le p .
+\end{equation}
+Indeed we can solve for $117h$ coefficients and need at most the
+remaining coefficients in addition to the $p$ generators. Compare
+transcendence degrees.
+
+If a set in (i) were infinite, take $s$ tuples on disjoint image
+orbits, each contributing a coordinate transcendental over all
+coefficients, common data and previous tuples. This is possible
+by Lemma~\ref{lem:qe}, since each previous orbit excludes only
+finitely many inputs by injectivity. The lines, level and constants
+cost at most $7k+117$ parameters, and each tuple costs at most
+$117$. Thus \eqref{eq:cost} gives $118s\le7k+117+117s$, impossible.
+
+For (ii) separate inputs according as the two images are in the
+same cyclic orbit or in different orbits. If a projection of
+either part were dense, choose $s$ inputs with all their projected
+coordinates independent over the coefficients and the shared
+parameters, avoiding the orbits used at earlier inputs in either
+array. Each excluded orbit again rules out only finitely many
+inputs. The common data cost at most $P$. For different orbits we
+have $h=2s$, $a=(2k-117)s$, $p\le P+2ks$, contradicting
+\eqref{eq:cost}. For coincident orbits we have $h=s$, but each
+input satisfies a nontrivial polynomial equation given by a minor
+for its shift. This costs at most $2k-1$ generators per input.
+Now \eqref{eq:cost} gives $2ks\le P+(2k-1)s$, again impossible.
+Multiply the two projection equations to cover both parts.
+
+Both properties are bounded formulas by Lemma~\ref{lem:qe}.
+In (i) there are only $118^k$ ways to choose which coordinates
+are fixed and which variable occupies each remaining place.
+For (ii) one can use the degree bound from that lemma for the
+projection formula before testing for existence of a nonzero
+vanishing polynomial. Eliminate the quantifiers. At the independent
+coefficients all nonzero test polynomials are nonvanishing. Choose
+an integer tuple at which their product is nonzero, possible by successively
+using the univariate root bound. The same tests hold modulo every
+sufficiently large prime. Uniformity follows from the same lemma.
+\end{proof}
+
+\begin{lemma}[Counting on a grid]\label{lem:grid}
+Let $S\subset E^a$ with $E$ a nonempty finite subset of a field.
+Suppose each projection onto $d\ge1$ coordinates lies in the
+zero set of a nonzero polynomial of degree at most $D_2$. Then
+\[
+                    |S|\le(D_2+1)^a|E|^{d-1}.
+\]
+\end{lemma}
+\begin{proof}
+Induct on $a$, allowing $d=0$ with $S$ necessarily empty. The
+case $a=0$ is immediate. The set of tails after dropping the first
+coordinate has the same property. The tails with more than $D_2$
+first coordinates have it with $d-1$, since for each choice of
+$d-1$ tail coordinates a nonzero coefficient of the polynomial
+including the first coordinate must vanish there. Count at most
+$D_2$ points per tail and another $|E|$ per such large tail.
+The two induction bounds sum to the assertion.
+\end{proof}
+
+\subsection{Making a finite fibre by several substitutions}
+
+Set $b=(k-1)/117$ and $w=2k+1$. For $1\le h\le b$ and $0\le i<k$
+let $P_{hi}$ be univariate polynomials of degree $<w$. For a set
+$\mathcal V$ as in (i), impose
+\begin{equation}\label{eq:array}
+                   (P_{hi}(x_i))_{i<k}\in\mathcal V
+                                \qquad(1\le h\le b).
+\end{equation}
+
+\begin{lemma}\label{lem:fibres}
+For a system satisfying \textup{(i)} and any proper lines and level,
+the coefficient arrays for which some fibre of \eqref{eq:array}
+at fixed $x_0$ is infinite lie in the zero set of a nonzero
+polynomial of uniformly bounded degree $D_3$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:qe} it suffices to rule out such a fibre for
+coefficients algebraically independent over the defining data
+in a large algebraically closed extension. Indeed, the exceptional
+set is definable and the existence of a bounded-degree equation
+descends by elimination. The fixed value of $x_0$ may depend on
+the coefficients.
+
+If there is an infinite fibre, fix further coordinates until the
+number $j$ of remaining coordinates is minimal, with $1\le j<k$.
+Fixing any one of these now leaves only a finite set. Choose $w$
+solutions, distinct in each remaining coordinate, each contributing
+a fresh transcendental coordinate over the coefficients and earlier
+choices. At each step only finitely many points are excluded.
+Put $t=\min(j,117)$. We can recover the $bkw$ coefficients and
+the $w$ independent coordinates up to algebraic extension from
+\[
+       (k-j)+wj+b(k-j)w+wb(j-t)
+\]
+elements. Take the fixed inputs, the other inputs of the samples,
+the polynomials at the fixed positions, and the outputs at $j-t$
+other positions in each row of each sample. By (i) the missing
+$t$ outputs have only finitely many possibilities and so are
+algebraic over these data. Interpolate in each varying coordinate
+using the $w$ distinct arguments. The displayed number is
+$bkw+(k-j)+w(j-bt)<bkw+w$, since $bt\ge j$ and $w>k$.
+This contradicts independence.
+\end{proof}
+
+% Lean modules Audit.RichLineSeen Audit.PerturbReady Audit.ProjectiveSample
+%     Audit.ProjectiveUnique Audit.ProjectiveDescent Audit.ProjectiveWitness
+%     Audit.InnerInput Audit.InnerBound Audit.OuterBound Exact.PullScore
+%     Exact.PullSparse Exact.PullTrace Exact.Rule
+\section{Recovering the two field extensions}\label{sec:recovery}
+
+Use the integer system of Lemma~\ref{lem:levels}. We prove
+Proposition~\ref{prop:models}(ii). Let $R,\cP,\cL$ meet its hypotheses.
+In an assignment, $U$ maps model coordinates to named coordinates,
+and $\tau$ is the model's outer Frobenius. We shall first choose
+a single automorphism $\tau_0$ of $R$, then a single matrix $V$
+over $R$ describing $U$ up to scalar. These choices retain any
+prescribed fixed consistency if $b_0$ is large enough.
+
+\subsection{Reading the outer automorphism on a line}
+
+Choose two different marked points $A,B'$ on the given rich line.
+Except for $B'$, its marked points have the form $A+yB'$ up to
+scalar for distinct $y$ in a set $Y\subset R$ of size at least
+$q^{\beta_0}$. In each assignment use the lines
+\[
+ L_i(z)=\pi\big(\tau^i(U^{-1}\wh A)+
+                       z\,\tau^i(U^{-1}\wh{B'})\big)
+\]
+and the common model level $t$. Test that $A$ comes from an affine point and that a specified
+nonzero minor of $A,B'$ remains nonzero. Then the first vector
+has nonzero last coordinate after applying $U^{-1}$, and the two
+vectors remain independent. This ensures properness for every $i$. For each $y\in Y$,
+testing the three coordinates of its projective relation, the
+nonzero scalar and its marked point shows that
+\[
+                  (\tau^i\wh y)_{i<k}\in\mathcal V
+\]
+for the set in \sect{sec:level}. No simultaneous naming of $Y$ is
+required.
+
+By the diagonal case of Lemma~\ref{lem:levels}(i), there is a
+uniform bound on the number of such parameters fixed by $\tau$.
+Test one more distinct member of $Y$ than that bound, including
+all pairwise inequalities. By Lemma~\ref{lem:budget} we can fix
+one $\zeta\in Y$ with $\tau\wh\zeta\ne\wh\zeta$ as an additional condition.
+Whenever this condition is included, the $k$ conjugates of
+$\wh\zeta$ are distinct since $k$ is prime.
+
+\step{Choosing polynomials before the individual tests}
+Use $b,w,D_3$ from Lemma~\ref{lem:fibres}. Take $b$ polynomials
+$P_h$ over $R$ of degree $<w$, and allow each coefficient
+independently to be perturbed by
+\[
+                   \sum_{i=0}^{k-1} e_i\zeta^i,
+                    \qquad 0\le e_i\le D_3,\quad e_i\in\mathbb Z .
+\]
+There are a fixed number of labelled trials. In a trial let
+$P_{hi}$ be obtained from the perturbed polynomial by naming its
+coefficients and applying $\tau^i$. In each assignment the whole
+array of these coefficients ranges over a translated invertible
+linear image of the integer grid. Indeed each block uses the
+Vandermonde matrix on the conjugates of $\wh\zeta$. Include the
+bounded field tests for every perturbation, and take the cutoff
+$p_*>D_3$. A nonzero polynomial of degree at most $D_3$ cannot
+vanish on this grid, by interpolation in each coordinate. Hence
+some trial gives finite fibres for all fixed $x_0$ in
+\eqref{eq:array}.
+
+Choose the starting $P_h$ to be independent uniform affine-linear
+polynomials. For a fixed trial the number of $y\in R$ sent into
+$Y$ by all $b$ perturbed polynomials has mean
+\[
+           M_0=q(|Y|/q)^b\ge q^{1-b(1-\beta_0)}>q^{1/(2k)} .
+\]
+The last inequality uses $117b=k-1$. Its variance is at most $M_0$
+since evaluations at two distinct arguments are independent, even
+after fixed translations. Chebyshev's inequality and a union bound
+give one start with at least $M_0/2$ successes in every trial.
+Now choose one trial by the disjunction rule, retaining the
+finite-fibre condition. Call its perturbed polynomials $Q_h$ and
+its set of successes $W$. In particular $|W|^{3k}>q$.
+
+For each $y\in W$, take the $b$ tests at $Q_h(y)$ and the
+calculations of these values. Then $x_i=\tau^i\wh y$ solves
+\eqref{eq:array} for the chosen conjugate coefficient array.
+At $x_0=\wh y$ only finitely many $x_1$ are possible over the
+algebraic closure. The line parameters, level and coefficient
+array are shared by all these queries.
+
+\step{Passing to the entire field}
+There are fixed $a_1,\ldots,a_{3k}\in R$ such that every $y\in R$
+is a sum $\sum_i a_i(u_i-v_i)$ with $u_i,v_i\in W$. Indeed a
+uniform linear form on $W^{3k}$, of size $s'>q$, has expected
+ordered collision count at most $s'+(s')^2/q$. Cauchy--Schwarz
+gives a form with image larger than $q/2$, whose differences fill
+$R$. Test one such expression for each $y$. The possible sums of
+the corresponding differences of second coordinates, with weights
+$\tau(\wh{a_i})$, form a finite definable set containing
+$\tau(\wh y)$. These weights are further shared parameters.
+
+For clarity, the only parameters varying with $y$ here are the
+names of $u_i,v_i$ in its chosen expression. Each second coordinate
+is described by existentially quantifying the remaining coordinates
+of \eqref{eq:array}. The format is fixed before the output consistency
+is specified. Take $p_*$ large enough also for Lemma~\ref{lem:levels}
+and the characteristic threshold of Lemma~\ref{lem:select} for
+this format. If $\charac R\le p_*$, testing repeated addition of $1$ up to
+$\charac R$ would contradict $\charac K>p_*$.
+Lemmas~\ref{lem:eliminate} and \ref{lem:select} now give
+$\tau(\wh y)=\wh{\tau_0 y}$ as individual conditions. Testing $k$
+consecutive iterates gives $\tau_0^k=1$, and $\zeta$ rules out
+the identity. Thus for $L_0=\Fix(\tau_0)$, $m=|L_0|$, we have
+$[R:L_0]=k$ and $q=m^k$.
+
+\subsection{Determining one projectivity}
+
+Pass temporarily to $\overline R$. Use the affine marked points
+$P=(x,y)$, losing at most $q+1$ points at infinity. For each such
+$P$ consider the $k$ columns $p_i=(\tau_0^i x,\tau_0^i y,1)^{\tran}$.
+We look for $k$ nonsingular matrices $A_i$ and a level $t$ satisfying
+\begin{equation}\label{eq:project}
+                       \Phi((\pi(A_i p_i))_{i<k})=t .
+\end{equation}
+We first claim that if we require the equation at every point where
+all denominators are nonzero, the first matrix $A_0$ is unique up
+to a scalar whenever a solution exists.
+
+For two proposed solutions, at most $2kq$ affine points are poles.
+Indeed a nonzero denominator row gives at most $q$ solutions over
+$R$ even with coefficients in $\overline R$. Expand each of $x,y$
+in the power basis of an element of $R\setminus L_0$. The resulting
+map on $2k$ variables to the pairs $(\tau_0^i x,\tau_0^i y)$
+is an invertible linear substitution over $\overline R$, by the
+Vandermonde determinant. Each solution thus gives an array as in
+Lemma~\ref{lem:levels}(ii), injective in projective coordinates.
+A nontrivial cyclic shift cannot identify the two arrays identically,
+since in the new variables one block can be varied independently
+of another. At shift zero, identity would give proportional first
+matrices by testing a projective frame, for instance the four
+affine corners of the unit square. Hence if the first matrices
+differ projectively, Lemmas~\ref{lem:levels}(ii) and \ref{lem:grid}
+bound the common non-poles in the grid $L_0^{2k}$ by
+$O(m^{2k-118})$. This is impossible since
+\[
+                  q+1+2kq+O(m^{2k-118})<q^{1+\beta_0}.
+\]
+
+\step{Compressing the sample}
+Clear the denominators in \eqref{eq:project} by multiplying by
+a fixed power of the product of the $k$ denominators. As polynomials
+in the matrices and the level the equations have a bounded set of
+possible monomials. Choose a basis of their coefficient rows from
+the actual equations, and retain the points supplying these rows.
+A solution with no poles on this bounded sample satisfies all
+cleared equations, and hence \eqref{eq:project} everywhere off
+its poles. Thus uniqueness of $A_0$ holds already on the sample.
+
+The existence of a solution without sample poles is a bounded
+formula. If false over $\overline R$, its negation transfers by
+Lemma~\ref{lem:qe}. But in the same batch we can test every sampled
+point, its affine normalization and all $k$ conjugates of its
+coordinates. In the assignment, the matrices $\tau^i(U^{-1})$
+and the model level then solve the named system without poles.
+This contradiction proves existence. The sample has coefficients
+in $R$, so the $q$th power Frobenius sends a solution to a solution.
+By uniqueness, dividing $A_0$ by a nonzero entry gives a matrix
+over $R$. Write it as $V^{-1}$. The bounded assertion that every
+solution has $A_0 V$ a nonzero scalar matrix transfers back to
+the assignments. Testing the sample once more therefore lets us
+adjoin
+\[
+                        U\pres\wh V
+\]
+as a single condition, where $\pres$ has the same scalar meaning
+for matrices. No descent of the other matrices or the level is
+required.
+
+\subsection{Sparsity and the dual cover}
+
+Return the marked points to the model frame by $V^{-1}$. Every
+one, including those initially at infinity, is now affine. A zero
+last coordinate could be tested together with the point and
+$U\pres\wh V$, contradicting the affine model condition. Testing
+any pair of points, their normalized images, their $k$ conjugates
+and a coordinate of $\Phi$ gives a common value of $\Phi$ in
+$R^{117}$ for all these points.
+
+On a line through two of them write all except the second as
+$A+yB'$ in homogeneous coordinates, in this new frame. Their
+tuples $(\tau_0^i y)_{i<k}$ belong to a set $\mathcal V$ of (i).
+Any $k-117$ coordinates of a tuple in $\mathcal V$ determine the
+rest up to finitely many choices. Over the field of the defining
+parameters the tuple thus has transcendence degree at most $k-117$.
+Indeed the finite choices are definable over the given coordinates
+and parameters, hence algebraic by Lemma~\ref{lem:qe}. This holds
+over arbitrary algebraically closed extensions. After any fixed
+linear change, every projection onto $k-116$ coordinates therefore
+satisfies a nonzero polynomial of uniformly bounded degree. Indeed a dense
+projection in a large extension would contain $k-116$ algebraically
+independent coordinates over the data, including the change of
+variables. Use the inverse Vandermonde change to the $L_0$-coordinates
+of $y$ and Lemma~\ref{lem:grid}. Restoring the omitted point gives
+at most $Bm^{k-117}+1$ points, uniformly over all lines.
+
+Each marked line, transformed by $V^{\tran}$, has nonzero second
+coordinate by the analogous one-line test. Write it as
+$(\omega,-1,b')^{\tran}$. The slope is outside $L_0$, since
+fixedness under $\tau_0$ would transfer. Any two intercepts have
+equal trace to $L_0$, by testing both lines and their length-$k$
+trace sums and using the first slot of \eqref{eq:intercept}.
+Trace is onto, so there are at most $m^{k-1}$ intercepts. Lines
+of one intercept form a pencil, proving the dual covering assertion
+of \eqref{eq:rule} after changing coordinates back.
+
+\subsection{Reading the inner automorphism and counting lines}
+
+Compute all $k$ slots of each marked line by
+$\Tr_{R/L_0}(b'\omega^i)$. Their names transfer to the corresponding
+model slots at bounded cost per line by the orbit sums. For names
+of elements of $L_0$ use their unique preimages in the assigned
+$L$ when their names in $K$ are fixed by $\tau$, and zero otherwise.
+Each use includes the fixedness test. Thus the field facts of $L_0$
+have bounded witnesses in these names as well.
+
+Let $X_0$ be the set of values in the sixth slot. The key
+\[
+             (\omega,\ \text{last }k-118\text{ slots},\
+                       \text{sixth slot})
+\]
+is injective on the lines. Indeed two lines with the same key
+can be tested together. Their named rows agree because the model
+row is a function of its input, their common entries agree, and
+the intervening zeros are forced in the model. Trace duality there
+identifies their intercepts. An inequality would transfer too.
+Hence $|\cL|\le q m^{k-118}|X_0|$.
+
+Choose a reference line for the five common entries and one line
+per $x\in X_0$ for its row. In each batch include the reference
+line. If $|X_0|\le m^{9/10}$ the estimate follows since $9/10<1-\xi$.
+Otherwise, for each $x\in X_0$ the seventh slot specifies an image
+$f(x)$ under the assigned inner automorphism. These individual
+tests determine an automorphism $\sigma_0$ of $L_0$. Indeed every
+$y\in L_0$ can be written
+\[
+              y=(a-b)/(c-d),\quad a,b,c,d\in X_0,\quad c\ne d,
+\]
+by a collision of $(a,c)\mapsto a-yc$ on $X_0^2$. Use this expression
+with the four specified images to define the image of $y$. A test
+of two distinct inputs keeps their images distinct by injectivity
+of the assigned automorphism. Thus the denominator remains nonzero.
+The calculation gives a witness for each image. Two such witnesses
+and an inequality force uniqueness, and three suffice with the
+field facts to verify each addition or multiplication law.
+Preservation of $1$ and injectivity follow in the same way.
+
+We may therefore request the $b_*$ tests of Lemma~\ref{lem:arith}.
+More explicitly, in units where each field fact, reference display
+and row display costs one, a difference of two tracked values costs
+$1+1+2=4$, and the quotient of two such differences costs at most
+$4+4+10=18$ by checking inverses and products. Thus $58+20b_*$
+units suffice, including the reference line. Each display uses
+boundedly many outer facts since $k$ is fixed. Lemma~\ref{lem:arith}
+gives
+\[
+             |\cL|\le q m^{k-118}m^{1-\xi}=q^{D/k}=q^{1+\nu}.
+\]
+All choices of characteristic cutoff preceded the consistency
+requirements. The remaining steps used only bounded witnesses,
+the two bounded choices on the rich line and the selection of
+\sect{sec:lists}. Taking $b_0$ sufficiently large in reverse order
+proves Proposition~\ref{prop:models}.\hfill$\blacksquare$
+
+% Lean modules Audit.Projective Audit.Chart Exact.Drawing Exact.Observation
+\section{Two tables in the host}\label{sec:tables}
+
+We turn to Proposition~\ref{prop:plane}. Until the last step of
+the construction we use only the numerical conditions on a clean
+graph, now denoted by $G$. Call the prescribed side points and the
+other side lines. Write $\eps=10^{-15}$ throughout
+\sects{sec:tables}{sec:field}. Thus $5000\eta<\eps$ and
+$\delta>10^4\eta$. We have $h\ge N^{1-\eta}$ for all large $n$
+since $\beta>(1-\eta)/2$. Call an ordered pair \emph{bad} if its
+two vertices coincide or have codegree at least two, and
+\emph{light} otherwise.
+
+\subsection{The frame}
+
+Take distinct lines $A,B,C,D_*$ with a point $v$ on $A,B,C$
+and a different point $o$ on $B,D_*$. Give each line a set of
+further points on it as indices, disjoint across the four lines.
+An observation records three indices and a specified line through
+them. We want two partial tables
+\[
+          \dd(a,x)=c\in C,\qquad \qq(a,x)=c\in D_*
+                              \quad(a\in A,\ x\in B)
+\]
+with all witnessing lines distinct and outside the frame. In
+each table any two entries of a triple in specified positions
+determine the third. Thus each table is a properly edge-coloured
+simple bipartite graph on the left and right indices, the colour
+being $c$.
+
+In any drawing, two different points on one line have distinct
+images. A different line through one cannot contain the other
+image, since the lines have distinct images at the common point.
+In particular $A,B,C$ are distinct in the drawing and $D_*$
+misses $v$, as it meets $B$ at $o$. Take $C$ at infinity with $v$
+the horizontal direction, $A,B$ at heights $0,1$ and $D_*$ the
+vertical axis. Explicitly, scale the forms $\ell_A,\ell_B$
+so that their sum defines $C$, possible since the three lines
+are distinct and concurrent. With $\ell_D$ defining $D_*$ use
+\[
+              [X:Y:Z]=[\ell_D:\ell_A:\ell_A+\ell_B].
+\]
+These forms are independent since $\ell_D(v)\ne0$. The abscissae
+on $A,B$ are $X_a,X_x$. A different scaling only multiplies all
+abscissae by a common nonzero scalar.
+The right values are distinct and nonzero since $x\ne o$. Writing
+$c=[d_c:1:0]$ or $[0:Y_c:Z_c]$ gives, respectively,
+\begin{equation}\label{eq:observations}
+           X_x=X_a+d_c,\qquad X_x=X_a u_c,\qquad
+                          u_c=(Y_c-Z_c)/Y_c\ne0 .
+\end{equation}
+For a ratio observation, $Y_c=0$ or $Y_c=Z_c$ would put the
+image of $c$ on $A$ or $B$, respectively, contradicting the
+preceding two-line argument on the witness. The formula includes
+$Z_c=0$. Figure~\ref{fig:frame} shows both observations.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.01cm,y=1.1cm,>=Latex,font=\small]
+\draw (-.65,0)--(10.65,0) node[right] {$A$};
+\draw (-.65,1.65)--(10.65,1.65) node[right] {$B$};
+\draw (0,-.43)--(0,3.18) node[above] {$D_*$};
+\draw[thick] (-.42,2.932)--(4.68,-.305);
+\draw[thick,->] (5.38,-.275)--(9.76,2.73625)
+ node[right] {$c'\in C$};
+\fill (0,1.65) circle (1.65pt) node[below left] {$o$};
+\fill (0,2.66538) circle (1.65pt) node[above right] {$c$};
+\fill (1.6,1.65) circle (1.65pt) node[above right] {$x$};
+\fill (4.2,0) circle (1.65pt) node[below left] {$a$};
+\fill (5.78,0) circle (1.65pt) node[below right] {$a'$};
+\fill (8.18,1.65) circle (1.65pt) node[above left] {$x'$};
+\node at (2.0,-.76) {$\qq(a,x)=c$};
+\node at (7.7,-.76) {$\dd(a',x')=c'$};
+\end{tikzpicture}
+\caption{Two observations in the same frame. The point $c'$ records a
+direction on the line at infinity $C$. The common point $v$ of
+$A$ and $B$ records the horizontal direction.}
+\label{fig:frame}
+\end{figure}
+
+% Lean modules Exact.CutArms Exact.CutFans Exact.CutTables Audit.WalkCriterion
+%     Audit.TraceSchur Audit.TraceMoment
+\subsection{Finding the frame on a prescribed side}
+
+\begin{lemma}\label{lem:tables}
+There are such tables with $v$ on the prescribed side. All four
+index sets have size at most $N^{1+\eps}$. A common set $V$ of at
+least $N^{1-\eps}$ right indices has degree at least $N^{1-\eps}$
+in both tables. In either table, for any $x,y\in V$, there are at
+least $N^{3-\eps}$ paths
+\[
+                           x,a,z,b,y
+\]
+with distinct indices except possibly $x=y$, and four distinct
+colours. Each witness forms a light pair with every frame line.
+Each of the three indices of a $\dd$ observation has at most
+$N^{1-\delta/2}$ bad partners on its witness.
+\end{lemma}
+\begin{proof}
+The total number $P$ of two-edge walks with bad ends is
+$S_2(G)+2e(G)\le 2N^{4-\delta}$. Call a last incidence $(a,j)$
+crowded if $a$ has more than $N^{1-\delta/2}$ bad partners on $j$.
+There are at most $P/N^{1-\delta/2}$ such incidences.
+
+Count walks $v,A,a,j$ from the prescribed side. Reversal pairs
+the two directions \emph{before} the last-incidence test, so
+there are at least $e(G)h^2$ walks. Discard those with a bad
+pair $(v,a)$ or $(A,j)$ or a crowded $(a,j)$. With
+$\Delta=N^{1+\eta}$, at least
+\[
+                e(G)h^2-2P\Delta-P\Delta^2/N^{1-\delta/2}
+                             \ge N^{5-4\eta}
+\]
+remain. By the third moment over at most $N^4$ pairs of ends
+we have at least $N^{7-12\eta}$ ordered triples of surviving
+walks with the same ends. If two of their internal points form a
+bad pair, these points with $j$ cost at most $P$ choices, then
+$v$ and the third point cost at most $N^2\Delta$. All intervening
+lines are unique because each internal point forms a light pair
+with $v$. Thus at most $9PN^2\Delta$ triples are lost. The
+remaining triples have three distinct intervening lines, as each
+meets $j$ uniquely.
+
+Fix $v,A,B,C$ among at most $N^2\Delta^3$ possibilities. We have a
+set $\mathcal J$ of at least $N^{2-16\eta}$ terminal lines $j$,
+each with uniquely determined indices $a_j,x_j,c_j$ on $A,B,C$.
+These index sets are disjoint, since membership on a second axis
+would violate uniqueness of its intersection with $j$. Any two
+indices of a triple determine $j$.
+
+On $j$ mark all neighbours forming light pairs with all three
+indices, at least $h-3N^{1-\delta/2}\ge h/2$ points, all off
+$A,B,C$. By Cauchy--Schwarz there are at least
+$(|\mathcal J|h/2)^2/N^2-P\ge N^{4-35\eta}$ ordered pairs of
+light lines of $\mathcal J$ with a common mark. Their mark is
+unique. Fix the second line $D_*$ so at least $N^{2-35\eta}$
+first lines remain, and take $o=x_{D_*}$. Their original indices
+are off $D_*$ by uniqueness of the meeting. The mark with any
+one of the original indices determines the first line, by
+lightness. Each first line can thus supply either table entry.
+
+Drop right fibres of size below $N^{1-38\eta}$, losing at most
+$N^{2-37\eta}$ entries. Split each surviving fibre as evenly as
+possible between the two tables. The common right set and every
+right degree in it are at least $N^{1-40\eta}$. The statements
+about lightness and crowding follow from the choices of the walks.
+
+For the last restriction, in a bipartite graph of density $\rho$
+with parts of sizes $m,l$, take the neighbourhood $I$ of a uniform
+left vertex. Let $B_I$ count ordered pairs there with codegree
+below $\rho^2m/64$. Its expectation is at most $\rho^2l^2/64$.
+Choose $I$ with $|I|-16B_I/(\rho l)\ge3\rho l/4$. Removing those
+with more than $|I|/4$ bad partners in this count leaves at least
+$\rho l/2$ right vertices. For each two of them at least $|I|/2$
+middle vertices in $I$ are good for both. This gives
+$\gg\rho^5m^2l$ four-edge walks per pair, including equal ends.
+
+Apply this first to $\dd$, then to $\qq$ restricted on the right
+to the first output. Each time $m\ge N^{1-40\eta}$ and
+$\rho\ge N^{-41\eta}$. The second right input has size at least
+$N^{1-82\eta}$. Hence the final set $V$ has size at least
+$N^{1-124\eta}$ and both walk counts are at least $N^{3-368\eta}$.
+Discarding $z=x,y$ costs $O(\Delta^2)$ walks. For fixed $z,a$
+each equality between one of the first two and one of the last
+two colours forbids at most one $b$ by proper colouring. This
+also excludes $b=a$. Another $O(\Delta^2)$ losses suffice.
+\end{proof}
+
+\subsection{Closed walks with distinct labels}\label{subsec:walk}
+
+The following weighted form of the closed-walk method
+\cite{Jan,JS} will be used both for the tables and for large
+codegrees.
+
+\begin{lemma}\label{lem:walk}
+In a nonempty loopless multigraph with positive edge weights, let
+$M$ be the number of nonisolated vertices, called states. Attach
+sets of at most $s$ labels to each state and each edge, using
+separate alphabets. Adjacent states have disjoint labels. At each
+state any given edge label occurs on at most a $\rho$ fraction
+of the incident weight, and any given state label occurs at the
+opposite end of at most a $\rho$ fraction. For even $l\ge4$, if
+\[
+                            2s l^2\rho M^{2/l}<1,
+\]
+there is a closed walk of length $l$ on which the edge label sets
+are pairwise disjoint and so are the state label sets. Count the
+start and end as one position.
+\end{lemma}
+\begin{proof}
+Discard isolated states. Write $u_x$ for the square root of the
+weighted degree at $x$. Give each step along an edge $xy$ of
+weight $w$ weight $w/(u_xu_y)$ and each walk the product of its
+step weights. Let $A$ be this normalized adjacency matrix, adding
+parallel entries, so $Au=u$. Let $B_i$ be its part from edges
+carrying label $i$, and $P_i$ the diagonal indicator of state
+label $i$. Entrywise
+\[
+ B_iu, AP_iu\le\rho u,\qquad \sum_i B_i\le sA,\qquad
+                                  \sum_iP_i\le sI.
+\]
+Thus either $M_0=\sum_i B_i^2$ or $M_0=\sum_iP_iA^2P_i$ satisfies
+$M_0u\le s\rho u$. By symmetry and nonnegativity,
+$x^{\tran}M_0x\le s\rho x^{\tran}x$, using
+$2x_i x_j\le x_i^2 u_j/u_i+x_j^2 u_i/u_j$. Apply this to columns
+of $A^{(l-2)/2}$.
+
+For symmetric $C$ and even $d$, put
+$f(j)=\Tr(CA^jCA^{d-j})$. For any $a,b\in[0,d/2]$ integral,
+$2f(a+b)\le f(2a)+f(2b)$, by the squared norm of the difference
+of $A^aCA^{d/2-a}$ and $A^bCA^{d/2-b}$ in the Frobenius norm.
+Thus on an interval with even endpoints symmetric about $d/2$,
+the even values are convex and the odd values bounded by their
+neighbours' average. The maximum is at the endpoints.
+For two edge positions use $C=B_i,d=l-2$ with interval $[0,l-2]$.
+For two nonadjacent state positions use $C=P_i,d=l$ with interval
+$[2,l-2]$. The traces count closed walks with label $i$ at the two
+positions. Summing in $i$, the cost of either collision is at most
+$\Tr(M_0 A^{l-2})\le s\rho\Tr A^{l-2}$.
+
+Finally $t_j=\Tr A^{2j}=\|A^j\|_F^2\ge1$ since $Au=u$.
+Cauchy--Schwarz on $A^j,A^{j+2}$ gives
+$t_{j+1}^2\le t_j t_{j+2}$. With $t_0=M$ this implies
+$t_{l/2-1}/t_{l/2}\le M^{2/l}$. The total weight $\Tr A^l$
+exceeds the sum of the collision bounds over fewer than $2l^2$
+pairs of positions.
+\end{proof}
+
+% Lean modules Audit.CatalogForms Audit.CatalogModel Audit.CatalogList
+%     Audit.WordCircuit Audit.WordWalkPower Audit.WordProbability
+\section{Testing equalities with fresh vertices}\label{sec:tests}
+
+An algebraic value can occur many times, whereas a vertex in a
+proposed embedding can be used only once. We first describe the
+tests, then give a way to repeat values with fresh vertices.
+
+\subsection{The finite list}
+
+Use the frame of \sect{sec:tables} with one extra index $a_0$ on
+$A$, the anchor. A test has five labelled sets, for assertions,
+variables, leaves, point roots and line roots. Each is an initial
+segment of the nonnegative integers, of size between zero and
+\[
+                       M_*=2\,000\,000(2b_0+1).
+\]
+Variables are distinct indices on $B$. Each assertion specifies
+its kind and an ordered quadruple of variables, allowing repetitions,
+with the following meaning in a normalized frame.
+\[
+\begin{array}{ll}
+ \dd[x,y,x',y']&X_y-X_x=X_{y'}-X_{x'},\\
+ \qq[x,y,x',y']&X_y/X_x=X_{y'}/X_{x'} .
+\end{array}
+\]
+
+Each leaf specifies two variables $b,b'$ and two fresh indices
+$a,c$ on $A,C$. Its main and companion lines witness, respectively,
+\[
+                    \dd(a,b)=c,\qquad \dd(a_0,b')=c .
+\]
+All variable slots of all leaves in a test are distinct. A leaf
+can have one point root, lying on its main line, or none. A point
+root can have one line root, containing it, or none. Every root
+must have at least one child. In all constructions every index
+is on its stated axis, every observation has its own line, and
+all vertices are fresh except for indicated identifications.
+Only the specified incidences are required.
+
+Call a test \emph{feasible} if the frame, anchor, variables and
+trees embed simultaneously in a model of $\cM$ or its dual, with
+all assertions true in the coordinates of \eqref{eq:observations}.
+Equivalently, fix representatives of the four model lines, take
+$\ell_D$ to be the fourth and rescale the first two to sum to
+the representative of $C$. The scaling observation in
+\sect{sec:tables} makes the test independent of representatives.
+List \emph{all} infeasible labelled tests, once each, in a fixed
+order. Keep distinct labellings even if related by a permutation.
+The list is nonempty since $\dd[x,y,x,z]$ is impossible with
+distinct $x,y,z$. In \sect{sec:switch} we shall require just one
+graph to exclude the whole list.
+
+\subsection{Positions and paths}
+
+A \emph{position} uses private indices $a,c$ on $A,C$ with value
+$X_a+d_c$ in a model. An explicit position includes $\dd(a,x)=c$
+connecting it to a right index $x$. An implicit position omits
+this observation. To assign either kind the host value $x\in V$,
+choose a uniform observation $\dd(a,x)=c$. Each private index has
+maximum atom at most $N^{-1+\eps}$. Use the witnessing line only
+for an explicit position. Equal values may use separate positions.
+
+A \emph{word} $w$ is a sequence of four distinct colours in one
+table, read along a path of Lemma~\ref{lem:tables} with distinct
+ends in $V$. It defines a partial injection $x\mapsto f_w(x)$ on
+$V$. Each intermediate index also determines $x$ by proper
+colouring. In a model the effect is respectively
+\[
+ X_{f_w(x)}=X_x+d_{w_2}-d_{w_1}+d_{w_4}-d_{w_3},
+ \qquad
+ X_{f_w(x)}=X_x\frac{u_{w_2}u_{w_4}}{u_{w_1}u_{w_3}} .
+\]
+For fixed ends a prescribed colour costs $O(N^{2+2\eps})$ words.
+Fix its position, the middle right index and the left index in the
+other half. The colour determines the remaining left index.
+
+\step{One use of a word}
+For positions $(a,c),(a',c')$ take a path of $999$ steps from
+$(a,a')$ to $(c,c')$, alternating between ordered pairs on $A$
+and on $C$, with $998$ fresh internal pairs. For each step write
+$(p,p')$ for its $A$ end and $(q,q')$ for its $C$ end, in either
+order of traversal. Introduce five new indices $z,i,t,j,z'$ on
+$B,A,B,A,B$, respectively. Add the observations
+\[
+ \dd(p,z)=q,\qquad\dd(p',z')=q',\qquad
+ (i,z,w_1),\ (i,t,w_2),\ (j,t,w_3),\ (j,z',w_4),
+\]
+the last four in the chosen table. All $999$ steps and all uses of this word share its four colour
+vertices, on $C$ for $\dd$ and on $D_*$ for $\qq$. Distinct words
+in the construction have disjoint colour vertices.
+
+On each auxiliary edge the two values $X_p+d_q,X_{p'}+d_{q'}$
+are related by the same translation or nonzero dilation. Add the
+relations with alternating signs starting with plus. All internal
+indices cancel and the signs sum to one, so the two positions
+satisfy that same relation. Only the pattern of shared colours is
+prescribed in the abstract graph.
+
+\begin{lemma}\label{lem:replace}
+Fix $K_*$. For each word discard at most $N^{1/5}$ of its pairs
+$(x,f_w(x))$. For each remaining pair, independent positions at
+its two values admit the length-$999$ construction with probability
+$1-o(1)$, uniformly in word and pair. Successful private indices
+work with the specified colours for every avoidance set of at most
+$K_*$ other indices.
+\end{lemma}
+\begin{proof}
+For fixed $w$ make an auxiliary graph with edges
+\[
+ (a,a')\longleftrightarrow(c,c')\quad\text{if}\quad
+       \dd(a,x)=c,\qquad\dd(a',f_w(x))=c' .
+\]
+Its ends determine $x$. Label states by their coordinates and
+edges by the five path indices, excluding colours. Require the
+four coordinates distinct and disjoint from the five indices and
+word colours. Per pair this costs $O(N^{1+\eps})$ out of at least
+$N^{2-2\eps}$ choices, since specifying a coordinate fixes its
+observation. For equality between coordinates fix one observation
+first.
+
+At a state a label in any specified position on the edge or at
+the other end occurs at most once. A path index determines the
+start by reversibility. A coordinate at the other end determines
+the start or finish with the corresponding known coordinate.
+The word and these data recover the entire edge.
+
+For each edge failing replacement fix a blocking set witnessing
+failure, disjoint from the prescribed ends and colours. Temporarily
+remove its own five path indices from that set. If there are at
+least $N^{2.1}$ failures, colour indices independently in three
+colours. Require endpoints in the first, path indices in the second
+and the reduced set in the third. These requirements are compatible,
+so some colouring keeps $\gg_{K_*} N^{2.1}$ edges.
+
+At most $2N^{2+2\eps}$ states occur. Pruning below degree $N^{0.08}$
+costs $o(N^{2.1})$ edges. State and edge labels are now separate,
+adjacent states use different types of index, and label fractions
+are $O(N^{-0.08})$. Apply Lemma~\ref{lem:walk} with $l=1000$,
+since $2(2+3\eps)/1000<0.08$. Omit any edge. The remaining path
+avoids its reduced set by colouring and its own five path indices
+by colouring and disjoint labels. This replaces a failed edge,
+a contradiction.
+
+Discard pairs with more than $N^{1.9}$ failures each, at most
+$N^{1/5}$ pairs. Elsewhere failure probability is bounded by
+$(N^{1.9}+O(N^{1+\eps}))/N^{2-2\eps}=o(1)$.
+\end{proof}
+
+Call a word \emph{usable} at a pair if it occurs there and
+the pair survives for that word. Each table lost at most
+$N^{4.2+4\eps}$ word--pair incidences. Remove from $V$ the at
+most $N^{0.8}$ starts losing more than $N^{3.5}$ incidences in
+$\qq$. At each remaining start in $V_0$ all but $O(N^{0.5+\eps})$
+other targets of $V$ have at least $N^{3-\eps}/2$ usable $\qq$
+words.
+
+\step{Nonzero values}
+Every implicit position has assigned value $x\in V_0$. Add a
+separate $\qq$ word construction to a new explicit position.
+Choose a fresh $t$ as above and a usable word avoiding previously
+used colours. Each exclusion costs $O(N^{2+2\eps})$ words.
+The model output is nonzero, so the dilation forces a nonzero
+input. This adds no implicit positions. We take $K_*=10v(H)+100$,
+larger than all exclusions. The size of $H$ depends only on the
+test list and fixed path lengths, independently of $K_*$.
+
+\subsection{Comparing two ordered pairs}\label{subsec:match}
+
+Use a chain of four links between ordered pairs of positions,
+with six new implicit positions for the three intermediate pairs.
+At each link apply the same word to both pairs, from first position
+to second. Use disjoint colours across links. The end pairs then
+have equal differences or ratios in a model.
+
+Call a family of off-diagonal pairs in $V_0^2$ \emph{comparable}
+if any two, even the same pair twice, admit such a chain of values
+in $V_0$ with common usable words at the links. Their colours
+must be disjoint across links and may have to avoid any prescribed
+$K_*$ colours. Private coordinates are chosen later.
+
+\begin{lemma}\label{lem:matching}
+For $\eps\le\theta<1/300$, every set $E$ of at least $N^{2-\theta}$
+off-diagonal pairs of $V_0$ contains a comparable matching of size
+at least $N^{1-22\theta}$, with distinct first and distinct second
+coordinates.
+\end{lemma}
+\begin{proof}
+
+% Lean modules Audit.MatchRisk Audit.MatchCentre Audit.MatchChain
+%     Audit.MatchAll
+Put $H_0=N^{1+\theta}$, $L=N^{2-16\theta}$, $R=N^{2+4\theta}$
+and $M=N^{1-22\theta}$. Let $w(x,y)$ count common usable words at
+$x,y\in E$. There are at least
+$N^{5-\theta-\eps}-N^{4.2+4\eps}\ge N^{5-2\theta}/2$ usable
+incidences, on at most $H_0^4$ words. Cauchy--Schwarz gives
+$\sum w(x,y)\ge N^{6-8\theta}/4$.
+
+If for some $x$ and word at $x$ at least $M$ pairs $y$ share that
+word and have $w(x,y)\ge R$, they form a matching. Join any two
+by $y,x,x,x,y'$. Each link has at least $R$ choices, so the cost
+$O_{K_*}(H_0^2)$ of avoiding colours is negligible. Otherwise the
+terms with $w\ge R$ sum to at most $H_0^5 M$, by counting $x$ and
+the three internal indices of a word there. Terms below $L$ sum
+to at most $H_0^4 L$. Both bounds are $o(N^{6-8\theta})$. Thus the
+symmetric relation $x\sim y$ given by $w(x,y)\ge L$, with loops
+allowed, has at least $J=N^{4-15\theta}$ ordered entries.
+
+\step{Avoiding colours on two consecutive links}
+For a set $D$ of at most $K_*+8$ colours, call a link risky if at
+least a third of its common words meet $D$. Each $x$ is on at most
+\[
+                    O_{K_*}(H_0^3/L)\le B'=N^{1+20\theta}
+\]
+risky links. Count words at $x$ meeting $D$ and then at most
+$H_0$ starts of each. Call $x\sim a\sim z$ a clash if at least
+a third of the words on $xa$ make $az$ risky for their four
+colours. For fixed $x,a$ there are at most $3B'$ such $z$, by
+summing first over the words on $xa$. Absent a clash and risks
+for $D$ on both links, choose a first word avoiding $D$ and not
+making the second link risky for its colours. A second word can
+then avoid both. In each choice the two excluded fractions sum
+to less than one.
+
+\step{Finding the centre}
+Put $d=|E|$, $r=N^{2-18\theta}$, $t=N^{2-37\theta}$.
+For the neighbourhood $I$ of a uniform element of $E$,
+$\mathbb E|I|^2\ge J^2/d^2$. The expected number of ordered pairs
+in $I$ having fewer than $t$ common neighbours is at most $dt$.
+Since $J^2/d^2>4r^2+32dt$ by $d\le H_0^2$, some $I$ has size
+at least $2r$ and at most $|I|^2/32$ such poor pairs.
+Remove rows with more than $|I|/4$ poor partners. At least $r$
+elements remain. Any two of them, even equal, have at least
+$|I|/2\ge r$ choices of $z\in I$ with at least $t$ common
+neighbours on each half $x,a,z$ and $y,b,z$.
+
+For each endpoint the total number of clashes over all $z$ is
+at most $3dB'$. Excluding centres with at least $t/2$ clashes
+on either half costs at most $12dB'/t<r$ since $77\theta<1$.
+For a remaining centre, on either half and for any such $D$, we
+can avoid the clashes and at most $2B'<t/2$ risky choices of the
+middle element. Choose words for the first half and include their
+eight colours in the exclusions for the other. This proves
+comparability. Greedy matching gives at least $r/(2H_0)\ge M$
+pairs.
+\end{proof}
+
+Repeated extraction covers all but fewer than $N^{2-\theta}$
+pairs in any off-diagonal set by at most $N^{1+25\theta}$
+pairwise edge-disjoint comparable matchings.
+
+% Lean modules Audit.PortSyntax Audit.Selector Audit.Links Audit.Wire
+%     Audit.WireShape Audit.CatalogSheet Audit.CatalogFamily
+%     Audit.CatalogExclude Audit.CatalogLocal Audit.HostSelector
+%     Audit.PlantGraph
+\section{Encoding the list by one graph}\label{sec:switch}
+
+We construct $H$ from the infeasible tests. A chain or word always stands for the incidences of
+\sect{sec:tests}. Matchings supply the host values only when we
+come to embed the graph.
+
+\subsection{Two translations and a dilation}
+
+Apply Lemma~\ref{lem:matching} to the off-diagonal pairs of $V_0$
+in $\qq$, with $\theta=3\eps$. Colour the indices independently
+red or blue with equal probability. Some colouring retains at least
+a quarter of the matching from red to blue. Take
+$\lceil N^{1-70\eps}\rceil$ of these
+as an injection $T_*:A_*\to V_0$ with disjoint domain and image.
+Their removal leaves $V_1$ of size at least $N^{1-2\eps}$.
+
+Decompose $V_1\times A_*$ in $\dd$ with $\theta=80\eps$.
+At least $N^{2-73\eps}$ pairs lie in at most $N^{1+2000\eps}$
+matchings. For the numbers $d_x$ of covered pairs starting at $x$,
+Cauchy--Schwarz gives
+$\sum d_x(d_x-1)\ge N^{4-146\eps}/|V_1|-|V_0|^2
+\ge N^{3-150\eps}$. Averaging over
+pairs of distinct matchings gives two with a common domain $S$
+of size at least $N^{1-4200\eps}$. Restrict to get injections
+$U_0,U_1:S\to A_*$ with $U_0(x)\ne U_1(x)$ throughout $S$.
+
+In each table decompose the off-diagonal pairs of $V_0$ with
+$\theta=10000\eps$. Use membership in a matching as a partial
+label $\kappa_{\dd}$ or $\kappa_{\qq}$, with at most
+$N^{1+250000\eps}$ labels each. Even counting the diagonal only
+$o(|S|^2)$ pairs are missing, since $2-10000\eps<2-8400\eps$.
+By injectivity this also bounds the number of $(x,y)\in S^2$
+missing any of
+\[
+       \kappa_{\dd}(x,y),\qquad\kappa_{\qq}(x,y),\qquad
+       \kappa_{\qq}(U_i(x),T_*(U_i(y)))\quad(i=0,1).
+\]
+Delete $o(|S|)$ indices to leave $W$ of size at least
+$N^{1-5000\eps}$ with at most $|S|/100$ missing partners per
+first index.
+
+\subsection{Labels on every ordered pair}
+
+In either table with partial label $\kappa$, associate to each
+$(x,y)\in W^2$, even on the diagonal, the set
+\[
+ \{(\kappa(x,z),\kappa(y,z)):z\in W,\ \text{both defined}\}.
+\]
+It has at least $|W|/2$ entries by the missing-pair bound and
+the matching property. Take a maximal pairwise disjoint family
+of sets with representative pairs. Label every pair by a
+representative whose set meets its own. Write $D(x,y),Q(x,y)$
+for these labels. Each table uses at most
+$2N^{2+500000\eps}/|W|\le N^{1+1100000\eps}$ labels.
+
+For a comparison of $(x,y)$ and $(x',y')$ use a common pair
+of implicit positions $(r,s)$. Compare $(x,z)$ with $(r,z')$
+and $(y,z)$ with $(s,z')$ by chains, using new implicit $z,z'$.
+Repeat for $(x',y')$ with fresh intermediaries and the same
+$(r,s)$. Subtracting the differences or dividing the ratios
+in a model shows each pair agrees with $(r,s)$. In the host,
+equal labels supply the representative and both intersections,
+hence the four chains. Equal values still use separate positions.
+
+\subsection{Making one test active}
+
+To form $J(h,s,s',x,y)$ add six implicit positions
+$P,P',R,R',B_1,B_1'$ to the five given positions. Make the
+following comparisons by chains.
+\[
+\begin{array}{c|cc}
+ \dd &(x,P)\sim(h,s)&(x,P')\sim(h,s')\\
+     &(y,R)\sim(h,s)&(y,R')\sim(h,s')\\
+ \qq &(R,B_1)\sim(R',B_1')&(P,B_1)\sim(P',B_1')
+\end{array}
+\]
+In a model write the letters for their values. We have
+$P=x+s-h$, $R=y+s-h$ and similarly for the primes.
+All values are nonzero by the explicit positions and nonzero
+tests, so the ratio equalities give
+\begin{equation}\label{eq:switch}
+                0=PR'-P'R=(s'-s)(x-y).
+\end{equation}
+
+In the host take $h,x,y\in W$ and $s=U_i(h),s'=U_j(h)$ for
+$i,j\in\{0,1\}$. Assign
+\[
+ (P,P',R,R')=(U_i(x),U_j(x),U_i(y),U_j(y)),\quad
+ (B_1,B_1')=(T_*(R),T_*(R')) .
+\]
+The four difference chains use $U_i,U_j$, the first ratio chain
+uses $T_*$. If $x=y$, the last chain also uses $T_*$. If $i=j$,
+it compares a pair with itself, possible whenever
+$\kappa_{\qq}(U_i(x),T_*(U_i(y)))$ is defined. We will choose the
+unused argument values to meet this condition.
+
+\subsection{The graph and its two properties}\label{subsec:H}
+
+Let the list have $a\ge1$ tests. After listing, add to each
+a new variable $x$ and $\dd[x,x,x,x]$, ensuring at least one
+assertion. Use the same frame and anchor throughout and fresh
+vertices unless otherwise specified.
+\begin{enumerate}
+\item Take explicit positions $h,s_0,s_a$ on distinct right
+indices and implicit positions $s_1,\ldots,s_{a-1}$.
+\item Give every test variable its own right index and explicit
+position. Include all the prescribed trees using their indicated
+right variables.
+\item Give the four argument places of each assertion fresh
+implicit positions, even for repeated variables. Compare the
+two pairs through a common representative in the indicated table.
+\item For each argument place $y$ in test $i$ with variable
+position $x$, add $J(h,s_{i-1},s_i,x,y)$. Attach the nonzero
+test once to every implicit position, including internal ones.
+\end{enumerate}
+% Count check against Audit.Wire. Write E,P,L for numbers of leaves,
+% point and line roots, and X for the number of variables after additions.
+% r = X+3, h = a-1+202d, w = 112d+h words, t = 224d+h uses.
+% There are r+h explicit positions (including nonzero-test outputs)
+% and h implicit positions. The number of observations is O=2E+r+h+5994t.
+% Point count = 3+P+3r+5h+2E+4w+6991t. Line count = 4+L+O.
+% Each point other than a root has one frame incidence, with three more
+% in total at v,o. Each observation has three incidences, plus one for
+% each attached leaf and one for each point root with a parent line.
+To check the identifications, each assertion uses
+$4+4\cdot6=28$ chains. Its four argument places, six positions
+for the representative comparison, four groups of six for $J$
+and six intermediate positions per chain give
+$4+6+24+6\cdot28=202$ implicit positions. Thus for $d$ assertions
+after the additions there are $a-1+202d$ nonzero tests. The only
+lines of $H$ are frame lines, observation witnesses and line roots.
+The host plays no part in this definition. The graph is connected
+and bipartite since all observations attach to the frame and all
+roots through leaves. A $\dd$ observation with $A,B,v$ gives a
+six-cycle.
+
+In a model, connectedness makes the orientation global. Dualize
+the model if necessary. We have $s_0\ne s_a$ by injectivity on $B$. Some $i$ has
+$s_{i-1}\ne s_i$, forcing every argument of that test to equal
+its variable by \eqref{eq:switch}. Its assertions and trees are
+therefore realized with distinct variables. Forgetting the added
+variable would make the original test feasible. Thus every model
+avoids $H$.
+
+\begin{lemma}\label{lem:assemble}
+Suppose a listed test occurs with distinct right variables in
+$W$, equal labels for the pairs of each assertion, and the
+prescribed trees of actual observations. If all other trees can
+be placed disjointly apart from the frame and anchor, with fresh
+right variables in $W$, and all point roots are off the four
+frame lines, then the host contains $H$.
+\end{lemma}
+\begin{proof}
+Place the trees and complete the variables by distinct unused
+indices in $W$. If a line root witnesses a table observation,
+reserve its first index against use in private coordinates or
+word paths. This costs at most one per root by global distinctness
+of witnessing lines. Reserve the anchor too.
+
+Let $i_*$ be the occurring test. Choose $h\in W$ so the distinct
+indices $h,U_0(h),U_1(h)$ avoid occupied vertices, possible by
+injectivity. Set $s_i=U_0(h)$ for $i<i_*$ and $s_i=U_1(h)$
+otherwise. Use the actual right indices for $h,s_0,s_a$.
+In test $i_*$ assign each argument its variable's value, using
+the given equal labels. For each assertion of an inactive test assign all four
+arguments one common value $y\in W$. Both pairs then have
+the very same diagonal label. For the common translation $U_j$
+at that test, require $\kappa_{\qq}(U_j(x),T_*(U_j(y)))$ for
+each variable occurrence $x$ in this assertion. These four
+requirements exclude at most $4|S|/100$ choices, and
+$|W|=(1-o(1))|S|$. Thus all copies of $J$ admit the assignments
+above.
+
+Use comparability to choose the intermediate pairs and words.
+Require the colours to avoid occupied and reserved indices and
+earlier word colours except for the sharing within a link.
+The intermediate values lie in $V_0$ and, like every implicit
+value, occupy no right vertices.
+For every nonzero test choose a fresh right index and word as after
+Lemma~\ref{lem:replace}. Only boundedly many exclusions arise.
+
+Independently choose one uniform observation per position at its
+assigned value, reusing its private coordinates wherever it occurs.
+The atom bound makes them distinct and clear of reserved and
+occupied indices with probability $1-o(1)$. Each word construction
+has two different positions as ends, hence independent choices
+even for equal values. Lemma~\ref{lem:replace} and a union bound
+give simultaneous success. Realize the length-$999$ paths in
+turn, avoiding all occupied and reserved indices, private
+coordinates and word colours except their own prescribed ends
+and colours. The lemma permits these adaptive exclusions.
+
+Finally use the specified witnessing lines. Leaf lines were placed
+disjointly and share only their named right variables with the new
+observations. Only the explicit observation uses both private
+coordinates of a position together, since they are at opposite
+ends of each long path. Each auxiliary edge has fresh right
+indices. Its word path uses distinct colours disjoint from the
+coordinate observations, and separate uses of a word have disjoint
+internal indices. Thus no observation repeats. Every nonleaf triple starts with a private, internal or path
+index, so reserving first indices excludes all line roots. The
+point roots are off the axes and all table witnesses avoid the
+frame. This gives an injective embedding.
+\end{proof}
+
+% Lean modules Audit.LeafPick Audit.LeafStock Audit.ComparePopular
+%     Audit.CompareSums Audit.CompareCover Audit.CompareQuadratic
+%     Audit.CompareCost
+\section{Recovering the field and the marked vertices}\label{sec:field}
+
+Assume $G$ avoids $H$. We choose the anchor twice. After building a
+field we restrict the allowed leaves and make a new choice. No
+change of the graph or of the labels on $W$ is involved.
+
+\subsection{Supplying disjoint trees}\label{subsec:trees}
+
+Take any $W'\subseteq W$ of size at least $N^{0.999}$. The number
+$M$ of $\dd$ observations ending in a right index in $W'$ is at
+least $|W'|N^{1-\eps}$. Count ordered pairs of different such
+observations of the same colour and average over the first index
+of the second. Some $a_0$ gives at least
+\[
+         (M^2/N^{1+\eps}-M)/N^{1+\eps}\ge N^{1.99}
+\]
+leaves $\dd(a,b)=c,\ \dd(a_0,b')=c$.
+Here $a\ne a_0$, $b\ne b'$ and the main observation determines
+its companion. The main lines $\cL_0$ are distinct from one
+another and from every companion.
+
+A neighbour of a main line is eligible if off all frame lines and
+forming light pairs with $a,b,c$. By Lemma~\ref{lem:tables} at
+most $4+3N^{1-\delta/2}=o(h)$ neighbours per line are ineligible.
+Let $S$ consist of the points eligible on at least $N^{0.4}$ main
+lines and $T$ of \emph{all} vertices with at least $N^{0.4}=n^{1/5}$
+neighbours in $S$. Thus $S$ lies on the prescribed side and $T$ on
+the other, with no frame line in $T$. We have
+\begin{equation}\label{eq:raw}
+ \begin{split}
+ e_G(\cL_0,S)&\ge (h-o(h))|\cL_0|-N^{2.4},\\
+ e_G(S,T)&\ge h|S|-N^{2.4}.
+ \end{split}
+\end{equation}
+Dividing successively by the degree cap gives $|S|\ge N^{1.975}$
+and $|T|\ge N^{1.97}$. All but $o(|\cL_0|)$ main lines have
+at least $3h/4$ eligible neighbours in $S$, since at most $N^{2.4}$
+eligible incidences miss $S$. By the second estimate some point of
+$S$ has at least $3h/4$ neighbours in $T$.
+
+For a fixed point of $S$, prescribing any one of $a,b,c$ fixes
+at most one eligible main line by lightness. A prescribed $b'$ or
+companion line fixes $c$, and the main line itself fixes the leaf.
+Thus at most $6|D'|$ eligible choices meet any given set $D'$ in
+these six places. With one test already placed, we can complete
+the other trees. Choose distinct new line roots in $T$ avoiding
+all earlier lines, then fresh point roots in $S$, adjacent to
+their parents when required. Choose leaves one at a time avoiding
+occupied indices and line roots, including all the previously
+placed variables. For a leaf without a root use any point of $S$
+and then forget it. All exclusions are bounded in terms of $H$.
+
+By Lemma~\ref{lem:assemble}, every test within budget using such
+trees, right variables in $W$ and equal labels in each assertion
+is feasible. Otherwise its labelled copy on the list would give
+$H$. Name each right index just once. Starting with $W'=W$, we may
+thus use the following \emph{basic comparisons}.
+\[
+ \begin{aligned}
+ D(a,b)=D(c,d)&\ \Longrightarrow\ X_a-X_b=X_c-X_d,\\
+ Q(a,b)=Q(c,d)&\ \Longrightarrow\ X_a/X_b=X_c/X_d .
+ \end{aligned}
+\]
+Both sides have been reversed for convenience. Each label class
+is a matching by cancellation, since the named $X_a$ are distinct
+and nonzero. We use only the displayed implications.
+
+A statement costs $r$ comparisons if a fixed list of at most $r$
+comparisons forces it in every evaluation of the named variables
+by distinct nonzero values satisfying the list. Names may also
+be requested without any comparison. Costs add under conjunction.
+We count at most four names per comparison, allowing tautologies to
+name extra variables. In particular up to $10^4$ comparisons can
+always be evaluated together, even when each was obtained from a
+different argument.
+
+\subsection{Compressing sums and products}
+
+Put $w=|W|$ and bound the number of labels per table by
+$\Lambda w$ with $1\le\Lambda\le N^{1110000\eps}$.
+We label expressions combinatorially so that a collision forces
+equality by boundedly many basic comparisons.
+
+\step{Sums}
+At least half the entries of $D$ have labels occurring at least
+$w/(2\Lambda)$ times. Choose $o_1$ with at least $w/2$ such entries
+$D(b,o_1)$, $b\in B_*$. For a signed sum of $j$ differences
+$X_b-X_{o_1}$ with $b\in B_*$, choose for each term any pair
+labelled $D(b,o_1)$ and reverse it for a minus sign. Write the signed terms as
+$X_{u_i}-X_{v_i}$ and record
+\[
+       D(o_1,u_1),D(v_1,u_2),\ldots,D(v_{j-1},u_j),D(v_j,o_1).
+\]
+These differences sum to the negative of our expression.
+For that expression the tuple recovers $u_1$, then $v_1$ by the
+matching property, and so on. Thus each tuple set has size at
+least $(w/(2\Lambda))^j$. Choose a maximal disjoint family and
+label each expression by a representative sharing a tuple with it.
+There are at most $\Lambda(2\Lambda^2)^j w$ labels, by dividing
+$(\Lambda w)^{j+1}$ by the set size. Comparing via a representative
+costs $2(3j+1)$ comparisons, two representations per term and
+$j+1$ links for each shared tuple. With fixed signs we may add back
+the common multiple of $X_{o_1}$ and label signed sums of $X_b$.
+
+\step{Products}
+For $T_b=\{Q(b,v):v\in B_*\}$, Cauchy--Schwarz on label frequencies
+gives $\sum_{b,h\in B_*}|T_b\cap T_h|\ge |B_*|^4/(\Lambda w)$.
+Some $h_*$ gives a sum over $b$ of at least $w^2/(8\Lambda)$.
+As each term is at most $w$, there is a set $V_*\subseteq B_*$
+of at least $w/(16\Lambda)$ indices with intersections of size at
+least $w/(16\Lambda)$. For $b\in V_*$ set $g_b=X_b/X_{h_*}$.
+The common labels $Q(b,v)=Q(h_*,u)$ give an injection
+$\pi_b:u\mapsto v$ on $U_b\subseteq B_*$ of this size, with
+$g_bX_u=X_v$.
+
+Take a maximal family of disjoint sets $\{D(t,w'):w'\in U_b\}$,
+$t\in B_*$. It has at most $16\Lambda^2$ members. For any
+$z\in B_*$ some representative $t$ gives
+$D(z,u)=D(t,w')$ with $u,w'\in U_b$. Three comparisons force
+\begin{equation}\label{eq:cover}
+                  g_bX_z=g_bX_t+X_{\pi_b(u)}-X_{\pi_b(w')}.
+\end{equation}
+
+\step{Linear forms}
+Take $P_0$ to be a product of two differences of the $g_i$ and
+$P_1$ a sum of two such products. Allow repetitions and zero
+differences. Expanding gives twelve signed quadratic terms in all.
+Label $(a,b)\in V_*^2$ by the following data for $P_0X_a+P_1X_b$.
+For $g_i g_j X_a$ apply \eqref{eq:cover} to $g_jX_a$, then to
+$g_i$ times each varying term. Three recorded representatives
+$t$ fix all translation terms and leave four signed variables in
+$B_*$. Record the $36$ choices
+and a sum label for $48$ terms. The label count is at
+most $H_*w$, where
+\[
+      H_*=(16\Lambda^2)^{36}\Lambda(2\Lambda^2)^{48}
+           =2^{192}\Lambda^{169}.
+\]
+A collision forces equality at cost at most
+$2\cdot36\cdot3+2(3\cdot48+1)=506$ basic comparisons.
+
+% Lean modules Audit.SymbolDecision Audit.SymbolQuotient Audit.SymbolFacts
+%     Audit.SymbolField Audit.SymbolSize Audit.VectorLeafLine Audit.CertFresh
+%     Audit.CertSame Audit.CertJoin Audit.CertBatch Audit.CertLocated
+%     Exact.Region Exact.ChartLeaf Exact.Physical
+\subsection{A finite field of symbols}
+
+Use symbols
+\[
+              \frac{g_i-g_j}{g_l-g_t}=\frac{X_i-X_j}{X_l-X_t}
+              \qquad(i,j,l,t\in V_*,\ l\ne t).
+\]
+Always include $h_*$ and the indicated indices, so denominators
+are nonzero. We have $|V_*|^2>2H_*w$ for large $N$, since
+$w\ge N^{1-5000\eps}$ and $H_*\Lambda^2\le
+2^{192}N^{171\cdot1110000\eps}$.
+A sum, difference or product of two symbols has the form
+$P_1/P_0$ above. Use the product of the denominators as $P_0$,
+reverse a difference for a minus sign and pad the numerator of a
+product with one zero product.
+Two distinct inputs of $P_0X_a+P_1X_b$ share a label. Thus
+$P_0(X_{a'}-X_a)=P_1(X_b-X_{b'})$. We must have $b\ne b'$,
+since otherwise a feasible test would identify $a\ne a'$.
+The comparisons certify the reduction
+\begin{equation}\label{eq:collapse}
+                    P_1/P_0=(X_{a'}-X_a)/(X_b-X_{b'}).
+\end{equation}
+This costs at most $520$ comparisons including names. Apply
+\eqref{eq:collapse} to a difference. Then $a'=a$ certifies
+equality, and $a'\ne a$ certifies inequality, each still within
+$520$ since the $506$ comparisons need at most thirteen additional
+names (the inputs, the output and $h_*$).
+
+Declare two symbols equivalent if equality has such a certificate.
+The two decisions cannot coexist. Three certificates fit in one
+test, so in particular two equalities exclude the contrary decision
+for their transitive consequence. Reflexivity and symmetry are
+immediate. Fix one representative of each class and evaluate classes
+by those representatives. Define addition and multiplication on
+the classes by reducing the representatives. Each resulting equation
+costs at most $1040$, for the reduction and the decision identifying
+the output with its representative. In particular the result is
+independent of the collision used, by testing two reductions and
+a contrary decision.
+
+Use a zero numerator for zero, the same nonzero difference twice for
+one, a reversed numerator for negation and interchanged differences
+for the inverse of a nonzero class. A class is zero precisely when
+its numerator indices coincide, by the decision test. These
+operations and constants have their usual evaluations at cost at
+most $1040$ each. All field laws follow by testing their component
+operations and the contrary decision in one evaluation. For instance
+distributivity uses five operations, associativity four, and the
+inverse law also includes the nonzero decision. Each uses fewer
+than $10^4$ comparisons, including $0\ne1$ when needed. This gives
+a finite field $R$ with each field fact of \sect{sec:reduction}
+costing at most $1040$. A test enforces the listed facts only.
+
+Varying one numerator index gives $q=|R|\ge |V_*|$, since a
+contrary identification would force equality of distinct right
+indices. For each class use the labelling for its difference with
+the fixed representative of zero. By Cauchy--Schwarz at least
+\[
+              |V_*|^4/(H_*w)-|V_*|^2\ge |V_*|^4/(2H_*w)
+\]
+ordered collisions have distinct inputs. No quadruple $(a',a,b,b')$
+can count for two classes, by testing both reductions and their
+inequality together. Hence
+\begin{equation}\label{eq:qsize}
+         N^{0.999}\le |V_*|\le q\le 2H_*w\le N^{1.001}.
+\end{equation}
+
+\subsection{Coordinates from local trees}
+
+Now apply the construction of Section~\ref{subsec:trees} with $W'=V_*$ using
+\eqref{eq:qsize}. The basic comparisons use $W$ and do not involve the anchor.
+Only its host image changes, so the same witnesses work together
+with the new trees.
+
+Choose distinct $j_0,j_1\in V_*$ and include them in all tests.
+Put $\Delta=X_{j_1}-X_{j_0}$. In the normalized frame a leaf gives
+$X_a-X_{a_0}=X_b-X_{b'}$. The projective change
+\[
+ [X:Y:Z]\longmapsto
+ \left[\frac{X-(Z-Y)X_{a_0}-YX_{j_0}}{\Delta}:Y:Z-Y\right]
+\]
+takes its main line to the join of
+\[
+        \left[\frac{X_b-X_{b'}}{\Delta}:0:1\right],
+        \qquad
+        \left[\frac{X_b-X_{j_0}}{\Delta}:1:0\right].
+\]
+These fractions are symbols, giving a candidate line over $R$.
+If the two fractions are $r_1,r_2$, the line vector is
+$(-1,r_2,r_1)^{\tran}$. For $P\in S$ choose two eligible leaves
+through $P$ with disjoint sets of six entries. Their two line
+vectors give a candidate point vector by cross product. For
+$l\in T$ use the cross product of the vectors of two distinct
+neighbours in $S$.
+
+\begin{lemma}\label{lem:certificates}
+The candidate vectors are nonzero and give well-defined injective
+projective maps on the two sides, preserving all incidences.
+For any batch of at most $2b_0$ field facts and marked objects,
+there is one assignment in the sense of \sect{sec:reduction}
+realizing the batch in one of the two orientations.
+\end{lemma}
+\begin{proof}
+We first check that the required computations fit in one test.
+Evaluating a field element means evaluating its chosen representative.
+Put $b=2b_0\ge2$. Use at most $3b+4$ point certificates and $b+2$
+line roots. A prescribed point may carry several certificates, but
+is named just once and has at most one parent. Choose all leaves
+disjoint in their six entries and clear of the line roots. When
+choices are free, the exclusions of Section~\ref{subsec:trees} permit
+this even after reserving the point and line roots.
+
+For a leaf, the two fractions and $-1$ are symbols, the last
+given by reversing the numerator of the symbol for $1$.
+Three identifications with representatives cost at most
+$3\cdot520<4000$. A cross product uses nine field facts, since subtraction
+$x-y=z$ can be read as $z+y=x$. A zero-vector decision uses at
+most six, testing each entry against zero. Thus $23000$ comparisons suffice to transfer
+a change of nonzero proportional representatives. For the latter,
+check vanishing of the cross product and nonvanishing of the new
+vector, given that the old image is nonzero. This uses at most
+$21$ facts.
+
+For clarity, charge $20000$ per point certificate for its leaves
+and cross product, $23000$ per change to a fixed representative
+and another $23000$ per normalization. Charge a line one cross
+product and the same two changes. Allow $50000$ more for comparing
+two vectors (including checking both for zero), the two reference
+names and tests for nonzero denominators. Even with $b$ extra field facts the total is below
+\[
+ 66000(3b+4)+56000(b+2)+50000+1040b < 400000(b+1).
+\]
+At most four names per comparison, four leaf names per point
+certificate and the two reference names fit within $M_*$.
+The bounds on all other sorts are smaller. Thus the entire forest
+and the calculations can be read in a single feasible test, with
+one change of frame. This argument also covers the smaller tests
+below in which one point or one line has two certificates.
+
+\step{Points}
+The two distinct main lines through a point are distinct in the
+realization. Their computed cross product represents that point.
+It is nonzero over $R$, since otherwise a zero test in the same
+realization would give a contradiction. Two disjoint certificates
+at one point can be merged there. Their vectors are proportional
+over $R$ since the vanishing of their cross product can be checked
+in that test. For overlapping certificates compare each with a
+third avoiding both, excluding at most $24$ entries. Fix one
+vector for each point. Any later fresh choice can be replaced by
+this vector by the proportionality check above, without inserting
+the original leaves. For two distinct points take disjoint trees
+in the same realization. Proportionality would contradict its
+injectivity.
+
+\step{Lines}
+For a line, two distinct neighbours now give a nonzero cross
+product. To compare two pairs at the same line put the union of
+their neighbours, at most four points, under that line, using
+each point once. Attach fresh leaves and transfer to the fixed
+point vectors. Both joins give the realized line, proving
+proportionality over $R$ by the same check. For distinct lines
+choose disjoint pairs with fresh leaves in one test. The joins
+cannot agree since the line roots are distinct. To verify an edge
+$Pl$ use $P$ as one of the two children of $l$.
+
+\step{Batches}
+Choose two new children per requested line, all distinct and
+avoiding the separately requested points. This uses at most $3b$
+point roots. Attach fresh leaves, include the field facts and
+transfer to the fixed and then normalized vectors, as above.
+Evaluate all named representatives in the resulting model,
+extending the map on $R$ arbitrarily elsewhere. The frame
+normalization followed by the displayed change of coordinates
+provides one $U$ on points and $U^{\mt}$ on lines. If the model
+is dualized, interchange the marked sides and take the inverse
+transpose for the point transformation.
+\end{proof}
+
+One orientation works for \emph{every} batch of size $b_0$, since
+two failed batches, one per orientation, would give a union of
+size at most $2b_0$ impossible in both.
+
+\subsection{Sizes and transport to another drawing}
+
+The main lines with at least $3h/4$ neighbours in $S$ form a set
+$T_0\subseteq T$ of size at least $N^{1.98}$. By \eqref{eq:mix}
+and \eqref{eq:qsize},
+\[
+ 3h/4\le |S|/q+\sqrt{q|S|/|T_0|}=|S|/q+o(h).
+\]
+Thus $|S|\ge hq/2$. Using the second bound in \eqref{eq:raw} and
+$|S|\ge N^{1.975}$ in the same way gives $|T|\ge hq/2$. Both
+sides have a vertex of degree at least $h/2$ across the cut.
+The interval for $q$ follows from \eqref{eq:qsize}.
+
+Finally suppose the entire graph $G$ has a drawing over $R'$.
+Normalize its frame as in \sect{sec:tables}. The right values
+on $W$ are distinct nonzero elements of $R'$. In this drawing
+\emph{all} basic comparisons hold simultaneously. Indeed, each
+usable word acts as stated on every pair where it is read, by the
+actual table observations. Each chain therefore gives equality
+of differences or of ratios. The four comparisons through a
+representative then give the implication for each label collision.
+This argument uses only the actual indices of the two tables.
+
+Every certificate for a field fact consequently holds in the same
+evaluation. Evaluating the fixed representatives is a unital
+field homomorphism $\varphi:R\to R'$, hence an embedding. Apply
+the displayed change of frame for the leaves, using the actual
+anchor and reference values in this drawing. The two main lines
+of each point certificate have distinct images since both are
+incident with that point. Their cross product gives its transformed
+image, and its computed coordinates are exactly the images under
+$\varphi$ of the candidate coordinates. Normalization preserves
+proportionality. This proves \eqref{eq:transfer} on all of $S$ with
+one matrix and one embedding, completing
+Proposition~\ref{prop:plane}.\hfill$\blacksquare$
+
+% Lean modules Audit.R0 Audit.R0Plane Audit.R1 Audit.FinalGraph
+%     Audit.PlaneLower Audit.CleanSample Audit.MassLaw Audit.PairPrune
+\section{Forcing collinearity and cleaning the host}
+\label{sec:collinear}
+
+We prove Proposition~\ref{prop:clean}. First we specify the final
+graph and give the reduction to a bound for two-edge paths. That
+bound is the only part of the proof in which $k$ tends to infinity.
+
+\subsection{Three terminals}
+
+Put $L=2k$. Either side of a bipartite graph may play the role of
+points. In $R_0$ put $x_i,y_i$ on line $A$ for even $i$ and on
+$B$ for odd $i$, taking subscripts modulo $L$. Put
+$z_1,\ldots,z_L$ on $C$. For $1\le i\le L$ introduce a new line
+for each triple
+\[
+                (x_{i-1},x_i,z_i),\qquad (y_{i-1},y_i,z_i)
+\]
+except the first at $i=L$. The \emph{terminals}, in order, are
+$x_0,x_{L-1},z_L$. All vertices are distinct unless identified
+explicitly. See Figure~\ref{fig:R0}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.90cm,font=\small,
+  pt/.style={circle,fill=black,inner sep=1.55pt},
+  ln/.style={rectangle,draw,fill=white,inner sep=2.3pt}]
+\foreach \pos/\idx in {0/0,2.3/1,4.6/2,7.4/{L-2},9.7/{L-1},12/0}{
+  \node[pt,label=above:{$x_{\idx}$}] at (\pos,1.94) {};
+  \node[pt,label=below:{$y_{\idx}$}] at (\pos,-1.94) {};
+}
+\foreach \pos/\idx in {1.15/1,3.45/2,8.55/{L-1},10.85/L}{
+  \node[pt,label=right:{$z_{\idx}$}] at (\pos,0) {};
+  \draw (\pos-1.15,-1.94)--(\pos,-1.06)--(\pos+1.15,-1.94)
+        (\pos,-1.06)--(\pos,0);
+  \node[ln] at (\pos,-1.06) {};
+}
+\foreach \pos in {1.15,3.45,8.55}{
+  \draw (\pos-1.15,1.94)--(\pos,1.06)--(\pos+1.15,1.94)
+        (\pos,1.06)--(\pos,0);
+  \node[ln] at (\pos,1.06) {};
+}
+\draw[dashed] (9.7,1.94)--(10.85,1.06)--(12,1.94)
+               (10.85,1.06)--(10.85,0);
+\node[ln,dashed] at (10.85,1.06) {};
+\foreach \yy in {1.94,0,-1.94}{\node at (6,\yy) {$\cdots$};}
+\end{tikzpicture}
+\caption{The incidences of $R_0$ away from the three base lines.
+Dots represent points and squares represent lines. Only $x_0$ and $y_0$ are
+drawn twice. The dashed square and its three incidences are omitted.}
+\label{fig:R0}
+\end{figure}
+
+\begin{lemma}\label{lem:collinear}
+In any injective realization of $R_0$ in a projective plane over a
+field, its terminals are collinear. The dual statement also holds.
+\end{lemma}
+\begin{proof}
+Each point lies on a specified transversal meeting the three base
+lines in distinct points, so lies on just one base line.
+Use $A,B,C$ also for linear forms defining the lines. Scale the
+representatives of $x_i,y_i$ to have value one under the other
+form among $A,B$, obtaining vectors $X_i,Y_i$. For an actual
+transversal there are common coefficients $a_i,b_i$ such that
+\[
+ z_i=a_i X_{i-1}+b_i X_i,\qquad z_i=a_i Y_{i-1}+b_i Y_i ,
+\]
+with the first equation initially missing at $i=L$. Indeed, for
+a fixed representative of $z_i$, applying $A,B$ gives both
+coefficients in the order determined by parity. Both are nonzero.
+
+The linear map
+\[
+             U(t)=t+\frac{C(t)}{C(Y_0)}(X_0-Y_0)
+\]
+fixes all $z_i$ and sends $Y_0$ to $X_0$. By induction, applying
+$U$ to the second equation and cancelling $b_i$ gives $U(Y_i)=X_i$
+up to $i=L-1$. Applying it once more gives the missing equation.
+The argument in the dual space proves the dual statement.
+\end{proof}
+
+Obtain $R_1(P,Q,S)$ by gluing $R_0(P,u,w),R_0(Q,u,w),R_0(S,u,w)$
+along two new points $u,w$, listing terminals in parentheses.
+By Lemma~\ref{lem:collinear} this forces $P,Q,S$ onto $uw$. To form $F=\HH$ keep the vertices
+of $H$ and delete its edges. Give each line $j$ two new neighbours
+$u_j,v_j$. For every former edge $Pj$ add $R_1(P,u_j,v_j)$ with
+fresh interior, using the same $u_j,v_j$ throughout $j$.
+
+As a check, $R_0$ has $5L+2$ vertices and $R_1$ has
+$5+3(5L-1)=15L+2$. With $\ell$ lines in $H$ this gives
+$v(F)=v(H)+2\ell+(15L-1)e(H)$.
+
+No two lines in $R_0$ share two points and no line contains two
+terminals. These properties persist in $R_1$, so no gluing creates
+a four-cycle. The resulting graph is connected and bipartite,
+with a cycle through the $y_i$ of any $R_0$. In a model, $P$
+lies on the line $u_jv_j$, namely $j$. As the model includes all
+incidences, this recovers $H$ in either orientation by the lemma.
+
+\subsection{Extending triples}
+
+Set $b=10v(F)$ and count repeated entries in triples as failures. An ordered triple of distinct
+vertices on one side is \emph{available} for $R_0$ if it extends
+in order to a copy avoiding any prescribed set of at most $4b$
+other vertices. For $R_1$ use $b$ instead. For each unavailable
+triple fix a \emph{blocking set} preventing extension, in each
+order and orientation under consideration.
+
+If every ordered triple of distinct members of a point set is
+available for $R_1$, we can embed $F$ as soon as we can place the
+original points there and reserve disjoint pairs of further members
+$u_j,v_j$ on distinct lines $j$, one per original line. Extend
+$(P,u_j,v_j)$ successively for the edges of $H$. Fewer than $b$
+other vertices are used or reserved at any stage.
+
+For three distinct points $P_1,P_2,P_3$ it suffices, against each
+set of $b$ forbidden vertices, to find a fresh ordered pair $(u,w)$
+such that all $(P_i,u,w)$ are available for $R_0$. Extend the
+three copies successively within the $4b$ allowance. For instance,
+suppose two independent draws $u,w$ from a distribution of largest
+atom $<1/(8b)$ give failure probability at most $1/4$ for each
+of the three fixed first entries. The probability of a failure or
+of meeting the exclusion set is at most $3/4+2b/(8b)$, with strict
+inequality. Thus the triple is available for $R_1$.
+
+\subsection{The path estimate and the pairing argument}
+
+Apply the same construction to any finite bipartite incidence
+relation $I$ with at least one edge, allowing isolated vertices.
+Write $F(I)$ for its output, so $F=F(H)$ when $H$ denotes its
+own incidence relation. Use $b=10v(F(I))$ in this generality.
+
+\begin{proposition}\label{prop:mass}
+For all sufficiently large integers $k$, for every such $I$, for
+all sufficiently large $n$ depending on $k,I$, every capped
+$F(I)$-free bipartite graph $G$ of order $n$ satisfies
+\[
+                           S_2(G)<N^{4-\delta}.
+\]
+\end{proposition}
+
+Here is the idea of the proof. If many two-edge paths have a
+second path with the same ends, we can find many triples on three
+fixed bases. Either they extend to the required copies or we can
+pair their witnesses to force an extension. Which entry of a
+triple should be shared depends on the sizes of the codegrees.
+
+Take three distinct base lines $A,B,C$. A \emph{step}
+$(x,y,z,j)$ consists of points on the respective bases and a
+witness $j$ through all three. Pair two steps with the same $z$
+to form an edge
+\[
+       (x,x')\longleftrightarrow(y,y')
+              \quad\text{with labels }z,j,j'.
+\]
+Require $x\ne x'$, $y\ne y'$, $j\ne j'$. Label the states by their
+two coordinates. Retain ordered data, including parallel edges.
+Additional fixed data such as the base lines may index disjoint
+components. When witnesses will be supplied later, label an edge
+only by $z$.
+
+\step{Avoiding blocking sets}
+Use steps whose ordered triples fail for $R_0$. Require the bases
+to avoid the blocking set of each such triple. Separate the three
+point roles, base lines and witnesses by a finite colouring. Also
+require the points, bases and witness red and the blocking set blue
+except for the step's own witness, which may be in it. The
+requirements on an individual step are compatible provided its
+seven vertices are distinct. Independent colouring keeps a fraction
+at least $2^{-O(b)}$ for some colouring. If roles may be permuted,
+require failure in every order and make these tests for all six
+orders, excluding the union of the blocking sets from the bases.
+For deferred witnesses, require the full blocking set blue and
+choose the witnesses later to avoid the relevant set.
+
+A walk given by Lemma~\ref{lem:walk} at length $L$ is impossible.
+Start on the $A$ side. Successive first and second coordinates
+give the $x_i,y_i$ of $R_0$, and the edge labels give the $z_i$
+and the two transversals. Omit the first witness of the closing
+edge. The missing triple is in the prescribed order $(x_0,x_{L-1},z_L)$.
+The only possible red member of its blocking set is the omitted
+witness, which cannot recur. This is a copy avoiding the blocking
+set. In the deferred case the same conclusion holds whenever
+the remaining witnesses can be chosen freshly.
+
+\step{Pruning}
+For total edge weight $E$ on at most $M_i$ states on side $i$,
+repeatedly delete states of weight below $E/(10M_i)$ or below
+one tenth of their initial weight. Each test costs at most $E/10$
+per side, even after a preliminary deletion of $o(E)$ with
+initial weights measured before that deletion. This allows both
+absolute and relative label bounds. More generally, if at each
+state $v$ the weight carrying any prescribed label, on the edge or
+across it, is at most $a_v$, and $\sum_v a_v=o(\rho E)$, delete
+states of remaining weight below $a_v/\rho$. This costs $o(E)$
+and leaves the required label fractions at most $\rho$.
+
+% Lean modules Exact.Mass Exact.Clean Exact.Peel Exact.Clearance
+%     Audit.CubicCharge Audit.CubicTheorem
+\subsection{Weighted deletion at fixed density}
+
+\begin{proof}[Deduction of Proposition~\ref{prop:clean}]
+The model assertion follows from Lemma~\ref{lem:collinear} and
+the construction of $H$. Add isolates to $J$ to give it order
+$n$ and assign them weight zero. For a spanning subgraph $Y$
+write $V^+(Y)$ for its nonisolated vertices and set
+\[
+                P(Y)=e(Y)-h|V^+(Y)|.
+\]
+Choose $G\subseteq J$ maximizing $P(G)$. Each nonisolated vertex
+has degree at least $h$, since deleting a vertex of smaller
+positive degree increases $P$. Put $\Delta=N^{1+\eta}$ and
+$q_0=\lceil N^{1-2\eta}\rceil$. We have $3q_0\le h$ and
+$4b+5\le q_0$ for large $n$.
+
+\step{Counting failures before deleting edges}
+Count ordered choices $(j,x,y,z)$ with $x,y,z$ neighbours of $j$
+and $(x,y,z)$ unavailable for $R_0$ in $G$, including repetitions
+and using both orientations. We show that their number is
+$o(nh^3)$. There are at most
+\[
+        P_2=S_2(G)+2e(G)\le 2N^{4-\delta}
+\]
+two-edge walks with bad ends by Proposition~\ref{prop:mass}.
+Discard choices with a bad pair among the three points, at cost
+at most $3P_2\Delta$. Also discard any with one of the three
+incidences, say $(j,x)$, admitting at least $q_0$ lines $A$ at
+$x$ with $(j,A)$ bad. These incidences number at most $P_2/q_0$,
+so this costs at most $3P_2\Delta^2/q_0$. Both costs are
+$o(nh^3)$ since $\delta>10^4\eta$.
+
+Each remaining failure admits at least $q_0^3$ choices of bases,
+one through each point, distinct and outside the blocking set,
+forming light pairs with $j$. Indeed at each choice fewer than
+$q_0$ lines are bad and at most $4b+2$ further lines are excluded.
+If a positive fraction of $nh^3$ failures remained along a
+sequence, colouring as above and fixing three bases among at
+most $N^6$ choices would give at least
+\[
+                    M\gg nh^3q_0^3/N^6
+                             \ge N^{2-9\eta}
+\]
+steps, with the implicit constant allowed in the first bound.
+Any two point entries determine the witness by lightness, and
+each witness determines its point on each base. Thus pairing at
+$z$ gives at least $M^2/\Delta-M$ valid ordered pairs, since
+any coincidence of the two other entries or the witnesses forces
+equal steps.
+
+At a state, prescribing $z$ determines both steps. A prescribed
+opposite coordinate or witness in either slot first determines
+that step, and then $z$ and the other step. Each label therefore
+costs at most two choices. There are at most $2\Delta^2$ states.
+Pruning leaves minimum degree $\gg M^2/\Delta^3\gg N^{1-21\eta}$,
+so the label fractions are below $N^{-1/4}$. Lemma~\ref{lem:walk}
+applies with $l=2k$, since $(2\Delta^2)^{1/k}=o(N^{1/4})$.
+This contradicts the blocking set argument and proves the count.
+
+\step{Removing marks and protecting the prescribed degrees}
+Mark an oriented edge $jx$ if two uniform independent neighbours
+$u,w$ of $j$ in $G$ give failure at $(x,u,w)$ with probability
+greater than $1/10$. Remove edges marked in either direction,
+obtaining $G_0$. Each mark accounts for at least $h^2/10$ failures,
+so $P(G_0)\ge P(G)-o(nh)$. For each $j$, every distinct triple
+of remaining neighbours is available for $R_1$ in $G$, by the
+common-pair argument with the original distribution at $j$.
+
+Among subgraphs $Y$ of $G_0$ maximize
+$P(Y)-\sum_{x\in V^+(Y)}w_x$. The retained degrees are at least
+$h+w_x$ and
+\[
+ e(Y)\ge P(G_0)-\sum_x w_x
+       \ge e(J)-nh-\sum_x w_x-o(nh)\ge nh/2 .
+\]
+In any copy of $H$ in $Y$, reserve two fresh neighbours per line
+in $Y$, disjoint from the copy and from each other, possible
+since $h>8b$. Every needed triple is available in $G$, so
+successive extension embeds $F$ there, a contradiction. Restrict
+$Y$ to its nonisolated vertices. The cap and the $S_2$ bound
+persist under deletion, giving the required clean subgraph.
+\end{proof}
+
+\subsection{Two counting tools for the path estimate}\label{subsec:sampling}
+
+\step{Sampling neighbours}
+For a distribution with largest atom $<1/(8b)$, suppose three
+independent draws give failure for $R_0$ with probability $p$.
+Discard first entries whose conditional probability exceeds $1/4$.
+At most $4p$ of the mass is lost, and by the common-pair argument
+all distinct triples of the remaining points are available for
+$R_1$.
+
+In particular take a uniform random incidence $(A,x)$ from $W$
+distinct incidences in an $F(I)$-free graph. Suppose at most
+$W/2$ lines are used and each vertex occurs in $o(W/b)$ choices.
+Then three independent draws of the point $x$ give failure with
+probability at least $1/16$ for all sufficiently large orders.
+Indeed, otherwise the remaining points carry at least $3W/4$
+incidences. After reserving any $O(b)$ vertices we still have
+more incidences than lines, so a fresh line holds two fresh
+points. We can place the original points and successively reserve
+pairs on fresh lines to embed $F(I)$.
+
+\begin{lemma}[Local third moments]\label{lem:cubic}
+Fix $k,I$. In any bipartite subgraph of an $F(I)$-free graph
+put $D_3=\sum_v d(v)^3$, using the degrees in the subgraph.
+On either side the sums of cubed codegrees over ordered pairs
+and over ordered triples of distinct vertices are $O_{k,I}(D_3)$.
+\end{lemma}
+\begin{proof}
+Take a fixed integer $q_0>4b+2L+10$. For an ordered triple $U$
+of distinct points or $V$ of distinct lines write $a_U,a_V$ for
+their codegrees. We have $\sum_U a_U+\sum_V a_V\le D_3$.
+Fix $V$ and let $S$ be its common neighbourhood, $t=|S|$. Among
+the ordered triples in $S$ call a distinct triple exceptional if
+$a_U<q_0$ or its blocking set meets $V$ (use the empty set for
+available triples). We claim that for large $t$ at least $t^3/64$
+are exceptional.
+
+Call a triple deficient if it repeats an entry, is unavailable
+for $R_0$ or has codegree below $q_0$. At least $t^3/16$ are
+deficient. Otherwise sampling uniformly in $S$ as above leaves
+more than $3t/4$ points with all distinct triples available for $R_1$.
+Even after at most $b$ exclusions the remaining points include a triple
+of codegree at least $q_0$, since their ordered cube has size
+greater than $t^3/16$. Thus we can repeatedly reserve two points
+and a fresh common line, embedding $F(I)$.
+
+If the claim fails, after subtracting repetitions and exceptional triples there are
+therefore $\gg t^3$ unavailable triples with codegree at least
+$q_0$ and blocking sets missing $V$. A two-colouring keeps a
+positive fraction (depending on $b$) with points red and blocking
+sets blue. They contain a product $X\times Y\times Z$ of disjoint
+$L$-sets. To see this, first randomly separate the three roles
+preserving positive density. If $d$ counts first entries over
+each pair in the last roles, convexity gives
+$\sum\binom dL\gg_{k,I}t^{L+2}$. Some first $L$-set works with
+$\gg_{k,I} t^2$ pairs. Repeating for the two remaining roles gives
+the product.
+
+Use $V$ as the bases. Fill all even positions of both rows with
+$X$, all odd positions with $Y$ and the $z_i$ with $Z$, putting a
+chosen product triple at the missing transversal. Each role uses
+exactly $L$ points. Every required triple, ordered by base, lies in
+the product. Its $\ge q_0$ witnesses allow fresh choices avoiding
+the bases and the blocking set of the missing triple. All points
+are red, and the bases miss that blocking set. This contradicts
+unavailability and proves the claim.
+
+Put $T_3=\sum_V a_V^3+\sum_U a_U^3$. Sum the claim over $V$,
+paying $O_{k,I}(\sum_V a_V)$ at bounded $t$. On interchanging the
+sums, small codegrees cost at most $q_0^2\sum_U a_U$. Blocked bases
+cost at most $12b\sum_U a_U^2$, since a specified member of $V$
+leaves two entries to choose. Interchange sides and add. By
+Cauchy--Schwarz,
+\[
+                 T_3=O_{k,I}(D_3+\sqrt{D_3T_3}),
+\]
+which proves the triple bound. For pairs, writing $(a)_j$ for a
+falling factorial, double counting gives
+$\sum_{x\ne y}(\cod(x,y))_3=\sum_V(a_V)_2$ on the point side.
+Use $a^3\le5((a)_3+a)$ for nonnegative integers and
+$\sum_{x\ne y}\cod(x,y)\le D_3$, then interchange sides.
+\end{proof}
+
+% Lean modules Audit.MassInstance Audit.MassSequence Audit.MassPositive
+%     Audit.SmallRaw Audit.SmallLight Audit.SmallFixed
+\section{Codegrees below the one-third threshold}\label{sec:small}
+
+\subsection{The order of the limits}
+
+Suppose Proposition~\ref{prop:mass} fails. Choose $k_i\to\infty$
+and for each $i$ a fixed incidence relation $I_i$ giving
+counterexamples for arbitrarily large $n$. Choose one of order
+$n_i$ so large that, with $N_i=\sqrt{n_i}$,
+\[
+               \log N_i\ge i(1+b_i+L_i+\log(C_i+2)),
+\]
+where $L_i=2k_i$, $b_i=10v(F(I_i))$ and $C_i$ is the constant of
+Lemma~\ref{lem:cubic} for $k_i,I_i$. The factors $2^{O(b_i)},C_i,L_i$
+are all $N_i^{o(1)}$. Thus all the
+fixed-role colourings in \sect{sec:collinear} and even any bounded
+number of them together cost only a subpower factor. Every graph
+in the sequence has maximum degree at most $N^{1+o(1)}$, and
+in every subgraph both third moments are at most $N^{5+o(1)}$.
+No minimum degree is assumed here. In particular this argument
+for Proposition~\ref{prop:mass} uses the local moment bound,
+independently of the weighted deletion that used the proposition.
+
+Suppress subscripts. Write $X\pre N^a$ for $X\le N^{a+o(1)}$,
+$X\suc N^a$ for the analogous lower bound and $X\same N^a$
+when both hold. Write $\smaller$ for a saving by a fixed positive
+power and $\larger$ for the reverse inequality. We use the same
+notation for ratios of positive quantities and pass to subsequences
+to take limits of bounded logarithms to base $N$. Splitting by
+dyadic intervals in a fixed number of polynomially bounded
+positive integer counts gives $N^{o(1)}$ classes, so some class
+retains the full exponent. If a deletion costs $o(1)$ of a count at each fixed
+positive slack, we may let the slack decrease sufficiently slowly,
+by using $1/j$ only after the loss at that slack is below $1/j$.
+
+In any paired construction with polynomially many states, a
+saving by a fixed power in the label fractions gives the forbidden
+walk. Indeed $L^2 M^{2/L}=N^{o(1)}$ for $M$ states. We often
+bound the sum, over states, of the largest number of edges carrying
+a prescribed label in one slot. Equivalently we may let each state
+prescribe its own value there. If every such sum and the number
+of pairs with internal coincidences save a fixed power on total
+weight, the pruning argument of \sect{sec:collinear} applies.
+
+\step{Sampling pairs}
+Join points of a set $S$ to ordered pairs in $Q$ using triples
+available for $R_0$. Suppose $|S|\same N^a$, each vertex occurs
+in at most an $N^{-a+o(1)}$ fraction of $Q$, and the density is
+at least $N^{-\theta-o(1)}$ with $a>3\theta\ge0$. Sample three
+pairs independently and uniformly. Their common neighbourhood has
+expected size at least $N^{a-3\theta-o(1)}$ by convexity.
+For any distinct triple in $S$ unavailable for $R_1$, some $b$
+vertices meet all its common right pairs, by the common-pair
+criterion. The expected number of these surviving triples is at
+most $|S|^3(N^{-a+o(1)})^3=N^{o(1)}$. Choose a sample maximizing
+the difference of the two counts, and delete one point per bad
+triple. At least $N^{a-3\theta-o(1)}$ points remain. They are
+all adjacent to one sampled pair and every ordered distinct triple
+among them is available for $R_1$.
+
+\subsection{Passing to three fixed base lines}
+
+The total number of two-edge walks is at most $N^{4+o(1)}$, and
+$S_2(G)\suc N^4$ by the choice of counterexamples. Choose a side,
+called lines, and a dyadic interval $[D_0,2D_0)$ of codegrees,
+$D_0\ge2$, carrying $N^{4+o(1)}$ paths between distinct lines.
+Pass to a subsequence with $D_0\same N^r$, $0\le r\le1$. We shall
+rule out $r\ge1/3$ in \sect{sec:large} without any assumptions on
+smaller codegrees. Here suppose $r<1/3$.
+
+At line $j$ consider all incidences $(A,x)$ with $A\ne j$,
+$\cod(j,A)$ in the interval and $x$ on both lines. Their number
+$W_j$ sums to $N^{4+o(1)}$ and is at most $N^{2+o(1)}$ each.
+Thus for $N^{2+o(1)}$ choices of $j$ we have $W_j\same N^2$
+uniformly, by keeping those above half the average over $N^2$
+slots. Each vertex occurs at most $N^{1+o(1)}$ times at $j$.
+Three independent choices $(A,x),(B,y),(C,z)$ at the same $j$
+give $N^{8+o(1)}$ ordered records. Repetitions of points or of
+bases cost only $N^{7+o(1)}$.
+
+For $r=0$ a fixed positive fraction fail for $R_0$ in the given
+order by neighbour sampling, since at most $W_j/2$ bases occur
+at $j$. For $r>0$ we can require failure in \emph{all six orders}.
+Indeed, if a positive proportion succeed in some order along a
+subsequence, by exchangeability some $j$ has positive probability
+bounded away from zero of success in the given order. Discard
+points occurring in fewer than $N^{1-o(1)}$ choices, taking the
+slack slowly so that the at most $N^{1+o(1)}$ points lose $o(W_j)$
+choices. Each remaining point has probability at most $N^{-1+o(1)}$.
+Thus on their support $S$ there are $N^{3+o(1)}$ available triples.
+Sampling pairs with $Q=S^2$, $a=1,\theta=0$ gives $N^{1-o(1)}$
+points all of whose distinct triples are available for $R_1$.
+They carry $N^{2-o(1)}$ choices on at most $N^{2-r+o(1)}$ bases.
+After excluding $O(b)$ points and lines at most $N^{1+o(1)}$
+choices are lost. So we can place the original points and reserve
+disjoint pairs on fresh lines to embed $F(I)$.
+
+In the required order or orders the bases must avoid the blocking
+sets. Violations cost at most $N^{7+o(1)}$ records, by fixing $j$,
+the points and two bases first. By Lemma~\ref{lem:cubic} we may
+also assume that the three points have codegree at most $N^{o(1)}$.
+For fixed $c>0$, triples of codegree above $N^c$, with one witness
+marked, number at most $N^{5-2c+o(1)}$, each with at most
+$N^{3+o(1)}$ base choices. Use a slowly decreasing cutoff.
+
+\step{The endpoint $r=0$}
+If $N^{4+o(1)}$ opposite-side paths have point ends of codegree
+above $N^{1/10}$ along a subsequence, take a dyadic class there,
+obtaining a positive exponent $r'\ge1/10$. This is covered by
+the two positive-exponent arguments, neither of which uses the
+zero case. Otherwise these paths save a fixed power along our
+sequence. Each has at most $N^{4+o(1)}$ completions (third point
+and three bases), so we can impose codegree at most $N^{1/10}$
+on all three pairs of points.
+
+Colour as in \sect{sec:collinear} and fix three bases with $M\suc N^2$ steps. A pair of point entries now allows
+at most $N^{1/10+o(1)}$ steps, since the witness has only
+$N^{o(1)}$ choices on each base. Pairing at $z$ gives at least
+$M^2/N^{1+o(1)}$ pairs, with at most $M N^{1/10+o(1)}$ coincidences.
+At either state, prescribing $z$ costs at most $N^{1/5+o(1)}$
+choices. Prescribing a next coordinate or a witness first fixes
+one step up to $N^{1/10+o(1)}$ choices, then the other within
+the same bound. There are at most $2N^{2+o(1)}$ states, so pruning
+gives the forbidden walk.
+
+\step{Positive exponent $0<r<1/3$}
+For each ordered set of three bases let $M_0,J$ count the steps
+and distinct witnesses. Then $\sum M_0\same N^8$, while
+$\sum J\pre N^{8-3r}$ since each $j$ uses at most $N^{2-r+o(1)}$
+bases. Fix one of at most $N^6$ frames with
+\begin{equation}\label{eq:threebase}
+                  M_0\suc N^2,\qquad JN^{3r}\pre M_0 .
+\end{equation}
+Indeed frames with $M_0<\sum M_0/(3N^6)$ or
+$J/M_0>3\sum J/\sum M_0$ account for at most two thirds of the
+steps. Colour for all orders on this frame and keep just one
+witness per point triple. The number $M$ left has the same exponent
+$t\ge2$ as $M_0$, by the triple-codegree cutoff. Each witness
+permits at most $N^{r+o(1)}$ choices on each base.
+
+% Lean modules Audit.SmallFreq Audit.SmallIncoming Audit.SmallPivot
+%     Audit.SmallDense Audit.SmallThin Audit.SmallPivotFinish
+\subsection{Choosing which coordinate to share}
+
+Group the steps simultaneously by six dyadic frequencies in the
+current set, one for each coordinate and one for each pair. Keep
+a class of size $\same N^t$. Denote the exponents of the original
+frequencies by $h_u,d_{uv}$ for distinct roles $u,v\in\{x,y,z\}$.
+On the retained set these are upper bounds. The support sizes are
+at most $N^{t-h_u+o(1)},N^{t-d_{uv}+o(1)}$, by the original
+frequencies. In particular,
+\[
+           h_u\ge t-1,\qquad d_{uv}\ge r,\qquad
+                               d_{uv}+d_{uw}\le h_u
+\]
+for any permutation $u,v,w$. The first follows from the base
+size, the second from at most $JN^{2r+o(1)}$ supported pairs and
+\eqref{eq:threebase}. For the third let $m_a$ count the remaining
+steps with $u=a$, and $b_a,c_a$ the numbers of partners in roles
+$v,w$. Since triples have unique witnesses in this set,
+$m_a\le b_a c_a$. Thus
+$(\sum m_a)^2\le(\max m_a)\sum b_a\sum c_a$, as required.
+This argument needs no lower frequency after the simultaneous cut.
+
+Draw an arrow $u\to v$ if $h_u-d_{uv}\le1/2$. Suppose $z$
+has no incoming arrow. Pair at $z$. There are at least
+$N^{t+h_z-o(1)}$ pairs by Cauchy--Schwarz. Repeated witnesses
+cost at most $N^{t+2r+o(1)}$, fixing the first step. At states
+$(x,x')$ put $d=d_{xz}$. The following bounds sum over all
+states on this side, allowing a separate prescribed value in a
+specified slot at each state. Entries give upper exponents.
+\[
+ \begin{array}{c|l}
+ \text{prescription}&\text{exponent}\\ \hline
+ z & 2(t-h_x)+2d\\
+ y\text{ or }y' & t-d+h_z\\
+ j\text{ or }j' & \min\{t-d+h_z+r,\ 2(t-h_x)+2r+d\}
+ \end{array}
+\]
+For the first row count states and then steps through each of the
+two specified pairs. For the second row record $(x,z)$ and the
+whole opposite step. The state is known and the prescribed $y$
+determines the rest. The same count covers $y=y'$ by letting the
+opposite step prescribe $y$. For a prescribed witness the same
+record leaves at most $N^{r+o(1)}$ choices of $y$. Alternatively,
+fix the state first. The witness leaves $N^{2r+o(1)}$ choices of
+$y,z$, then the opposite step costs $N^{d+o(1)}$.
+
+All exponents are strictly below $t+h_z$. For the first use
+$h_x-d>1/2$ and $h_z\ge t-1$. For the last use the first estimate
+if $d>r$. If $d=r$, the second is at most $2+3r<3$.
+From the other side the same counts use $h_y-d_{yz}>1/2$
+and cover the coincidences $x=x'$. Pruning and the walk give
+a contradiction. Every role thus has an incoming arrow.
+
+An arrow $x\to z$ implies $d_{xy}\le h_x-d_{xz}\le1/2$,
+and an arrow $y\to z$ has the same consequence. Hence every
+pair exponent is at most $1/2$. Every arrow $u\to v$ now forces
+$t=2$, $h_u=1$, $d_{uv}=1/2$. Start with $x\to z$ and consider
+the arrow into $y$, from $x$ or $z$. Renaming the common endpoint
+$x$ gives
+\begin{equation}\label{eq:pivot}
+      t=2,\qquad h_x=1,\qquad d_{xy}=d_{xz}=1/2,\qquad
+                         d=d_{yz}\in[r,1/2].
+\end{equation}
+
+\subsection{Pairing in intersections}
+
+Let $F_x$ be the graph of the remaining pairs $(y,z)$ at $x$.
+We shall either use two edges of the same intersection
+$F_x\cap F_{x'}$ or use one of its vertices to choose two
+larger sets of steps. Choose constants $\kappa,\mu,\sigma$ with
+\[
+ \begin{gathered}
+ r<\kappa<1/2,\qquad r<\mu,\qquad 0<2\sigma<d,\qquad
+ 1<\sigma+2\kappa,\\
+              1<d+2\mu,\qquad
+              \mu+\max(1/2,2r)<2\kappa .
+ \end{gathered}
+\]
+Indeed, choose $\mu$ strictly between $\max(r,(1-d)/2)$ and
+$\min(1/2,1-2r)$, possible by $d\ge r$ and $0<r<1/3$. Choose
+$\sigma$ and then take $\kappa$ close enough to $1/2$.
+Write $K=N^\kappa$, $H_1=N^\mu$, $Z=N^\sigma$.
+
+Temporarily set aside steps whose $(x,y)$ or $(x,z)$ fibre has
+size less than $K$. This loses at most $N^{3/2+\kappa+o(1)}$
+by \eqref{eq:pivot}. Intersect the remaining graphs for all ordered
+$x\ne x'$. Cauchy--Schwarz over the at most $N^{2-d+o(1)}$ pairs
+$(y,z)$ gives at least $N^{2+d-o(1)}$ intersection edges in total,
+since the diagonal costs at most $N^{2+o(1)}$. Discard intersections
+with fewer than $Z^2$ edges, losing at most $N^{2+2\sigma+o(1)}$.
+Write $U$ for the total remaining edge count, $P$ for the number
+of remaining intersections and $A_y,A_z$ for the sums of their
+nonisolated part sizes. Thus $A_y+A_z\ge PZ$.
+
+\step{Few nonisolated vertices, $2H_1(A_y+A_z)\le U$}
+In each intersection prune degrees below $H_1$. At least $U/2$
+edges survive altogether and each nonempty intersection has at
+least $H_1^2$ edges. Pair any two edges $(y,z),(y',z')$ in the
+same pruned intersection. Use their steps at $x$ with states
+$(y,y'),(z,z')$ and shared point $x$. The other point $x'$ counts
+only toward multiplicity. We have at least $UH_1^2/2$ pairs,
+of exponent at least $2+d+2\mu>3$.
+
+At either state fix both $x,x'$. Given one edge, the other next
+coordinate varies over at least $H_1$ choices. A prescribed witness
+leaves at most $N^{r+o(1)}$ of them. This saves a power for the
+next coordinates and witnesses, also for repetitions by prescribing
+the entry of the other edge. For a prescribed $x$ at each state,
+record the two edges at $x'$ instead. This determines the state
+and hence $x$, so the total cost is at most
+$\sum_{x'}e(F_{x'})^2\pre N^3$ by \eqref{eq:pivot}. The forbidden
+walk follows.
+
+\step{Many nonisolated vertices, $2H_1(A_y+A_z)>U$}
+Say $A_z\ge A_y$, so $A_z>U/(4H_1)$ and $A_z\ge PZ/2$.
+For each nonisolated $z$ in each intersection take two independent
+steps from the \emph{full} fibres $(x,z),(x',z)$ before setting
+aside steps. Each has at least $K$ choices. There are at least
+$A_z K^2$ pairs with shared $z$. At $(x,x')$, prescribing $z$
+costs at most $PN^{1+o(1)}$ in total, negligible by
+$1<\sigma+2\kappa$. Given $z$, a next coordinate fixes its step,
+and a witness leaves at most $N^{r+o(1)}$ choices. This saves a
+power since $\kappa>r$ and also excludes the internal repetitions.
+
+At $(y,y')$ prescribing $z$ costs at most $N^{2d+o(1)}$ per
+state. A prescribed $x$ allows at most $N^{1/2+o(1)}$ choices
+through $x,y$ and then $N^{d+o(1)}$ through $z,y'$. A witness
+allows at most $N^{2r+o(1)}$ choices of $x,z$ followed by the
+same bound through $z,y'$. There are at most $N^{2+o(1)}$ states,
+so the total cost has exponent at most
+$2+d+\max(1/2,2r)<2+d+2\kappa-\mu$, strictly below the pair
+count. Prune and apply the walk again. The freedom to permute the
+roles in these two arguments is why all six orders were retained.
+This excludes the positive exponents below $1/3$.
+
+% Lean modules Audit.RectTable Audit.RectExcess Audit.RectPivot Audit.RectTwice
+%     Audit.RectUniform
+\section{A second moment on small sets}\label{sec:moment}
+
+The case of equality in the next section needs a saving that is
+uniform over sets chosen \emph{after} the pairs of steps. We derive
+it here. In this section $h,g$ denote degree exponents.
+
+\begin{lemma}\label{lem:moment}
+On the counterexample sequence, for any $\omega_i\to0$ there
+exists $\zeta>0$ such that, for all large $i$ and every set $V$
+of at most $N^{2/3+\omega_i}$ vertices on either side,
+\[
+                    \sum_x |N_G(x)\cap V|^2\le N^{2-\zeta},
+\]
+where $x$ ranges over the opposite side.
+\end{lemma}
+\begin{proof}
+Otherwise, for maximizing $V$ the sum has exponent at least two
+on a subsequence. Call $V$ points and the opposite vertices rows.
+Degrees and codegrees below are local to the subgraph in use.
+Availability always refers to $G$.
+
+Group rows by degree into $V$, keeping the exponent of the sum.
+For degree exponent $g$ and edge exponent $E'$ we have $E'+g\ge2$.
+Group points by degree, keeping the edge exponent, and write $h$
+for the point degree exponent. The support sizes have exponents
+$E'-h,E'-g$. Indeed, divide the previous edge count by the degree
+lower bounds for upper estimates, and the retained edges by the
+degree upper bounds for lower estimates. Put $c=E'-h-g\ge0$ by
+simplicity. Thus
+\[
+\begin{array}{c|cc}
+    &\text{points}&\text{rows}\\ \hline
+    \text{size exponent}&g+c&h+c\\
+    \text{degree exponent at most}&h&g
+\end{array}
+\qquad E'=h+g+c .
+\]
+Since $g+c\le2/3$, $h\le1$ and $h+2g+c\ge2$, initially
+$g\ge1/3\ge c$ and $h\ge2-2g-c\ge g+2c\ge3c$.
+
+We work in any subgraph with this table, $h,g>0$, $g\ge c$
+and $h\ge3c$. We show that $g-c\le g/4$ is necessary, then
+restrict twice to increase $g-c$ past this bound.
+
+\step{An upper bound on four-cycles}
+Paths with distinct ordered point ends and row
+ends have respective exponents $E'+g,E'+h$ by convexity and
+the degree bounds. Lemma~\ref{lem:cubic} in this subgraph bounds
+each sum of cubed codegrees by $N^{E'+2\max(h,g)+o(1)}$.
+If $g\ge h$, apply H\"older to the at most $N^{2(h+c)+o(1)}$
+ordered pairs of distinct rows. Then
+\[
+       2h+3g-c=3(E'+h)-4(h+c)\le E'+2g ,
+\]
+so $h\le2c$, impossible. Hence $h>g$. Writing $a$ for the codegrees of
+ordered distinct point pairs, the ordered four-cycle count $T_4=\sum a(a-1)$ satisfies
+\[
+ T_4\le\sum a^2\le\Bigl(\bigl(\sum a\bigr)\bigl(\sum a^3\bigr)\Bigr)^{1/2}
+                   \le N^{2h+3g/2+c+o(1)} .
+\]
+
+\step{An excess of four-cycles}
+We claim
+\begin{equation}\label{eq:extra}
+                         T_4\suc N^{2h+2g+g/4}.
+\end{equation}
+Otherwise, on a subsequence, $T_4\smaller N^{2h+2g+u}$ for some $0<u<g/4$.
+Apart from a power saving in the respective path counts, point
+and row codegrees are bounded by
+$A=N^{h-c+u}$ and $B=N^{g-c+u}$. Indeed the exceptional paths
+number at most $2T_4/A$ and $2T_4/B$.
+
+At a witness point $i$ choose a point $P\ne i$ and a row $x$
+through both, requiring $\cod(i,P)\le A$. The total exponent
+$E'+g$ and the upper bound $N^{h+g+o(1)}$ per $i$ give a dyadic
+class of $N^{g+c+o(1)}$ witnesses each with $N^{h+g+o(1)}$
+choices. Three independent choices at the same $i$ yield
+$N^{4g+c+3h+o(1)}$ steps. With rows playing points of $R_0$,
+a positive fraction are unavailable by the neighbour rule in
+\sect{sec:collinear}. Indeed each vertex costs at most
+$N^{h+o(1)}$ choices, and there are at most $N^{g+c+o(1)}$
+base points with $c<h$.
+
+Repetitions are negligible. Exceptional row paths have at most
+$N^{h+3g+o(1)}$ completions by the two base points and the
+third choice, preserving their power loss. Blocked base points
+also cost a negligible fraction. Given $i$ and the three rows,
+each blocked position has $O(b)$ options instead of the upper
+bound $N^{g+o(1)}$, and the rows have at most $N^{3h+o(1)}$
+choices. Colour as in \sect{sec:collinear}.
+
+Among $N^{3g+3c+o(1)}$ possible base triples fix one supporting
+$M\suc N^{3h+g-2c}$ steps. Pair at the third row. This yields at
+least $M^2/N^{h+o(1)}$ pairs on at most $2N^{2h+o(1)}$ states.
+Per step a repeated witness costs at most $A^2$ choices. A repeated
+coordinate costs at most $AB$ by fixing the witness through two rows.
+Both are negligible since $A^2\ge AB$ and $2u<g$.
+
+At either state a prescribed witness costs at most $A^3B$.
+Choose its two remaining rows, the second witness through the
+shared row and second starting row, then the last row.
+A fixed shared row costs at most $A^2B^2$, by choosing witnesses
+first. So does a fixed next coordinate, by choosing the first
+witness through two rows, the shared row, the other witness and
+the last row. The average degree exponent is at least $3h+2g-4c$,
+exceeding both costs in exponent by at least $g-4u>0$. Pruning
+and Lemma~\ref{lem:walk} contradict unavailability.
+
+\step{Two restrictions suffice}
+Comparing \eqref{eq:extra} with the upper bound gives $g-c\le g/4$.
+Keep a dyadic class of point pairs carrying the cycle exponent,
+of codegree exponent $h-c+\alpha'$ and path exponent $E'+g-d'$.
+Then $d'\ge0$ and $g/4+d'\le\alpha'\le c$, by bounding cycles
+by paths times codegree and codegrees by point degrees.
+
+Choose a point $i$ with at least the average number of partners
+in this class and restrict to these partners and the rows through
+$i$. There are at least $N^{g+c-d'-\alpha'-o(1)}$ partners,
+by dividing the path count by the codegree and number of points.
+Their degrees into the restricted rows have exponent
+$h'=h-c+\alpha'$. Group the rows by degree, retaining the edge
+exponent $E''\ge h+g-d'$. Write $g'$ for their degree exponent
+and $c'=E''-h'-g'$. As in the initial grouping, the two supports
+have exponents $g'+c',h'+c'$ and $c'\ge0$. The rows came from
+at most $N^{h+o(1)}$ choices, so
+\[
+ h'+c'\le h,\qquad c'\le c-\alpha',\qquad
+ g\ge g'\ge g-d'\ge 5g/4-\alpha'>0.
+\]
+Thus $h'-3c'\ge h-3c+4\alpha'-c\ge0$, $h'>0$, and
+\[
+                     g'-c'\ge g-c+g/4 .
+\]
+All hypotheses persist. After two restrictions the difference
+exceeds the original $g/4$, since $g-c\ge0$ and $g'>0$.
+This contradicts the necessary bound for the final graph, whose
+row degree exponent is at most the original $g$.
+\end{proof}
+
+% Lean modules Audit.PickWinner Audit.PickPanel Audit.StepTier Audit.StepTotals
+%     Audit.StepPair Audit.HighBlocked Audit.HighScale Audit.RichThin
+%     Audit.RichAvailable
+\section{Pairing at large codegrees}\label{sec:large}
+
+It remains to handle a class of exponent $q_0\ge1/3$ carrying
+$N^{4+o(1)}$ two-edge paths. The main difficulty is to control how
+often one witness can occur at a state of the pairing graph. We
+choose four-cycles by a weighted count and group the steps they
+generate by three successive multiplicities. If a witness is too
+frequent we reverse the point and line roles and pair again.
+At the endpoint we also need Lemma~\ref{lem:moment}.
+
+\subsection{Selecting the four-cycles}
+
+Fix an order of the two sides. Count a four-cycle as an ordered
+pair on each side with all four incidences. Group the cycles by
+the two dyadic codegree intervals of these pairs. For each host
+choose a group maximizing
+\[
+    \frac{(\text{number of ordered cycles in the group})^{12}}
+    {(\text{smaller dyadic endpoint})^5}.
+\]
+Here the endpoints used for scoring are the upper ends of the two
+intervals. Put the larger interval first, reversing the two sides
+if necessary. Denote the exponents of the two upper endpoints by $r\ge s$
+and the exponent of the group size by $4+\kappa$, taking a common
+subsequence. Thus we maximize the logarithmic score up to a
+constant scaling, with the variable part $\kappa-\lambda_0 s$,
+where $\lambda_0=5/12$ in this section.
+The class $q_0$ gives $N^{4+q_0+o(1)}$ cycles, with some group
+of this scale having $s\le q_0$. Hence our maximum is at least
+$(1-\lambda_0)/3$. Counting from the smaller class gives
+$\kappa\le s$ by the path bound. Thus
+\begin{equation}\label{eq:range}
+        1/3\le s\le r\le1,\qquad
+        1/3+\lambda_0(s-1/3)\le\kappa\le s .
+\end{equation}
+
+Put $u=r-s$, $a_*=\lambda_0 u$. Any group using the designated
+$r$-class has smaller codegree exponent at most $r$. Optimality
+therefore bounds the total number of cycles using this class by
+$N^{4+\kappa+a_*+o(1)}$. As a pair of codegree $d$ contributes
+$d(d-1)$ cycles, the sum of codegrees in the class is at most
+$N^{4+\kappa+a_*-r+o(1)}$.
+
+Call the $r$-side rows and the $s$-side points. At a row $v$ put
+$U=N_G(v)$, and select the rows $z\ne v$ with $\cod(v,z)$ in
+the $r$-class. The local degree of $j\in U$ counts selected rows
+through it. At $(v,j)$ choose $(C,z)$ with $C\in U\setminus\{j\}$,
+$\cod(j,C)$ in the $s$-class and $z$ selected through $j,C$.
+These are precisely the chosen cycles. Orient with the local
+degree of $j$ at least that of $C$, keeping at least half.
+
+Group first by the local degree at $j$, then by the number of
+choices $(C,z)$ remaining at $(v,j)$, each time retaining the
+total exponent. Let $G_*$ be the exponent of the first quantity,
+which also bounds the local degree at $C$. Write
+$W\same N^{1+\kappa+e_*}$ for the scale of the second.
+We retain $N^{3-e_*+o(1)}$ incidences
+out of at most $N^{3+o(1)}$. Each selected row through $j$ gives
+at most $N^{r+o(1)}$ choices of $C$. Summing local degrees counts
+the codegrees in the $r$-class, so
+\begin{equation}\label{eq:localdegree}
+\begin{split}
+   0\le e_*&\le r-\kappa,\\
+   1+\kappa+e_*-r&\le G_*\le\min\{1,1+\kappa+e_*+a_*-r\}.
+\end{split}
+\end{equation}
+
+Keep the whole original cycle group for later use. In particular,
+if $(C,z)$ is still a choice at $(v,j)$, replacing $z$ by
+\emph{any} selected row through $j,C$ gives a member of that
+original group.
+
+\subsection{Steps with three base points}
+
+At each retained $(v,j)$ choose $(A,x),(B,y),(C,z)$ independently. This gives
+\begin{equation}\label{eq:Zstar}
+                Z_*\same N^{3-e_*}W^3\same N^{6+3\kappa+2e_*}
+\end{equation}
+steps. The rows $x,y,z$ play the point roles of $R_0$, the points
+$A,B,C$ its base lines and $j$ the witness. A row occurs in at most
+$N^{r+o(1)}$ choices, a point in at most $p=N^{s+o(1)}$, the
+upper bound on codegrees in the $s$-class. Since $W\larger N$ and
+$|U|\pre N$, the neighbour rule of \sect{sec:collinear}
+gives a positive fraction of unavailable triples. Repetitions are
+negligible.
+The step must also have $A,B,C$ outside the blocking set of
+$(x,y,z)$. To bound the cost for $C$, fix $(v,j)$, the first
+two choices and $z$. The blocking set is now fixed. This costs
+at most $4bW^2 N^{G_*+o(1)}=o(W^3)$ steps at the incidence.
+The other positions have the same bound.
+
+For every two distinct rows of the triple require
+\begin{equation}\label{eq:smallcap}
+ |N_G(x)\cap N_G(y)\cap U|\le S=N^{a+o(1)},\qquad
+                      a=r-\kappa-e_*/2\ge0 .
+\end{equation}
+For fixed $\zeta>0$ steps above $N^{a+\zeta}$ cost at most
+$N^{5-2a-2\zeta+2r+o(1)}W\same Z_*N^{-2\zeta}$.
+Indeed divide the cubic moment of $(v,x,y)$ by $N^{2a+2\zeta}$
+to count choices including $j$, then choose $A,B$ and $(C,z)$.
+Use one slowly decreasing cutoff for all three pairs. Colour as
+in \sect{sec:collinear}, separating the seven roles $A,B,C,j,x,y,z$.
+Only $j$ may be red in the blocking set. The centre $v$ is outside
+the configuration.
+
+\subsection{Three successive counts}
+
+Set $Q=(v,A,B,z)$ for this subsection. Make the following dyadic
+restrictions in order, each weighted by the number of surviving
+steps. Keep one global interval at each restriction.
+\begin{enumerate}
+\item At fixed $(Q,j,C)$ group by the number of completions $(x,y)$,
+of exponent $w\le2s$, since $x,y$ lie on $j,A$ and $j,B$.
+\item At fixed $(Q,j)$ group by the number of remaining $C$'s,
+of exponent $r-a'$.
+\item At fixed $Q$ group by the number of remaining witnesses $j$,
+of exponent $t$. Write $T'$ for this set of witnesses at $Q$.
+\end{enumerate}
+Each later restriction keeps entire earlier groups at its retained
+indices. In particular we allow the set of completions $(x,y)$
+to depend on $C$. For a given $C$ in both lists we can choose one
+completion from each list independently \emph{before} excluding
+coincidences. We never require the same completions for different
+$C$'s.
+
+The count still has scale \eqref{eq:Zstar}. Since $C$ lies on $v,z$,
+we have $a'\ge0$. For the other direction, first fix $(v,j,z)$,
+with at most $N^{4+\kappa+a_*-r+o(1)}$ choices by the codegree sum.
+Choose $(A,x),(B,y)$ in at most $W^2 N^{o(1)}$ ways. Now $(Q,j)$
+is known and at most $N^{r-a'+o(1)}$ choices of $C$ remain.
+Comparing with \eqref{eq:Zstar} gives $a'\le a_*$.
+
+The codegree sum gives at most $N^{4+\kappa+a_*-2r+o(1)}$ pairs
+$(v,z)$. There are at most $N^{2+o(1)}$ choices of $A,B$ per
+pair and $N^{t+2s+r-a'+o(1)}$ steps per tuple, so
+\begin{equation}\label{eq:tbound}
+                 t\ge r-a_*-2(s-\kappa)+2e_*+a'.
+\end{equation}
+Call $(i,i',C)$ eligible if $i\ne i'$ in $T'$ both allow $C$.
+Each witness allows $N^{r-a'+o(1)}$ choices in $U\cap N_G(z)$
+of size $N^{r+o(1)}$. Cauchy--Schwarz gives at least
+$N^{2t+r-2a'-o(1)}$ eligible triples per tuple. The diagonal has
+exponent $t+r-a'$, smaller since
+\[
+           t-a'\ge2\kappa-s+(1-\lambda_0)u+2e_*\ge2/9
+\]
+by \eqref{eq:range}. Each eligible triple gives $N^{2w+o(1)}$
+ordered pairs of steps before deleting coincidences.
+
+Pair at fixed $(v,A,B,C,z)$. The first four entries have at most
+$N^{5+o(1)}$ choices, and $z$ at most $N^{G_*+o(1)}$ by the local
+degree of $C$. Cauchy--Schwarz gives at least
+\begin{equation}\label{eq:pairs}
+                   P_*=N^{7+6\kappa+4e_*-G_*-o(1)}
+\end{equation}
+pairs. Equal witnesses cost at most $Z_*p^2$ up to subpower
+factors. Repeated $x=x'$ or $y=y'$ cost at most $2Z_*Sp$, since
+the second witness is in $U$ on two prescribed rows such as $x,z$.
+By \eqref{eq:localdegree} the exponent savings are at least
+\[
+          2\kappa-s+(1-\lambda_0)u+e_*,\qquad
+          3\kappa-s-a_*+3e_*/2 ,
+\]
+respectively. The latter is positive since
+$3\kappa-s-a_*\ge2/3+(3\lambda_0-1)(s-1/3)-\lambda_0 u\ge7/18$.
+
+\subsection{Controlling rows through three points}
+
+For distinct $i,i',C\in U$ let $F_v(i,i',C)$ count \emph{all}
+selected rows through them, irrespective of $A,B$ or other
+restrictions. For eligible triples $F_v\le p$. We claim that for every fixed
+\begin{equation}\label{eq:rich}
+             f>\sigma:=2(s-\kappa)+2u/3,\qquad f\ne s ,
+\end{equation}
+the pairs with $F_v(i,i',C)\ge N^f$ form a vanishing fraction.
+This is immediate for $f>s$. Suppose $f<s$ and a positive fraction
+meet this threshold.
+
+\step{Reversing the roles}
+Now $i,i',C$ play the points of $R_0$. Use blocking sets in
+\emph{this} orientation. Count $(v,z,i,i',C)$ with $z$ selected
+through the three points in $U$, and $\cod(i,C),\cod(i',C)$
+both in the $s$-class. There are at most $N^{4+\kappa+r+o(1)}$
+such tuples. Indeed $v,z,i,C$ form a cycle of the chosen group,
+with the prescribed sides and classes, and $i'\in U\cap N_G(z)$.
+
+For a triple above threshold at least $N^f$ choices of $z$ occur
+in this unrestricted count and at most $4b$ are blocked. Thus
+blocked tuples number at most $N^{4+\kappa+r-f+o(1)}$.
+Each has at most $(Wp)^2N^{o(1)}$ completions, by choosing
+$(A,x)$ at $i$, then $x'$ through $A,i'$, and likewise for $B$.
+Subtracting the exponent in \eqref{eq:pairs} from that cost gives
+at most $2(s-\kappa)+a_*-e_*-f<0$ by \eqref{eq:localdegree}.
+
+Count the remaining triples with their multiplicities as pairs
+of steps. Keep the more frequent type, available triples or
+unavailable ones with $z$ unblocked. Some $(v,A,B,z)$ retains a positive fraction
+of its pairs even relative to the count before deleting coincidences,
+since the coincidences were globally negligible. Each eligible
+triple had at most $N^{2w+o(1)}$ pairs, and the count before
+deletions at this tuple was at least
+$N^{2t+r-2a'+2w-o(1)}$. Thus there are at least
+$N^{2t+r-2a'-o(1)}$ distinct triples of the required type with
+$F_v\ge N^f$.
+
+Put $t_0=\min(t,r-a')$. By \eqref{eq:tbound},
+$t_0\ge r-a_*-2(s-\kappa)$. Hence
+\begin{equation}\label{eq:gain}
+            t_0-3a'+f-s\ge f-\sigma>0,\qquad t_0>3a',
+\end{equation}
+since $4a_*-u=2u/3$ and $f<s$. For each of the first two
+positions partition $T'$ into blocks of size $P=N^{t_0+o(1)}$
+with a possible smaller last block. Take $P\le |T'|$. Averaging
+over block pairs retains
+$J\ge N^{2t_0+r-2a'-o(1)}$ triples on two sets of size at most
+$P$. Enlarge either set to size $P$ within $T'$ as needed.
+Each point in either position allows at most $d=N^{r-a'+o(1)}$
+values of $C$.
+
+\step{Available triples}
+Join $i$ to $(i',C)$ for each retained triple. On the right take
+all possible $C$'s for each remaining $i'$ before restricting
+triples. There are $N^{t_0+r-a'+o(1)}$ right vertices and any one
+coordinate occurs at most $N^{r-a'+o(1)}$ times since $t_0\le r-a'$.
+The density is at least $N^{-a'-o(1)}$. Apply the pair rule of
+\sect{sec:small} with $a=t_0$, $\theta=a'$.
+This gives $N^{t_0-3a'-o(1)}$ points with all distinct triples
+available for $R_1$ and a common right pair. Each such point lies
+on at least $N^f$ of the at most $p$ rows through this pair.
+By \eqref{eq:gain} the incidence count exceeds $p$ by a fixed
+power, even after excluding $O(b)$ rows and points since
+$f,t_0-3a'>0$. Reserving pairs embeds $F(I)$, a contradiction.
+
+% Lean modules Audit.RichTokens Audit.RichConcentrate Audit.RichWeights
+%     Audit.RichUnavailable Audit.PairBoundary Audit.PairLoop Audit.Large
+%     Audit.MassCleaning
+\step{Unavailable triples}
+We need two further base rows, with exclusions depending on each
+triple. The following double count produces them. Set
+\[
+        m=\lfloor J/(4P)\rfloor,\qquad R=\lfloor N^f/2\rfloor,
+        \qquad M=\left\lfloor\frac{2mR}{dp}\right\rfloor .
+\]
+Use integer upper bounds for $d,p$. By $J\le P^2 d$, $2R\le p$
+and \eqref{eq:gain},
+\[
+            P\ge M\ge N^{t_0-a'+f-s-o(1)}\larger 1.
+\]
+At least $J/2$ triples have both first and second points in at
+least $m$ triples in their respective positions. Call such points
+frequent for that position.
+
+For each frequent first point $i$, select $m$ triples starting
+there. For each triple choose $2R$ distinct selected rows $X$
+through its three entries, possible by $F_v\ge N^f$. Record $i$
+on each of the lists indexed by $(i',C,X)$. It is recorded on
+$2mR$ different lists, on at most $m$ lists for a given row.
+There are at most $Pdp$ lists in total, since the opposite pair
+$(i',C)$ has at most $p$ common rows. Split each list into blocks
+of size at most $M$, all but the last full. There are at most
+\[
+               2PmR/M+Pdp\le4PmR/M
+\]
+blocks. Do the same for the second position using $(i,C,X)$.
+
+For each of the $J/2$ or more triples, choose a block containing
+its first point, avoiding the blocking set of \emph{this} triple
+and $z$ in the choice of row. Then choose a block for the second
+point, avoiding also the first row. There are at least $mR$ choices
+at each stage since $4b+2\le R$. The triple being assigned need
+not have been selected when forming the lists. Averaging over
+pairs of blocks gives two blocks on distinct rows, both different
+from $z$, supporting at least
+\[
+                \frac{(J/2)(mR)^2}{(4PmR/M)^2}
+                           =\frac{JM^2}{32P^2}
+\]
+triples with all three bases unblocked. The points in each block
+lie on its row, and each third point $C$ lies on $z$. Colour
+the three point roles separately and the whole blocking set blue.
+The fixed bases already avoid every retained blocking set, so
+some colouring keeps at least $M^2N^{r-2a'-o(1)}$ triples.
+
+For each $C$ form the bipartite graph of supported pairs $(i,i')$.
+Write $E_1$ for the total edge count. Since the sum of the
+nonisolated part sizes is at most $2Md$, pruning below degree
+$K=E_1/(10Md)$ loses at most a fifth of the edges. By \eqref{eq:gain},
+$K\ge MN^{-a'-o(1)}\ge N^{t_0-2a'+f-s-o(1)}$ grows by a fixed
+power. In each nonempty graph with $e_C$ edges pair its edges
+independently, weighting each ordered pair by $1/e_C$. This is
+ordinary multiplicity after clearing denominators.
+
+A vertex has degree at most $\min(M,e_C/K)$, since its neighbours
+all have degree at least $K$. Repeated coordinates therefore cost
+a fraction $O(1/K)$. At a state, conditioning on $C$, a prescribed
+next coordinate costs the same fraction of the original weight.
+A prescribed $C$ costs at most $\min(M,e_C/K)^2/e_C\le M/K$.
+The total weight before deletions is $\sum_C e_C$ on at most
+$2M^2$ states. Relative to average degree the last cost is at most
+$N^{3a'-r+o(1)}$, with $r-3a'\ge s-u/4\ge1/6$.
+
+Prune and apply Lemma~\ref{lem:walk} with the two chosen rows
+and $z$ as bases. For each required transversal choose one of
+the at least $2R$ common rows through its three points, avoiding
+the bases, earlier choices and the blocking set of the missing
+triple. Only $O(b)$ rows are excluded. This contradiction finishes
+the proof of \eqref{eq:rich}.
+
+\subsection{Closing the walk}
+
+Return to the original roles. Take the disjoint union of pairing
+graphs over $(v,A,B,C)$. The states are $(x,x'),(y,y')$ and
+edge labels are $z,i,i'$. Each state entry is a selected row
+through $A$ or $B$, whose local degree is at most $N^{G_*+o(1)}$.
+Thus there are at most $2N^{5+2G_*+o(1)}$ states.
+By \eqref{eq:pairs} the average degree exponent is at least
+$D_*=2+6\kappa+4e_*-3G_*$.
+
+At $(x,x')$ prescribing $z$ costs at most $(Sp)^2$ choices.
+Choose $i,i'$ in $U$ on $x,z$ and $x',z$, then the rows through
+them and $B$. Prescribing $y$ has the same cost. Choose $i$ on
+$x,y$ in $U$, then $z$ through $i,C$, then $i'$ on $x',z$ in
+$U$, then $y'$ through $i',B$. The reverse direction is identical.
+By \eqref{eq:smallcap}, \eqref{eq:localdegree} and \eqref{eq:range},
+\[
+ D_*-2s-2a\ge5\kappa-1+2e_*+r-2s-3a_*
+          \ge 1/3-u/4\ge1/6 .
+\]
+
+For a prescribed $i$ use \eqref{eq:rich}. The choice of $\lambda_0$
+makes the margin transparent. Write
+$Z=\kappa-1/3-\lambda_0(s-1/3)\ge0$. Then
+\[
+          3\kappa-1+2u-3a_*+e_*-\sigma
+                 =\frac{r-1/3}{12}+5Z+e_* .
+\]
+Except when $r=s=\kappa=1/3$ and $e_*=0$, choose $f\ne s$
+strictly between $\sigma$ and $3\kappa-1+2u-3a_*+e_*$.
+Delete the negligible fraction above the threshold in
+\eqref{eq:rich}. A fixed $i$ now costs at most $N^{r+f+o(1)}p^2$.
+Choose $i'$ on $x'$ and $v$, use $F_v$ for $z$, then choose
+$y,y'$. This works for either witness at either end and saves
+a power since
+\[
+          D_*-r-f-2s\ge 3\kappa-1+2u-3a_*+e_*-f>0 .
+\]
+Prune as in \sect{sec:collinear}. Lemma~\ref{lem:walk}
+then supplies the two chains of $R_0$ while avoiding the blocking
+set of the missing triple, a contradiction.
+
+\subsection{The boundary case}
+
+Suppose $r=s=\kappa=1/3$ and $e_*=0$. Then $G_*=1$ by
+\eqref{eq:localdegree}, $P_*=N^{8-o(1)}$ and $D_*=1$.
+The exclusion in \eqref{eq:rich} works for every sufficiently
+small fixed $f>0$. By a slow cutoff we may assume
+$F_v\le N^{o(1)}$ uniformly on the remaining pairs.
+
+Fix $v,i,C$ with $i,C\in U$ and $\cod(i,C)$ in the $s$-class.
+Let $V$ consist of the points $i'\in U\setminus\{i,C\}$ with
+$F_v(i,i',C)>0$ satisfying the uniform cutoff. There are at most
+$p$ rows through $i,C$, each selected one meeting $U$ in at most
+$N^{1/3+o(1)}$ points. Hence $|V|\le N^{2/3+o(1)}$. Put
+\[
+                  Q(x')=\sum_{i'\in V\cap N_G(x')} F_v(i,i',C).
+\]
+Choose one sequence $\omega_l\to0$ in Lemma~\ref{lem:moment}
+covering the sizes of \emph{all} these sets. First take the fixed
+saving given by that lemma and then decrease it to $0<\zeta<1/3$
+to absorb the square of the uniform $N^{o(1)}$ cutoff. Thus
+$\sum_{x'}Q(x')^2\le N^{2-\zeta}$ uniformly.
+
+Discard pairs with $Q(x')>N^{1/3-\zeta/2}$. Their total number
+is at most
+\[
+   N^{4+o(1)}N^{5/3-\zeta/2}N^{2/3+o(1)}N^{5/3+o(1)}
+                      =N^{8-\zeta/2+o(1)} .
+\]
+The first factor counts $v,i,C$. For the second, summing $Q$
+above the threshold costs at most the second moment divided by
+the threshold, counting $x',i',z$. For the third choose
+$A\in U\cap N_G(x')$ and $x$ through $A,i$. For the last choose
+$B$ in $U$, then $y,y'$ through the corresponding point pairs.
+Apply all four deletions to the same original set of remaining
+pairs, using either end as the state and either slot for the
+prescribed witness. The union still loses $o(N^{8-\zeta/4})$
+pairs, hence a vanishing fraction of the original count.
+
+At a surviving state, $Q(x')$ bounds the number of choices of
+the other witness and $z$ once $i$ is fixed. Only the $p^2$ choices
+of $y,y'$ remain. Hence the cost per slot is at most
+$N^{1/3-\zeta/2}p^2\smaller N$. All other savings hold as before.
+After pruning, Lemma~\ref{lem:walk} again gives $R_0$ against the
+blocking set of its missing triple. This last contradiction proves
+Proposition~\ref{prop:mass}, completing the proof of
+Proposition~\ref{prop:clean} and hence of Theorem~\ref{thm:main}.
+\hfill$\blacksquare$
+
+% Lean modules Exact.Rule Exact.Main Exact.Erdos713 Exact.Ordinary Specific
+\clearpage
+\section{Identification with the formal proof}\label{sec:lean}
+
+Names are relative to \code{Turaudit} or \code{Turaudit.Exact}.
+The \TeX\ source lists modules by section. We round up some witness
+counts within the original budgets. The test list and path lengths
+are unchanged.
+
+\step{Parameters}
+For a single example take the least prime $k>10^{40}$ congruent
+to $1$ modulo $117$ for which Proposition~\ref{prop:mass} holds
+for every nonempty incidence relation. This defines \code{Specific.k} using
+\code{Mass.Law}, independently of the desired asymptotic.
+
+Use the tuple $(\mathbf f,p_*,b_0,B)$ chosen by \code{Specific.data}.
+Its condition \code{Strong} is Proposition~\ref{prop:models}(ii)
+together with the following intermediate conclusion of
+\sect{sec:recovery}. For the same hypotheses we may extend the
+list of requests so that each equality
+$\tau(\wh y)=\wh{\tau_0 y}$ and the single condition
+$U\pres\wh V$ have witnesses of cost one, retaining consistency
+of order
+\[
+  31\big[(58+20b_*)\big(4+k(k^2+2k+4)\big)+k+2\big]+24.
+\]
+Here $b_*$ is as in Lemma~\ref{lem:arith}. This is
+\code{Project.limit}. We may retain any fixed order there by
+the backwards choice of budgets. The class of models is
+nonempty by \sect{sec:models}, so $b_0$ cannot be zero. Otherwise
+all points and lines in every sufficiently large plane of prime
+order would satisfy the hypotheses, contradicting $q=m^k$.
+Likewise $B\ge1$, since the large models of \sect{sec:models}
+themselves satisfy the hypotheses with the identity assignment.
+Indeed their sizes are of order $q^{1+\nu}$ and their average
+line degree is of order $q^\nu$, with $\nu>\beta_0$.
+
+\step{Graph}
+Use the class \code{Level.same} of \sect{sec:models} and the
+budget $b_0$ of this tuple unchanged. Take the order of the
+labelled list given by \code{Catalog.list}, the inverse of the
+finite enumeration \code{Fintype.equivFin} of the failing tests.
+Then $H$ is \code{Catalog.pattern}, and $F$ is
+\code{PlaneModel.fixed} up to the numbering of its vertices.
+In \sect{sec:collinear}, $R_0$ is \code{Glue.small} with parameter
+$2k-1$, and $z_i$ has formal index $i-1$. The two operations
+giving $R_1$ and $F$ are \code{Glue.triple} and \code{Glue.final}.
+The tuple and enumeration use classical choice. Every permitted
+choice works when fixed throughout both bounds.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\hline
+Models and lower bound & \code{Pull.choose}, \code{Level.abundant}, \code{lower}\\
+Coordinates and \eqref{eq:transfer} & \code{Shore.view}, \code{Drawing.representation}\\
+Path bound and deletion & \code{Mass.eventually\_law}, \code{Trim.clearance}\\
+Lemma~\ref{lem:mutual} and edge count & \code{Patch.rare}, \code{Atlas.total}\\
+Upper bound & \code{cap\_upper}, \code{lift\_upper}\\
+\hline
+\end{tabular}
+\end{center}
+
+\step{Statements}
+\code{Specific.fixed\_graph} proves the limit for \code{Specific.F}.
+The general proof combines the bounds in \code{limit\_of\_strong}
+and gives Theorem~\ref{thm:main} as \code{all\_large}.
+The declaration \code{ordinary} expands both quantifiers over
+hosts using edge counts and vertex injections. The declaration
+\code{not\_erdos\_713\_ii} negates the assertion in \cite{FC}.
+The accompanying project uses Lean 4.36.0. The proof export,
+including \code{Specific.fixed\_graph}, was checked by both the
+Lean kernel and Nanoda. The axioms of these results are \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}.
+
+\section*{Acknowledgments and notes}
+We note that in his 2025 PCMI lecture notes \cite{Conlon25}, David Conlon
+had already remarked that he was disinclined to believe either the
+rational-exponent conjecture or the compactness conjecture of Erd\H{o}s
+and Simonovits, which further encouraged our search for counterexamples
+beginning in October 2026. After completing our finite-family disproof of
+the asymptotic leading-coefficient conjecture \cite{WZ}, we also learned
+through correspondence with David Conlon that he had independently
+obtained a similar result. Finally, we note that on
+16 December 2026, Epoch AI announced an independent Lean~4 refutation of
+part~(i) of Erd\H{o}s Problem~713 (the existence of an asymptotic leading
+coefficient), concurrent with our single-graph preprint \cite{KWZ}.
+
+The Lean~4 formalization accompanying this paper, together with our
+companion manuscripts and formalizations on bipartite Tur\'an numbers
+(covering leading-coefficient oscillation, exponent oscillation,
+irrational exponents, and Zarankiewicz--Tur\'an separation), is
+maintained at \url{https://github.com/Boyuan98/beyond-the-rational-scale}.
+
+\section*{Declaration of generative AI use}
+ChatGPT and Codex assisted in developing the argument, writing and
+checking the Lean code, and preparing this manuscript.
+The formal checks apply to the Lean declarations; the English exposition
+awaits independent review.
+
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{99}
+\bibitem{Supp}
+\emph{An irrational exponent with an exact leading coefficient},
+Part III, pp.~50--58 of the 61-page revised Chinese research draft,
+version 2, 13 December 2026. The English title is descriptive.
+
+\bibitem{Base}
+\emph{An irrational Tur\'an exponent for a single forbidden graph},
+unpublished manuscript, 44 pages (2026).
+Theorem 1.1 gives two-sided bounds up to constants.
+
+\bibitem{BC}
+B.~Bukh and D.~Conlon,
+\href{https://doi.org/10.4171/JEMS/798}{Rational exponents in extremal graph theory},
+\emph{J. Eur. Math. Soc.} \textbf{20} (2018), 1747--1757.
+
+\bibitem{Conlon25}
+D.~Conlon,
+\href{https://www.ias.edu/pcmi/pcmi-2025-gss-lecture-notes-and-problem-sets}{Extremal Graph Theory},
+Lecture notes, IAS/PCMI Graduate Summer School, July 2025.
+
+\bibitem{CJ}
+D.~Conlon, O.~Janzer, T.~Jiang, J.~Kim, J.~Lee, H.~Liu, S.~Longbrake
+and L.~Yepremyan,
+\href{https://arxiv.org/abs/2610.18713}{A proof of the rational exponents conjecture},
+arXiv:2610.18713 (2026).
+
+\bibitem{E67}
+P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1967-22.pdf}{Some recent results on extremal problems in graph theory},
+in \emph{Theory of Graphs} (Rome, 1966), Gordon and Breach, New York,
+1967, 117--123.
+
+\bibitem{E81}
+P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1981-16.pdf}{On the combinatorial problems which I would most like to see solved},
+\emph{Combinatorica} \textbf{1} (1981), 25--42.
+
+\bibitem{E88}
+P.~Erd\H{o}s,
+Problems and results in combinatorial analysis and graph theory,
+\emph{Discrete Math.} \textbf{72} (1988), 81--92.
+
+\bibitem{ES70}
+P.~Erd\H{o}s and M.~Simonovits,
+\href{https://www.renyi.hu/~p_erdos/1970-22.pdf}{Some extremal problems in graph theory},
+in \emph{Combinatorial Theory and its Applications} (Balatonf\"ured,
+1969), Colloq. Math. Soc. J\'anos Bolyai \textbf{4}, North-Holland,
+Amsterdam, 1970, 377--390.
+
+\bibitem{ES82}
+P.~Erd\H{o}s and M.~Simonovits,
+Compactness results in extremal graph theory,
+\emph{Combinatorica} \textbf{2} (1982), 275--288.
+
+\bibitem{FC}
+The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/713.lean}{Erd\H{o}s Problem 713},
+\emph{Formal Conjectures}, statements of parts (i) and (ii), accessed 20 December 2026.
+
+\bibitem{FS13}
+Z.~F\"uredi and M.~Simonovits,
+\href{https://arxiv.org/abs/1306.5167}{The history of degenerate (bipartite) extremal graph problems},
+arXiv:1306.5167 (2013).
+
+\bibitem{Jan}
+O.~Janzer,
+\href{https://arxiv.org/abs/2006.01062}{Rainbow Tur\'an number of even cycles, repeated patterns and blow-ups of cycles}, \emph{Israel J. Math.} \textbf{253} (2023),
+813--840.
+
+\bibitem{JS}
+O.~Janzer and B.~Sudakov,
+\href{https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/on-the-turan-number-of-the-hypercube/AD40B026D34A4FC1FECBE2D768D31A24}{On the Tur\'an number of the hypercube},
+\emph{Forum Math. Sigma} \textbf{12} (2024), e38, 1--19.
+
+\bibitem{KWZ}
+L.~Kang, Y.~Wang and X.~Zhao,
+\href{https://arxiv.org/abs/2612.24129}{Bipartite Tur\'an numbers without asymptotic leading coefficients},
+arXiv:2612.24129 (2026). See also
+\href{https://hexagonmath.org/pdf/2612.01416v1}{Hexagon 2612.01416v1}.
+
+\bibitem{PNT}
+A.~Kontorovich and T.~Tao (organizers),
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/471f10c8164d59ed782680c5cd5d884e632e43c9}{Prime Number Theorem and More},
+\texttt{StrongPNT}. Commit \texttt{471f10c8164d}.
+
+\bibitem{V31}
+\href{https://github.com/Boyuan98/beyond-the-rational-scale/tree/main/lean/irrational-exponent-single-graph}{Lean 4 formalization of an irrational Tur\'an exponent for a single forbidden graph},
+version 31, project repository, accessed 20 December 2026.
+
+\bibitem{WZ}
+Y.~Wang and X.~Zhao,
+A Tur\'an number with no asymptotic leading coefficient,
+Hexagon 2612.00389v1 (2026).
+\end{thebibliography}
+\end{document}
